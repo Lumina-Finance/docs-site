@@ -1,6 +1,20 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
-  userGuide: ['user-guide/auto-match'],
+  userGuide: [
+    {
+      type: 'category',
+      label: 'Bank sync',
+      link: {type: 'doc', id: 'user-guide/bank-sync/index'},
+      collapsed: false,
+      items: [
+        'user-guide/bank-sync/connecting-and-linking',
+        'user-guide/bank-sync/reviewing-transactions',
+        'user-guide/bank-sync/sync-status-and-balances',
+        'user-guide/bank-sync/linked-accounts',
+      ],
+    },
+    'user-guide/auto-match',
+  ],
   selfHosting: [
     'self-hosting/getting-started',
     'self-hosting/nightly-builds',
@@ -12,6 +26,7 @@ const sidebars = {
     },
     'self-hosting/instance-url',
     'self-hosting/email',
+    'self-hosting/bank-sync',
     'self-hosting/update-checks',
     'self-hosting/closing-registration',
     {

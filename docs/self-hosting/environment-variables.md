@@ -411,6 +411,50 @@ How long a fresh confirmation with your provider remains valid for a sensitive a
 </EnvironmentVariable>
 </dl>
 
+## Bank sync
+
+:::note[Bank sync settings are checked when the app starts]
+The app won't start with a value in this section that it can't use. [Bank sync](bank-sync.md) explains when to change each one.
+:::
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether SimpleFIN is available. Set it to `false` to stop people connecting, reconnecting and linking accounts through SimpleFIN, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker doesn't start. Transactions people already brought in stay in their accounts. [Closing or turning off bank sync](bank-sync.md#turning-simplefin-off) explains what people see.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_OFFERED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether people can add new SimpleFIN connections. Set it to `false` to keep existing connections syncing, linking, reconnecting and disconnecting while refusing new ones.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_ORIGINS" type="Comma-separated list" defaultValue="Blank" example="https://simplefin.example.com">
+
+The SimpleFIN servers the app may contact, beside SimpleFIN Bridge's servers, which it always allows. Each entry is an `https://` address with an optional port, without a path. The server must resolve to public addresses. [Choosing which SimpleFIN servers to allow](bank-sync.md#allowing-simplefin-servers) explains the checks on every request.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_HISTORY_MONTHS" type="Number" defaultValue={<code>12</code>} example="6">
+
+How many calendar months back an import from SimpleFIN can start. It must be a whole number of at least 1. A change applies to imports started afterwards.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_DAILY_REQUESTS" type="Number" defaultValue={<code>20</code>} example="12">
+
+The most requests each SimpleFIN connection makes in any rolling 24 hours. Imports, daily syncs, retries and syncs people start by hand all count. It must be a whole number from 1 to 24.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_WORKER_CONCURRENCY" type="Number" defaultValue={<code>2</code>} example="4">
+
+How many connections the bank sync worker syncs at the same time. It must be a whole number of at least 1.
+
+</EnvironmentVariable>
+</dl>
+
 ## Exchange rates
 
 :::note[Instances with no access to Frankfurter]
