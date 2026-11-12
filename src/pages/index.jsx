@@ -62,9 +62,9 @@ export default function Home() {
               Read more <span aria-hidden="true">→</span>
             </span>
           </Link>
-          <Link className="docs-path" to="/user-guide/auto-match/">
+          <Link className="docs-path" to="/user-guide/bank-sync/">
             <h2>User guide</h2>
-            <p>How to use Lumina Finance's features</p>
+            <p>Guides to using Lumina Finance, starting with bank sync</p>
             <span className="docs-path-action">
               Read more <span aria-hidden="true">→</span>
             </span>
