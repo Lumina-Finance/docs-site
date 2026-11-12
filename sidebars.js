@@ -11,6 +11,12 @@ const sidebars = {
         'user-guide/bank-sync/reviewing-transactions',
         'user-guide/bank-sync/sync-status-and-balances',
         'user-guide/bank-sync/linked-accounts',
+        {
+          type: 'category',
+          label: 'Providers',
+          collapsed: false,
+          items: ['user-guide/bank-sync/providers/simplefin'],
+        },
       ],
     },
     'user-guide/auto-match',
