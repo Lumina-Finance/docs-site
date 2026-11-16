@@ -25,14 +25,14 @@ Providers differ in whether they report transactions that a bank takes back. A p
 
 ## Adding a new transaction
 
-Open a new item to see <UiElement>Review bank item</UiElement>. A card shows exactly what the bank sent: the bank account, the description, the amount, the date and when the app received the item. The form already has the account, type, amount and date from the bank, so usually you add only a merchant and a category.
+Open a new item to see <UiElement>Review bank item</UiElement>. A card shows exactly what the bank sent: the bank account, the merchant and the bank's note, the amount, the date and when the app received the item. The form already has the account, type, amount and date from the bank, so usually you add only a merchant and a category.
 
 When everything looks right, choose <UiElement>Add to ledger</UiElement>. The transaction joins your ledger and counts toward your balances from then on.
 
 To work through a long list, turn on <UiElement>Keep window open</UiElement> ("Review one item after another"), and the next item opens as soon as you add or dismiss one.
 
 :::tip[Tidy names as you go]
-Bank descriptions often carry store numbers and locations, such as "COSTCO WHOLESALE #1234 TORONTO ON". Pick the same merchant each time to keep your reports tidy. The card keeps the bank's original description for your comparison.
+Bank descriptions often carry store numbers and locations, such as "COSTCO WHOLESALE #1234 TORONTO ON". Pick the same merchant each time to keep your reports tidy. The card keeps the bank's original text under <UiElement>Note</UiElement> for your comparison.
 :::
 
 ### Dismissing a transaction
