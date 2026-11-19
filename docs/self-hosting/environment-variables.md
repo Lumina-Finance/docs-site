@@ -94,9 +94,9 @@ How much the app writes to its log. `ERROR` writes only server errors, `WARNING`
 ## Proxies
 
 <dl>
-<EnvironmentVariable name="TRUSTED_PROXIES" type="Addresses or ranges, separated by spaces" defaultValue="private_ranges" example="203.0.113.7/32">
+<EnvironmentVariable name="TRUSTED_PROXIES" type="Addresses or ranges, separated by spaces" defaultValue="Blank" example="172.18.0.0/16">
 
-The reverse proxies in front of the app whose forwarded client address it believes, so the log shows the visitor and not the proxy. The default believes any private address, so a proxy on a public address must be named, or sign-in cookies won't be marked Secure and bans won't work. [Fail2ban integration](blocking-abuse.md#behind-a-reverse-proxy) explains when to set it.
+The reverse proxies in front of the app whose forwarded client address and protocol it believes, so the log shows the visitor and not the proxy. Left blank, the app believes no proxy, so behind a reverse proxy sign-in cookies won't be marked Secure and bans won't work until the proxy is named. [Fail2ban integration](blocking-abuse.md#behind-a-reverse-proxy) explains which address to set.
 
 </EnvironmentVariable>
 </dl>
@@ -220,7 +220,7 @@ How long you have to confirm an MFA setup. This covers authenticator apps and pa
 <dl>
 <EnvironmentVariable name="EMAIL_BACKEND" type="Choice" defaultValue={<code>logging</code>} values={<><code>logging</code> · <code>smtp</code></>} example="smtp">
 
-How the app handles outgoing sign-up confirmation and password-reset emails. Set it to `smtp` to send them through your email provider. The default, `logging`, writes the messages and their links to log.
+How the app handles outgoing sign-up confirmation and password-reset emails. Set it to `smtp` to send them through your email provider. The default, `logging`, writes the messages and their links to log, and the app warns about it every time it starts.
 
 </EnvironmentVariable>
 

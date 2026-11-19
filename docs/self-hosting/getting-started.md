@@ -35,6 +35,8 @@ Then, replace `DB_PASSWORD` with the generated password.
 If you let the app generate the encryption key, the db role passwords or the bank transaction hash key for you, you must persist the `/data/secrets` directory inside the container, since that's where the generated secrets are stored. If you lose these secrets, everyone is permanently locked out of your instance, and you may lose all your data. The app also won't start without the bank transaction hash key. More is explained in [Encryption and hash keys](encryption-keys.md).
 :::
 
+The app runs as user 65532 inside its container, and each time it starts it makes that user the owner of everything in `/data`, keeping each file's permissions. If you mount a folder from your machine at `/data` in place of a Docker volume, its files on your machine change owner too, so keep only the app's data in that folder. If the app can't take the folder over, for example on a network share that refuses a change of owner, it stops at start with a message naming the folder and how to fix it.
+
 Besides the database password, the app uses 3 secrets you can set here: `APP_ENCRYPTION_KEY`, `MIGRATOR_DB_PASSWORD`, and `APP_DB_PASSWORD`. They are used to encrypt sensitive data like the OIDC client secrets and for enforcing RLS for db level user data separation. [The bank transaction hash key](#the-bank-transaction-hash-key) covers a fourth.
 
 Before you start using the app, we recommend setting your application encryption key and database role passwords explicitly. If you leave them unset, the app will generate them and save them in `/data/secrets` inside its container. 
@@ -71,6 +73,12 @@ The app also keeps a fourth secret, [`BANK_TRANSACTION_HASH_KEY`](environment-va
 Set [`APP_URL`](environment-variables.md#app_url) to the address you'll use to open the app, such as `https://lumina-finance.example.com`. It's needed for passkeys, single sign-on, and sign-up and password reset emails. [Setting the instance URL](instance-url.md) explains the format and what it's used for.
 
 The app doesn't serve HTTPS on its own, so you'll want to put it behind a reverse proxy. Keep in mind that passkeys won't work without HTTPS, even with `APP_URL` set.
+
+Once your reverse proxy is in place, set [`TRUSTED_PROXIES`](environment-variables.md#trusted_proxies) to its address. The app ignores the visitor's address and the HTTPS a proxy passes along until it's named there, so sign-in cookies aren't marked Secure and [fail2ban](blocking-abuse.md) would ban your proxy.
+
+### Setting up email
+
+Until you set up email, sign-up and password reset emails go to the app's log, links included, and the app warns about this every time it starts. Anyone who can read that log can use those links to get into an account, so please set `EMAIL_BACKEND` to `smtp` as [Email](email.md) explains before inviting anyone else.
 
 ## Starting the app
 
