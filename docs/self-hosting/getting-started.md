@@ -76,6 +76,8 @@ The app doesn't serve HTTPS on its own, so you'll want to put it behind a revers
 
 Once your reverse proxy is in place, set [`TRUSTED_PROXIES`](environment-variables.md#trusted_proxies) to its address. The app ignores the visitor's address and the HTTPS a proxy passes along until it's named there, so sign-in cookies aren't marked Secure and [fail2ban](blocking-abuse.md) would ban your proxy.
 
+The app sends the browser security headers itself, apart from `Strict-Transport-Security`. That header tells browsers to open your address only over HTTPS, and HTTPS ends at your reverse proxy, so please add the header there. The app also refuses to open inside a frame on another page, so a dashboard that embeds the app shows a browser error where the app would be. Please open the app in its own tab or window instead.
+
 ### Setting up email
 
 Until you set up email, sign-up and password reset emails go to the app's log, links included, and the app warns about this every time it starts. Anyone who can read that log can use those links to get into an account, so please set `EMAIL_BACKEND` to `smtp` as [Email](email.md) explains before inviting anyone else.
