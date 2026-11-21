@@ -24,6 +24,7 @@ const sidebars = {
     'self-hosting/encryption-keys',
     'self-hosting/database-role-passwords',
     'self-hosting/blocking-abuse',
+    'self-hosting/maintenance-notice',
     {
       type: 'html',
       value: '<h2>Reference</h2>',
