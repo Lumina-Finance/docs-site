@@ -53,4 +53,8 @@ JWT_REFRESH_PRIVATE_KEY_PATH=/data/signing-keys/refresh.pem
 
 The app exposes its public keys as a JSON Web Key Set (JWKS) at `/api/auth/.well-known/jwks.json`. Gateways and reverse proxies that support JWT verification can use these keys to verify JWT signatures before forwarding requests to the application. For details on how to configure this, please refer to the documentation of the gateway or reverse proxy that you are using.
 
+Some verifiers find the keys through a discovery document instead, and require each token's issuer to equal the one in that document exactly. To publish the document, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina.example.com/api/auth` behind the bundled web server. The app then serves the document at that address followed by `/.well-known/openid-configuration`, to any caller, with no access token needed. It names the issuer, the address of the key set and the RS256 algorithm. An address without a trailing slash is the safer choice, since some verifiers join paths without allowing for one.
+
+Point the verifier's issuer at that same value, and make it require the audience `access`. The app's other tokens, such as the refresh token and sign-up confirmation links, carry the same issuer, and only the audience tells them apart from an access token. Changing the issuer signs everyone out.
+
 If your gateway caches the key set, it may keep checking tokens against the old key after you replace one. Changing [`JWT_ACCESS_KID`](environment-variables.md#jwt_access_kid) when you replace the access key gives the new key a different identifier, which prompts gateways that look keys up by identifier to fetch the key set again.

@@ -162,7 +162,11 @@ How long a refresh token keeps working after the app replaces it with a new one.
 
 <EnvironmentVariable name="JWT_ISSUER" type="Text" defaultValue={<code>lumina-finance</code>}>
 
-The issuer the app includes in its signed tokens.
+The issuer the app includes in its signed tokens. Leave it unset unless a gateway or other token verifier in front of the app needs it.
+
+Set it to an `https://` address ending in `/auth`, such as `https://lumina.example.com/api/auth`, and the app also publishes a discovery document there. A verifier reads the document to find the signing keys. Use the address people reach the app on. With the bundled web server, the app's `/auth` routes sit under `/api`. See [Verifying JWT signatures](signing-keys.md#verifying-jwt-signatures).
+
+Changing the issuer signs everyone out, because existing tokens name the old one, and stops any sign-up email links that haven't been used yet.
 
 </EnvironmentVariable>
 
