@@ -181,6 +181,18 @@ The identifier for the access-token signing key, included in token headers and t
 The identifier for the refresh-token signing key, included in token headers and the public JWKS. As with the access-key identifier, this labels the key without replacing its file.
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="JWT_ACCESS_SECOND_PRIVATE_KEY_PATH" type="File path" defaultValue="Blank" example="/data/keys/access_next.pem">
+
+A second access key, for changing the access key without a gateway refusing tokens. The app lists it in the public JWKS and accepts tokens it signed, but never signs with it, and never generates it. Leave it unset except while you change keys, as [Changing the access key](signing-keys.md#changing-the-access-key) explains. The app won't start if the file is missing, isn't an unencrypted RSA private key, or is the access key itself.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="JWT_ACCESS_SECOND_KID" dependsOn="JWT_ACCESS_SECOND_PRIVATE_KEY_PATH" type="Text" defaultValue="Blank" required={<>When <code>JWT_ACCESS_SECOND_PRIVATE_KEY_PATH</code> is set</>} example="access-2">
+
+The identifier for the second access key, included in the public JWKS. It must differ from `JWT_ACCESS_KID` and `JWT_REFRESH_KID`.
+
+</EnvironmentVariable>
 </dl>
 
 ## Passkeys and second factors

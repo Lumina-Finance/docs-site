@@ -57,4 +57,14 @@ Some verifiers find the keys through a discovery document instead, and require e
 
 Point the verifier's issuer at that same value, and make it require the audience `access`. The app's other tokens, such as the refresh token and sign-up confirmation links, carry the same issuer, and only the audience tells them apart from an access token. Changing the issuer signs everyone out.
 
-If your gateway caches the key set, it may keep checking tokens against the old key after you replace one. Changing [`JWT_ACCESS_KID`](environment-variables.md#jwt_access_kid) when you replace the access key gives the new key a different identifier, which prompts gateways that look keys up by identifier to fetch the key set again.
+### Changing the access key
+
+A gateway that caches the key set can keep an old copy for a while, two hours in some cases. If you swap the access key in one go, the gateway refuses every token the new key signs until it fetches the key set again. To avoid that, publish the new key before the app signs with it, using a second access key. The app lists the second key in the key set and accepts tokens it signed, but never signs with it.
+
+1. Create the new key, give it an identifier no other key uses, and set it as the second key with [`JWT_ACCESS_SECOND_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_second_private_key_path) and [`JWT_ACCESS_SECOND_KID`](environment-variables.md#jwt_access_second_kid). Restart the app. Then wait at least as long as your gateway keeps the key set, counting from when the last copy of the app restarted.
+2. Swap the keys. Point [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_ACCESS_KID`](environment-variables.md#jwt_access_kid) at the new key and its identifier, and the two second-key settings at the old key and its identifier. If you never set an identifier, the old one is `access-kid`. Restart the app. It now signs with the new key, and tokens the old key signed keep working.
+3. Wait until the tokens the old key signed have expired, counting from when the last copy of the app restarted. Sign-up email links last 24 hours, the longest by default. Then remove both second-key settings and restart.
+
+Check the paths before each restart. With the bundled image, a signing key path that points to a missing file gets a newly generated key, and no gateway has seen that key. A second key path that points to a missing file stops the app instead.
+
+If the old key may have leaked, skip these steps and replace it at once, as [Replacing the keys later](#replacing-the-keys-later) describes, since the old key stays trusted for as long as it's the second key. Until your gateway fetches the key set again, it refuses the tokens the new key signs.
