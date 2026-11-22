@@ -61,6 +61,24 @@ The password for `lumina_app`, the role the app uses to handle requests. This ro
 If you leave it unset, the app generates a password and saves it in `/data/secrets/app_db_password`. If that file is lost, it generates a new password and updates the role the next time it starts.
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="PGSSLMODE" type="Text" defaultValue={<code>prefer</code>} example="verify-full">
+
+How the app secures its connection to PostgreSQL. With `verify-full`, every connection uses TLS, and the app checks that the server's certificate comes from the authority in `PGSSLROOTCERT` and covers `DB_HOST`. If the check fails, or the server doesn't offer TLS, the app stops at startup and logs the reason.
+
+Set it when your database runs on another machine. The default, `prefer`, uses TLS when the server offers it but doesn't check the certificate. That suits a database on the same private network.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="PGSSLROOTCERT" type="File path" defaultValue="None" required={<>When <code>PGSSLMODE=verify-full</code></>} dependsOn="PGSSLMODE" example="/certs/database-ca.pem">
+
+The certificate authority bundle `PGSSLMODE=verify-full` checks the server against, such as the bundle your database provider publishes. Mount the file into the app container read-only, readable by everyone, by adding this line under the `app` service's existing `volumes` in `compose.yml`:
+
+```yaml
+      - ./database-ca.pem:/certs/database-ca.pem:ro
+```
+
+</EnvironmentVariable>
 </dl>
 
 ## Instance URL and update checks
