@@ -9,7 +9,7 @@ These lines never hold an email, name, request body or query string, and a sign-
 
 ## The built-in sign-in lock {#sign-in-lock}
 
-The app also locks an email address for 30 minutes after 5 failed sign-in attempts. Wrong passwords and wrong second-factor codes count together, and the lock signs the account out of all its sessions. While an address is locked, the login page says "Too many failed attempts." A completed sign-in clears the count, and waiting out the lock gives all 5 attempts back.
+The app also locks sign-in to an email address for 30 minutes after 5 failed attempts. Wrong passwords and wrong second-factor codes count together. A browser that has signed in to the account before keeps its own count of 5, and every other browser, the Apple apps included, shares one count. Only a lock on a browser's own count signs the account out of all its sessions. While a count is locked, the login page says "Too many failed attempts." A completed sign-in clears the count, and waiting out the lock gives all 5 attempts back.
 
 The count follows the address typed on the sign-in form, so an address with no account locks the same way and nobody can use the lock to find out which addresses have accounts. There's nothing to configure.
 
