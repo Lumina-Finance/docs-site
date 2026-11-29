@@ -46,7 +46,23 @@ You can remove `profile` if you'd rather not share your name, and enter it on th
 
 ### Requiring a verified email address
 
-By default, the app requires the provider to confirm that your email address is verified before it can create a user account through single sign-on. Some self-hosted providers may not verify email addresses, or may not report them as verified. If new sign-ups show <UiElement>Sign-in failed</UiElement> with "Identity provider did not verify the email address", set [`OIDC_REQUIRE_VERIFIED_EMAIL`](environment-variables.md#oidc_require_verified_email) to `false`.
+By default, the app requires the provider to confirm that your email address is verified before it sends the link that creates a user account through single sign-on. Some self-hosted providers may not verify email addresses, or may not report them as verified. If new sign-ups show <UiElement>Sign-in failed</UiElement> with "Identity provider did not verify the email address", set [`OIDC_REQUIRE_VERIFIED_EMAIL`](environment-variables.md#oidc_require_verified_email) to `false`.
+
+With the setting off, someone with an account at your provider can type any email address as their own, and the app will email a link to that address. The account is created only when the address's owner opens the link and signs in with that same provider account, so someone who types an address they don't own gets no account. The address's owner gets emails they can ignore, up to the [daily limit of sign-up emails](email.md#signup-confirmation).
+
+One risk remains with the setting off. If someone can get the address's owner signed in at the provider with their own provider account, opening the link creates an account that person can sign in to.
+
+## Creating an account {#creating-an-account}
+
+Once single sign-on is on, the login and sign-up pages show a button for the provider below their form. When someone without an account uses it, the app confirms their email address before it creates the account:
+
+1. They choose the provider's button and sign in at the provider.
+2. The app asks for their name, base currency and timezone. They select <UiElement>Create account</UiElement>, and the app shows <UiElement>Check your email to finish creating your account</UiElement>.
+3. They open the link in the email. The app shows <UiElement>Thanks for confirming your email</UiElement> and takes them to the provider, where they sign in with the same account again. The app then creates their account and signs them in.
+
+Nothing exists until the last step, so someone who leaves at any point before it has no account. The link works for 24 hours and can also be opened in a browser that's signed in to another account. If someone signs in with a different account at the provider that has no account here, the app asks them to continue with the account they signed up with.
+
+The app sends this email the same way it sends [sign-up confirmation emails](email.md#signup-confirmation), so [email delivery](email.md#configure-smtp) must work before anyone can create an account through the provider. The same daily limit applies, and an address that already has an account is sent nothing.
 
 ## Existing accounts
 
@@ -58,4 +74,4 @@ The email address the provider reports must match the account's email address. I
 
 ## Closing registration {#closing-registration}
 
-Anyone who can sign in to your provider can create an account in the app on their first sign-in. [Closing registration](closing-registration.md) stops that as well as the sign-up form. People whose accounts already have the provider linked keep signing in with it, and anyone with an account can still link it from their security settings.
+Anyone who can sign in to your provider and open the confirmation email sent to the address it reports can create an account in the app. [Closing registration](closing-registration.md) stops that as well as the sign-up form. People whose accounts already have the provider linked keep signing in with it, and anyone with an account can still link it from their security settings.

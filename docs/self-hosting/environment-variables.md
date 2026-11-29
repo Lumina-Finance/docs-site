@@ -356,7 +356,7 @@ The information the app requests from your provider. The default includes your e
 
 <EnvironmentVariable name="OIDC_REQUIRE_VERIFIED_EMAIL" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="true">
 
-Whether your provider must confirm a verified email address before a first sign-in can create a user account. If your self-hosted provider doesn't verify email addresses, set this to `false` to allow user account creation without that confirmation.
+Whether your provider must confirm a verified email address before the app emails the link that creates a user account. If your self-hosted provider doesn't verify email addresses, set this to `false`. An account is still created only after the address's owner opens that emailed link and signs in with the same provider account.
 
 </EnvironmentVariable>
 
