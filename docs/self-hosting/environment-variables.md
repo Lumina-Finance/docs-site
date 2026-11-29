@@ -79,6 +79,26 @@ The certificate authority bundle `PGSSLMODE=verify-full` checks the server again
 ```
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_SIZE" type="Number" defaultValue={<code>5</code>} example="20">
+
+How many database connections the app keeps open to handle requests, at least 1. Raise it when the app serves many requests at once and your PostgreSQL server allows many connections.
+
+The app and the bank sync worker each hold their own pool, so a container running both opens at most twice the sum of `DB_POOL_SIZE` and `DB_POOL_MAX_OVERFLOW` connections. PostgreSQL's `max_connections` must allow the total of every container you run.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_MAX_OVERFLOW" type="Number" defaultValue={<code>10</code>} example="30">
+
+How many connections the app may open beyond `DB_POOL_SIZE` while all of those are busy, at least 0. The app closes the extra connections once they're free. Raise it for the same reason as `DB_POOL_SIZE`, or set it to `0` to keep the app to the pool's size.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_TIMEOUT_SECONDS" type="Duration in seconds" defaultValue={<code>30</code>} example="10">
+
+How many seconds, at least 1, a request waits for a free connection before it fails. Raise it when the app serves many requests at once and they queue for connections in bursts, and lower it to make a request fail sooner instead.
+
+</EnvironmentVariable>
 </dl>
 
 ## Instance URL and update checks
