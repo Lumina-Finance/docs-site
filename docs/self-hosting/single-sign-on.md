@@ -72,6 +72,12 @@ To use the provider from then on, they sign in with their password, go to <UiPat
 
 The email address the provider reports must match the account's email address. If the addresses differ, the link is refused with "The identity provider's email address must match your account's email address" and nothing is linked.
 
+## Changing the provider's issuer {#changing-the-issuer}
+
+If you change `OIDC_GENERIC_ISSUER`, for example to move to a different identity provider, accounts linked under the old issuer no longer sign in through the provider's button. Changing the client ID, client secret, display name or scopes keeps every link.
+
+After the change, each person signs in another way and links the provider again from <UiPath>Settings → Security</UiPath>. Someone whose account has no password or passkey first selects <UiElement>Forgot password?</UiElement> on the login page, which sets a password and removes the account's old links. If you change the issuer back, links from before the change sign in again, except on accounts that reset their password in between.
+
 ## Closing registration {#closing-registration}
 
 Anyone who can sign in to your provider and open the confirmation email sent to the address it reports can create an account in the app. [Closing registration](closing-registration.md) stops that as well as the sign-up form. People whose accounts already have the provider linked keep signing in with it, and anyone with an account can still link it from their security settings.
