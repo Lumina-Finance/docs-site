@@ -335,6 +335,18 @@ The maximum number of password-reset emails a user account can receive in a roll
 The maximum number of sign-up confirmation emails one email address can receive in a rolling 24-hour period. After that, the sign-up form still shows its usual confirmation message, but no further email is sent until the period passes. [Sign-up confirmation emails](email.md#signup-confirmation) explains how sign-up links work.
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="EMAIL_CHANGE_DAILY_LIMIT" type="Number" defaultValue={<code>3</code>}>
+
+The maximum number of times one user account can ask to change its email address in a rolling 24-hour period. After that, the app says which day the user can ask again.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="EMAIL_CHANGE_MONTHLY_LIMIT" type="Number" defaultValue={<code>10</code>}>
+
+The maximum number of times one user account can ask to change its email address in a rolling 30-day period.
+
+</EnvironmentVariable>
 </dl>
 
 ## Single sign-on
