@@ -78,6 +78,10 @@ If you change `OIDC_GENERIC_ISSUER`, for example to move to a different identity
 
 After the change, each person signs in another way and links the provider again from <UiPath>Settings → Security</UiPath>. Someone whose account has no password or passkey first selects <UiElement>Forgot password?</UiElement> on the login page, which sets a password and removes the account's old links. If you change the issuer back, links from before the change sign in again, except on accounts that reset their password in between.
 
+## Removing the provider {#removing-the-provider}
+
+When you remove the provider, switch it off or change its issuer, the app signs out everyone who signed in through it the next time the server starts. Sessions started with a password or a passkey stay signed in. If you offer the provider again, its people can sign in through it again.
+
 ## Closing registration {#closing-registration}
 
 Anyone who can sign in to your provider and open the confirmation email sent to the address it reports can create an account in the app. [Closing registration](closing-registration.md) stops that as well as the sign-up form. People whose accounts already have the provider linked keep signing in with it, and anyone with an account can still link it from their security settings.
