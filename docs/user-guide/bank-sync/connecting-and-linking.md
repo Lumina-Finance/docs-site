@@ -5,6 +5,22 @@ description: Connect a provider with its credential, link each account to one of
 
 Bank sync takes two steps to set up. First you connect your provider in Settings, and that gives the app access to every bank account you hold with the provider. Then you link each of your accounts to the bank account it follows and choose the start of its history. A connection on its own brings in nothing, so you decide which accounts sync.
 
+## Two-factor sign-in {#two-factor-sign-in}
+
+A connection can read your bank accounts, so bank sync needs more than a password to protect it. Before you connect a provider, add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. An account that signs in only through single sign-on, with no password, needs neither. Recovery codes don't count, since they're only a backup for a lost authenticator or passkey.
+
+Until your account has one, <UiPath>Settings → Bank connections</UiPath> says "Bank sync needs two-factor sign-in. Please add an authenticator app or a passkey first.", and its <UiElement>Set up two-factor sign-in</UiElement> link takes you to Security.
+
+If your account already has connections and no longer has an authenticator app, a passkey, or sign-in through single sign-on alone, bank sync is paused rather than stopped for good. This happens when:
+
+- You sign in with a recovery code, which removes your authenticator app and passkeys until you add them again.
+- You set a password on an account that signed in only through single sign-on, in <UiPath>Settings → Security</UiPath> or through a password reset link.
+- Whoever runs your server stops offering your single sign-on provider, or moves it to a new address.
+
+Your accounts keep everything they brought in, and no sync runs until you add an authenticator app or a passkey. Each linked account's status shows <UiElement>Needs two-factor sign-in</UiElement>. Bank connections then says "Bank sync is paused until you set up two-factor sign-in. Please add an authenticator app or a passkey to sync your accounts again." Syncing resumes as soon as you add one. You can still rename or disconnect a connection while bank sync is paused.
+
+While you have a connection, Security won't let you remove your last authenticator app or passkey, or unlink single sign-on when your account has neither. Add another first, or disconnect your connections.
+
 ## Connecting a provider
 
 ### Getting a credential

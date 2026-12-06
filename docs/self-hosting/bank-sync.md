@@ -29,6 +29,8 @@ Then recreate the app to apply the change:
 docker compose up -d
 ```
 
+Bank sync needs two-factor sign-in on each account that uses it. After the update, people who already had connections with only a password see bank sync paused until they add an authenticator app or a passkey, and nothing is lost meanwhile. See [Two-factor sign-in](../user-guide/bank-sync/connecting-and-linking.md#two-factor-sign-in).
+
 ## Closing or turning off a provider {#closing-or-turning-off-a-provider}
 
 Every provider has two settings. Closing a provider stops new connections and keeps the existing ones. Turning a provider off stops the provider completely.

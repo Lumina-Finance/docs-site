@@ -35,6 +35,7 @@ The dot's colour tells you at a glance whether anything needs you:
 | <UiElement>Provider unavailable</UiElement> | Yellow | Your server no longer offers the connection's provider. | Ask whoever runs your server. |
 | <UiElement>Needs bank sign-in</UiElement> | Red | Your bank wants you to sign in again on the provider's site. | Sign in there. |
 | <UiElement>Needs reconnection</UiElement> | Red | The provider no longer accepts the connection, so every account on the connection has stopped syncing. | Reconnect in Settings with a new credential. |
+| <UiElement>Needs two-factor sign-in</UiElement> | Red | Your account no longer has an authenticator app or a passkey, so bank sync is paused. | Add one under <UiPath>Settings → Security</UiPath>. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in). |
 | <UiElement>Choose bank account</UiElement> | Red | The provider now lists the bank account differently, so the app can't tell the listing is the same bank account. | Choose the bank account again. |
 | <UiElement>Sync failure</UiElement> | Red | A sync failed and the app has no next attempt planned. <UiElement>Sync details</UiElement> gives the reason. | Fix the cause, then choose <UiElement>Sync now</UiElement>. |
 | <UiElement>No bank link</UiElement> | Hollow | The account isn't linked to a bank account. | Link the account if you want it to sync. |
@@ -64,6 +65,7 @@ To check for new transactions right away, choose <UiElement>Sync now</UiElement>
 | "Please choose the bank account again first" | Confirm which bank account the account follows. |
 | "Paused until 50 or fewer items wait for review" | Review some of the waiting items. |
 | That the connection has used its requests for the last 24 hours, and when more are available | The connection's daily requests are used up. |
+| "Please set up two-factor sign-in to use bank sync." | Your account has no authenticator app or passkey. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in). |
 | "Bank sync isn't set up on this server yet." | The server isn't running bank sync. Ask whoever runs your server. |
 
 Two of these messages name the provider. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) and [Daily requests](providers/simplefin.md#daily-requests) quote them.
