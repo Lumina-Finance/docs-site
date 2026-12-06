@@ -78,6 +78,8 @@ Once your reverse proxy is in place, set [`TRUSTED_PROXIES`](environment-variabl
 
 The app sends the browser security headers itself, apart from `Strict-Transport-Security`. That header tells browsers to open your address only over HTTPS, and HTTPS ends at your reverse proxy, so please add the header there. The app also refuses to open inside a frame on another page, so a dashboard that embeds the app shows a browser error where the app would be. Please open the app in its own tab or window instead.
 
+Exports reach the browser in parts, and the browser joins them into one file. Each part is its own request, so your reverse proxy has to pass the `Export-Part` request header, and the `Export-Next-Part`, `Export-Part-Index` and `Export-Last-Part` response headers, unchanged. An export stops without a file when any of them is missing. The `Export-Rows-Done` and `Export-Rows-Total` response headers drive the export's progress bar. Without them the file still saves, but the bar shows no progress.
+
 ### Setting up email
 
 Until you set up email, sign-up and password reset emails go to the app's log, links included, and the app warns about this every time it starts. Anyone who can read that log can use those links to get into an account, so please set `EMAIL_BACKEND` to `smtp` as [Email](email.md) explains before inviting anyone else.
