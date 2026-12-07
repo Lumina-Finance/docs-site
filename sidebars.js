@@ -1,5 +1,6 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
+  userGuide: ['user-guide/auto-match'],
   selfHosting: [
     'self-hosting/getting-started',
     'self-hosting/nightly-builds',
