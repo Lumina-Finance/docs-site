@@ -20,7 +20,7 @@ For an instance at `https://lumina-finance.example.com`, the redirect URI is `ht
 Once it's registered as a client, add the provider's values to your `.env` file. Setting [`OIDC_GENERIC_CLIENT_ID`](environment-variables.md#oidc_generic_client_id) turns SSO on, so add `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` at the same time.
 
 :::warning[Incomplete SSO settings stop the app from starting]
-Once `OIDC_GENERIC_CLIENT_ID` is set, the app checks the rest of the SSO settings when it starts. If the issuer, client secret or `APP_URL` is missing, the issuer doesn't use `https://`, or the scopes don't include `openid`, it won't start. Check the logs with `docker compose logs app` to see which setting needs fixing.
+Once `OIDC_GENERIC_CLIENT_ID` is set, the app checks the rest of the SSO settings when it starts. If the issuer, client secret or `APP_URL` is missing, the issuer doesn't use `https://`, the scopes don't include `openid`, or `OIDC_GENERIC_ENDPOINT_HOSTS` lists anything but plain hostnames, it won't start. Check the logs with `docker compose logs app` to see which setting needs fixing.
 :::
 
 :::example
@@ -38,11 +38,21 @@ OIDC_REQUIRE_VERIFIED_EMAIL=true
 
 ### Setting the provider name and scopes
 
-`OIDC_GENERIC_DISPLAY_NAME` sets the provider's name on the sign-in button. It will also use this name to retrieve the OIDC provider's logo from selfh.st’s icon collection. 
+`OIDC_GENERIC_DISPLAY_NAME` sets the provider's name on the sign-in button. When the name matches Authelia, Authentik, Casdoor, Kanidm, Keycloak, Pocket ID, Rauthy or Zitadel, the button also shows that app's logo. The logos come with the app, so showing one makes no request to another site.
 
 The scopes, defined in `OIDC_GENERIC_SCOPES`, tell the provider what information the app requests. The default, `openid email profile`, requests your email address and profile information alongside the required `openid` scope.
 
 You can remove `profile` if you'd rather not share your name, and enter it on the sign-up form instead. Keep `openid` and `email`, though. The app won't start without `openid`, and it needs an email address from your provider to create an account or link one. Most providers only send the email address when `email` is requested, so without it, new sign-ups and new links fail, although people who have already linked their account can still sign in.
+
+### Provider addresses on another host {#endpoint-hosts}
+
+The app reads the provider's sign-in, token, key and user information addresses from its discovery document. It only uses addresses on the issuer's own host. If your provider publishes one of them on another host, add that host to `OIDC_GENERIC_ENDPOINT_HOSTS` as a plain hostname, without `https://`, a port or a path. Separate several with commas:
+
+```dotenv
+OIDC_GENERIC_ENDPOINT_HOSTS=auth.example.com,keys.example.com
+```
+
+Without it, the app refuses the provider, sign-in fails and the logs name the address and its host. Recreate the app after adding the host.
 
 ### Requiring a verified email address
 

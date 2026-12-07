@@ -15,8 +15,13 @@ Yes, for a few things:
 
 - **GitHub and Docker Hub**: to check for new releases. You can turn this off with [`UPDATE_CHECKS_ENABLED`](environment-variables.md#update_checks_enabled).
 - **Frankfurter**: for exchange rates. You can point [`FRANKFURTER_URL`](environment-variables.md#frankfurter_url) at your own Frankfurter instance instead.
-- **Google's favicon service**: for the logo of an institution. This happens on the client side, using your browser. Unfortunately there isn't a way to turn off this call. The only way to prevent this from happening is to not add an institution. An invalid institution website will still trigger the call to Google's favicon service. This may be changed later.
-- **jsDelivr**: for the logo on the single sign-on button and the emoji list in the category icon picker. These are also loaded by your browser and cannot be turned off.
+- **Google's favicon service**: for the logo of an institution that has no logo address of its own, using the institution's website. This happens on the client side, using your browser. Unfortunately there isn't a way to turn off this call. The only way to prevent this from happening is to not add an institution.
+- **Your bank sync provider**: when someone connects a bank, the app contacts the provider they chose, such as SimpleFIN Bridge. You can turn each provider off, as [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) explains.
+- **Your email and single sign-on providers**: if you set them up, the app contacts your SMTP server to send emails and your identity provider to sign people in.
+
+## What happens when someone deletes their profile?
+
+People can delete their own profile in Settings. They confirm with their password and a second factor, or by signing in again with their provider. The app signs them out everywhere, disconnects their bank connections and deletes everything the profile holds, such as accounts, transactions and budgets, in the background. If the app restarts partway, its cleanup finishes the deletion. The cleanup runs every 12 hours. Your database backups keep the data until you remove them.
 
 ## Why are you building Lumina Finance when other personal finance tools already exist?
 

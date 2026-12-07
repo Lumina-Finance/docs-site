@@ -16,7 +16,7 @@ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out access_private
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out refresh_private.pem
 ```
 
-Keep the existing filenames and make sure the app can read both files. You don't need to change any mounts or environment variables when using these default paths.
+Keep the existing filenames. You don't need to change any mounts or environment variables when using these default paths. With the packaged `compose.yml`, the app makes user 65532 the owner of everything under `/data` each time it starts, so files you copy in need no permission change.
 
 :::warning[Invalid key files are deleted]
 When the app starts, it deletes a key file that's empty, protected by a passphrase or can't be read as a private key, and generates a new key in its place. This applies to files at a custom path too, so keep a copy of your keys outside the container. Other key types, such as EC keys, pass this check but stop the app from starting, since only RSA keys are supported.
@@ -38,7 +38,7 @@ Replacing the signing keys doesn't touch your stored data. To undo a replacement
 
 ## Using another directory or filename
 
-If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
+If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. The app runs as user 65532, so that user needs to be able to read both files, and the app only takes ownership of files under `/data`. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
 
 :::example
 To use `access.pem` and `refresh.pem` in `/data/signing-keys`, set:

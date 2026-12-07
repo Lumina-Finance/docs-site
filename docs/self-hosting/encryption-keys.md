@@ -3,7 +3,7 @@ title: Encryption and hash keys
 description: Rotate your application encryption key, and back up or reset the bank transaction hash key.
 ---
 
-Your application encryption key protects stored secrets, including those used for two-factor authentication and single sign-on. The bank transaction hash key lets the app skip transactions you already have when you import a statement again. This page explains how to rotate the encryption key, re-encrypt those secrets, and apply the replacement to your instance, and how to back up or reset the hash key.
+Your application encryption key protects stored secrets, including those used for two-factor authentication and single sign-on. The bank transaction hash key lets the app skip transactions you already have when you import a statement again or sync a bank. This page explains how to rotate the encryption key, re-encrypt those secrets, and apply the replacement to your instance, and how to back up or reset the hash key.
 
 ## Required preparations
 
@@ -32,6 +32,8 @@ Stop the app container while leaving PostgreSQL running so the rotation command 
 ```bash
 docker compose stop app
 ```
+
+The bank sync worker runs inside the app's container, so this stops it too. If you run the worker in a container of its own, stop that container as well. The command refuses to rotate while either one is still connected to the database.
 
 ### Generating a replacement key
 
@@ -80,7 +82,9 @@ Then, check that the app starts and that you can use your existing TOTP authenti
 
 ## The bank transaction hash key {#bank-transaction-hash-key}
 
-When you import an OFX or QFX statement, Lumina Finance doesn't keep your bank account numbers or the bank's transaction IDs. It keeps only a keyed hash of each one, so importing the same statement again skips the transactions you already have. The app makes those hashes with [`BANK_TRANSACTION_HASH_KEY`](environment-variables.md#bank_transaction_hash_key). The key can't be rotated, since the app doesn't keep what the hashes were made from.
+When you import an OFX or QFX statement or sync a bank, Lumina Finance doesn't keep your bank account numbers or the bank's transaction IDs. It keeps only a keyed hash of each one, so importing the same statement again skips the transactions you already have, and bank sync recognizes the ones it fetches again. The app makes those hashes with [`BANK_TRANSACTION_HASH_KEY`](environment-variables.md#bank_transaction_hash_key). The key can't be rotated, since the app doesn't keep what the hashes were made from.
+
+The app also derives the keys for its sign-in lock records from this key. If you change it, the saved lock counts and the browsers the app remembers from earlier sign-ins no longer match. Each browser is remembered again at its next sign-in.
 
 ### Backing up the key
 
@@ -91,7 +95,9 @@ The database records which key its hashes were made with, and the app checks the
 ### Resetting a lost key {#reset-the-bank-transaction-hash-key}
 
 :::warning[Resetting means duplicate transactions on re-import]
-Your transactions and their balances stay as they are, but the app can no longer tell which ones came from a statement. If you import a statement you've already imported, its transactions come in again, so you'll need to remove the duplicates yourself.
+Your transactions and their balances stay as they are, but the app can no longer tell which ones came from a statement or a bank sync. If you import a statement you've already imported, its transactions come in again, so you'll need to remove the duplicates yourself.
+
+Bank sync also fetches the last few days again each time, so after a reset it sends those transactions back for review, even the ones people approved. It stops passing the bank's later corrections and removals on to the transactions the app already saved.
 :::
 
 If the key is lost, you can tell the app to start over with a new one. Stop the app container while leaving PostgreSQL running:
@@ -116,4 +122,4 @@ Once it succeeds, start the app:
 docker compose up -d app
 ```
 
-If the app won't start because the key is missing and you haven't imported an OFX or QFX statement yet, you can reset the key without losing anything.
+If the app won't start because the key is missing and nobody has imported an OFX or QFX statement or synced a bank yet, you can reset the key without losing anything.

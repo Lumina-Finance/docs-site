@@ -12,7 +12,7 @@ Environment variables are the settings you put in `.env` to configure your Lumin
 <dl>
 <EnvironmentVariable name="APP_IMAGE_TAG" type="Text" defaultValue={<code>latest</code>}>
 
-The Lumina Finance Docker image tag. Pinning a version doesn't disable [update checks](update-checks.md).
+The Lumina Finance Docker image tag. Pinning a version doesn't disable [update checks](update-checks.md). Set it to `nightly` to try [nightly builds](nightly-builds.md).
 
 </EnvironmentVariable>
 
@@ -36,13 +36,13 @@ The database the app connects to.
 
 <EnvironmentVariable name="DB_USER" type="Text" defaultValue="None" required="Always" example="lumina">
 
-The PostgreSQL admin role the app uses at startup to create its separate migration and application roles.
+The PostgreSQL admin role the app uses at startup to create its separate migration and application roles. It doesn't need to be a superuser. It needs the right to create roles, and to own the database and its `public` schema or hold the privileges on them with the grant option.
 
 </EnvironmentVariable>
 
 <EnvironmentVariable name="DB_PASSWORD" type="Secret" defaultValue="None" required="Always">
 
-The password for the PostgreSQL admin role.
+The password for the PostgreSQL admin role. The app uses it only while it starts, and the processes that keep running never hold it.
 
 For an existing database, this value must match its **admin** password.
 
@@ -99,6 +99,12 @@ How many connections the app may open beyond `DB_POOL_SIZE` while all of those a
 How many seconds, at least 1, a request waits for a free connection before it fails. Raise it when the app serves many requests at once and they queue for connections in bursts, and lower it to make a request fail sooner instead.
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="REQUEST_STATEMENT_TIMEOUT_SECONDS" type="Duration in seconds" defaultValue={<code>60</code>} example="30">
+
+The longest, from 1 to 60 seconds, that one database query made for a request may run before the database stops it. The person then sees "Oops, the server took too long to answer. Please try again". The database role the app uses stops any query after 60 seconds, so a higher value isn't accepted. Imports the app saves after answering the request and bank sync keep the 60 seconds.
+
+</EnvironmentVariable>
 </dl>
 
 ## Instance URL and update checks
@@ -112,9 +118,9 @@ See [Setting the URL](instance-url.md#setting-the-url) for the matching `.env` c
 
 </EnvironmentVariable>
 
-<EnvironmentVariable name="UPDATE_CHECKS_ENABLED" type="Boolean" defaultValue={<code>false</code>} values={<><code>true</code> · <code>false</code></>} example="true">
+<EnvironmentVariable name="UPDATE_CHECKS_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether the app checks GitHub releases and Docker Hub for a newer version. The example `.env` file sets it to `true`. Set it to `false` to turn off the checks and their notices. [Automatic update checks](update-checks.md) explains when you'll see an update.
+Controls whether the app checks GitHub releases and Docker Hub for a newer version. The Docker image and the example `.env` file both set it to `true`. Set it to `false` to turn off the checks and their notices. [Automatic update checks](update-checks.md) explains when you'll see an update.
 
 </EnvironmentVariable>
 </dl>
@@ -162,7 +168,7 @@ Keep this key safe, since losing it permanently locks everyone out of your insta
 
 <EnvironmentVariable name="BANK_TRANSACTION_HASH_KEY" type="Secret" defaultValue="Generated on first start">
 
-The key the app uses to hash the bank account and each transaction's bank ID when you import an OFX or QFX statement, so it can skip transactions you already have without keeping your account numbers or the bank's IDs. It must be 64 lower-case hex characters, such as the output of `openssl rand -hex 32`. If you don't supply one, the app generates it on first start and saves it in `/data/secrets/bank_transaction_hash_key`.
+The key the app uses to hash the bank account and each transaction's bank ID when you import an OFX or QFX statement or sync a bank, so it can skip transactions you already have without keeping your account numbers or the bank's IDs. It must be 64 lower-case hex characters, such as the output of `openssl rand -hex 32`. If you don't supply one, the app generates it on first start and saves it in `/data/secrets/bank_transaction_hash_key`.
 
 Back this key up with your database. The app checks it every time it starts, and won't start if it's missing or doesn't match the one your saved transactions were hashed with. If you've lost it, follow [Resetting a lost key](encryption-keys.md#reset-the-bank-transaction-hash-key).
 
@@ -188,7 +194,7 @@ How long an access token is valid.
 
 <EnvironmentVariable name="JWT_REFRESH_TOKEN_EXPIRE_SECONDS" type="Duration in seconds" defaultValue={<code>86400</code>}>
 
-How long a refresh token is valid.
+How long a refresh token is valid. A session also ends 30 days after sign-in, however often it renews. Each person can have 10 signed-in sessions at once, and a new sign-in beyond that ends the session renewed longest ago.
 
 </EnvironmentVariable>
 
@@ -274,7 +280,7 @@ How long you have to confirm an MFA setup. This covers authenticator apps and pa
 <dl>
 <EnvironmentVariable name="EMAIL_BACKEND" type="Choice" defaultValue={<code>logging</code>} values={<><code>logging</code> · <code>smtp</code></>} example="smtp">
 
-How the app handles outgoing sign-up confirmation and password-reset emails. Set it to `smtp` to send them through your email provider. The default, `logging`, writes the messages and their links to log, and the app warns about it every time it starts.
+How the app handles its outgoing emails, such as sign-up confirmation, password-reset and email change links. Set it to `smtp` to send them through your email provider. The default, `logging`, writes the messages and their links to log, and the app warns about it every time it starts.
 
 </EnvironmentVariable>
 
@@ -338,13 +344,13 @@ The maximum number of sign-up confirmation emails one email address can receive 
 
 <EnvironmentVariable name="EMAIL_CHANGE_DAILY_LIMIT" type="Number" defaultValue={<code>3</code>}>
 
-The maximum number of times one user account can ask to change its email address in a rolling 24-hour period. After that, the app says which day the user can ask again.
+The maximum number of times one user account can ask to change its email address in a rolling 24-hour period. Every request counts, including one for an address another account already uses. After that, the app says which day the user can ask again.
 
 </EnvironmentVariable>
 
 <EnvironmentVariable name="EMAIL_CHANGE_MONTHLY_LIMIT" type="Number" defaultValue={<code>10</code>}>
 
-The maximum number of times one user account can ask to change its email address in a rolling 30-day period.
+The maximum number of times one user account can ask to change its email address in a rolling 30-day period. The app counts it the same way as the daily limit.
 
 </EnvironmentVariable>
 </dl>
@@ -352,7 +358,7 @@ The maximum number of times one user account can ask to change its email address
 ## Single sign-on
 
 :::warning[SSO settings are checked when the app starts]
-Setting `OIDC_GENERIC_CLIENT_ID` turns SSO on. From then on, `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` must all be set, the issuer must use `https://`, and `OIDC_GENERIC_SCOPES` must include `openid`. If any of these is missing or invalid, the app won't start, and its logs name the setting at fault. An `APP_URL` that's set but wrong lets the app start, but sign-in fails when the provider sends you back.
+Setting `OIDC_GENERIC_CLIENT_ID` turns SSO on. From then on, `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` must all be set, the issuer must use `https://`, `OIDC_GENERIC_SCOPES` must include `openid`, and `OIDC_GENERIC_ENDPOINT_HOSTS` may list only plain hostnames. If any of these is missing or invalid, the app won't start, and its logs name the setting at fault. An `APP_URL` that's set but wrong lets the app start, but sign-in fails when the provider sends you back.
 :::
 
 <dl>
@@ -376,7 +382,13 @@ The client secret issued with your client ID.
 
 <EnvironmentVariable name="OIDC_GENERIC_DISPLAY_NAME" type="Text" defaultValue={<code>OIDC</code>} usedWith={<>An enabled OIDC provider</>} example="'Authentik'">
 
-The provider name on the sign-in button. Use a name you'll recognize, such as `Authentik`. When the name matches a supported self-hosted app, its logo appears on the button.
+The provider name on the sign-in button, up to 100 characters. Use a name you'll recognize, such as `Authentik`. When the name matches Authelia, Authentik, Casdoor, Kanidm, Keycloak, Pocket ID, Rauthy or Zitadel, that app's logo appears on the button. The logos come with the app, so showing one makes no request to another site.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="OIDC_GENERIC_ENDPOINT_HOSTS" type="Comma-separated list" defaultValue="Blank" usedWith={<>An enabled OIDC provider</>} example="auth.example.com">
+
+The hostnames, besides the issuer's own, that the provider's sign-in, token, key and user information addresses may use. The app reads those addresses from the provider's discovery document and refuses a provider whose addresses sit on any other host, so its logs name the address. List each host by name only, without `https://`, a port or a path. [Provider addresses on another host](single-sign-on.md#endpoint-hosts) explains when you need it.
 
 </EnvironmentVariable>
 
@@ -414,13 +426,19 @@ How long a fresh confirmation with your provider remains valid for a sensitive a
 ## Bank sync
 
 :::note[Bank sync settings are checked when the app starts]
-The app won't start with an unusable value in this section or the next. [Bank sync](bank-sync.md) explains when to change each setting.
+The app won't start with an unusable value in any of the bank sync sections. [Bank sync](bank-sync.md) explains when to change each setting.
 :::
 
 <dl>
 <EnvironmentVariable name="BANK_SYNC_WORKER_CONCURRENCY" type="Number" defaultValue={<code>2</code>} example="4">
 
 How many connections the bank sync worker syncs at the same time. The value must be a whole number of at least 1.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="RUN_BANK_SYNC_WORKER" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Whether the app's container also runs the bank sync worker. The container starts it only while a bank provider is on. Set the variable to `false` when you run the worker in a container of its own, started with the `worker` command on the same `.env` file and `/data` volume. A value that isn't `true` or `false` stops the container at startup. [How bank sync runs](bank-sync.md#how-it-runs) explains what the worker does.
 
 </EnvironmentVariable>
 </dl>
@@ -452,9 +470,97 @@ The earliest start, in calendar months back, for an import from SimpleFIN. The v
 
 </EnvironmentVariable>
 
-<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_DAILY_REQUESTS" type="Number" defaultValue={<code>20</code>} example="12">
+<EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_DAILY_REQUESTS" type="Number" defaultValue={<code>24</code>} example="12">
 
 The most requests each SimpleFIN connection makes in any rolling 24 hours. Imports, daily syncs, retries and syncs people start by hand all add to the total. The value must be a whole number from 1 to 24.
+
+</EnvironmentVariable>
+</dl>
+
+## Lunch Flow bank sync
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_LUNCHFLOW_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether Lunch Flow is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Lunch Flow, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_LUNCHFLOW_OFFERED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether people can add new Lunch Flow connections. Set the variable to `false` to keep existing connections syncing, linking, reconnecting and disconnecting while refusing new connections.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_LUNCHFLOW_DAILY_REQUESTS" type="Number" defaultValue={<code>24</code>} example="12">
+
+The most times each Lunch Flow connection may import, sync or list its accounts in any rolling 24 hours. Each one counts once, however many requests it sends to Lunch Flow. Daily syncs, retries and syncs people start by hand all add to the total. The value must be a whole number of at least 1.
+
+</EnvironmentVariable>
+</dl>
+
+## Akahu bank sync
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_AKAHU_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether Akahu is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Akahu, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_AKAHU_OFFERED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether people can add new Akahu connections. Set the variable to `false` to keep existing connections syncing, linking, reconnecting and disconnecting while refusing new connections.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_AKAHU_DAILY_REQUESTS" type="Number" defaultValue={<code>24</code>} example="12">
+
+The most times each Akahu connection may import, sync or list its accounts in any rolling 24 hours. Each one counts once, however many requests it sends to Akahu. Daily syncs, retries and syncs people start by hand all add to the total. The value must be a whole number of at least 1.
+
+</EnvironmentVariable>
+</dl>
+
+## Pluggy bank sync
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_PLUGGY_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether Pluggy is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Pluggy, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_PLUGGY_OFFERED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether people can add new Pluggy connections. Set the variable to `false` to keep existing connections syncing, linking, reconnecting and disconnecting while refusing new connections.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_PLUGGY_DAILY_REQUESTS" type="Number" defaultValue={<code>24</code>} example="12">
+
+The most times each Pluggy connection may import, sync or list its accounts in any rolling 24 hours. Each one counts once, however many requests it sends to Pluggy. Daily syncs, retries and syncs people start by hand all add to the total. The value must be a whole number of at least 1.
+
+</EnvironmentVariable>
+</dl>
+
+## Enable Banking bank sync
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_ENABLE_BANKING_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether Enable Banking is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Enable Banking, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_ENABLE_BANKING_OFFERED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
+
+Controls whether people can add new Enable Banking connections. Set the variable to `false` to keep existing connections syncing, linking, reconnecting and disconnecting while refusing new connections.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="BANK_SYNC_ENABLE_BANKING_DAILY_REQUESTS" type="Number" defaultValue={<code>4</code>} example="2">
+
+The most times each Enable Banking connection may import, sync or list its accounts in any rolling 24 hours. Each one counts once, however many requests it sends to Enable Banking. Daily syncs, retries and syncs people start by hand all add to the total. The value must be a whole number of at least 1.
 
 </EnvironmentVariable>
 </dl>
@@ -474,7 +580,9 @@ The URL the app uses to retrieve exchange rates. To use your own Frankfurter ins
 
 <EnvironmentVariable name="VALKEY_URL" type="URL" defaultValue="Blank" example="valkey://valkey:6379">
 
-The address of the cache the app keeps exchange rates in. Leave it blank to turn the cache off, and the app asks Frankfurter for rates every time it needs them. The example `.env` file points it at the `valkey` service in the packaged `compose.yml`.
+The address of the cache the app keeps exchange rates in. Leave it blank to turn the cache off, and the app asks Frankfurter for rates every time it needs them. The app does the same while the cache doesn't answer. The example `.env` file points it at the `valkey` service in the packaged `compose.yml`.
+
+Write it as `valkey://host:port`, as `valkeys://host:port` for a connection over TLS, or as `unix:///path/to/socket`. A database number can follow the port, such as `valkey://valkey:6379/1`. The `redis://` and `rediss://` forms work the same way, and a query or fragment is refused. A value the app can't use stops it at startup.
 
 If your `compose.yml` has no `valkey` service, add it under `services`, next to `app` and `postgres`:
 
@@ -489,6 +597,12 @@ valkey:
     timeout: 5s
     retries: 5
 ```
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="VALKEY_CLUSTER" type="Boolean" defaultValue={<code>false</code>} values={<><code>true</code> · <code>false</code></>} usedWith={<code>VALKEY_URL</code>} example="true">
+
+Whether the app connects with the cluster protocol, for a ValKey server that spreads its keys over several machines. It needs a TLS address in `VALKEY_URL`, such as `valkeys://valkey.example.com:6379`, and no database number other than 0. The app stops at startup when `VALKEY_CLUSTER` is `true` and `VALKEY_URL` is blank, isn't a TLS address or names another database. The packaged `valkey` service isn't a cluster, so leave the setting off for it.
 
 </EnvironmentVariable>
 </dl>

@@ -32,7 +32,7 @@ Then, replace `DB_PASSWORD` with the generated password.
 ### Setting encryption keys and db role passwords
 
 :::danger[Persisting the secrets directory]
-If you let the app generate the encryption key, the db role passwords or the bank transaction hash key for you, you must persist the `/data/secrets` directory inside the container, since that's where the generated secrets are stored. If you lose these secrets, everyone is permanently locked out of your instance, and you may lose all your data. The app also won't start without the bank transaction hash key. More is explained in [Encryption and hash keys](encryption-keys.md).
+If you let the app generate the encryption key, the db role passwords or the bank transaction hash key for you, you must persist the `/data/secrets` directory inside the container, since that's where the generated secrets are stored. If you lose the encryption key, everyone is permanently locked out of your instance, and you may lose all your data. The app also won't start without the bank transaction hash key, and starting over with a new one has a cost. Lost database role passwords are the exception, since the app generates new ones. More is explained in [Encryption and hash keys](encryption-keys.md).
 :::
 
 The app runs as user 65532 inside its container, and each time it starts it makes that user the owner of everything in `/data`, keeping each file's permissions. If you mount a folder from your machine at `/data` in place of a Docker volume, its files on your machine change owner too, so keep only the app's data in that folder. If the app can't take the folder over, for example on a network share that refuses a change of owner, it stops at start with a message naming the folder and how to fix it.
@@ -86,7 +86,9 @@ Until you set up email, sign-up and password reset emails go to the app's log, l
 
 ## Starting the app
 
-To start the app, simply run `docker compose up -d`, and open `http://localhost:8080` once it is ready.
+To start the app, simply run `docker compose up -d`, and open `http://localhost:8080` once it is ready. The container checks `/api/health` every 30 seconds, so `docker compose ps` shows the app as healthy once that answers.
+
+When you stop or recreate the container, a running bank sync worker finishes the sync in progress first. The packaged `compose.yml` gives it 6 minutes to do that with `stop_grace_period`. If your `compose.yml` lacks that line, [Updating an existing install](bank-sync.md#existing-installs) shows it.
 
 ## Closing registration
 
