@@ -3,7 +3,7 @@ title: SimpleFIN
 description: Get a setup token, add the connection, and learn how far back SimpleFIN reaches, how it limits requests and how to revoke its access.
 ---
 
-This page covers what is specific to SimpleFIN. The rest of the bank sync guide applies to every provider and links here for every SimpleFIN difference.
+This page covers what is specific to SimpleFIN. The rest of the bank sync guide applies to every provider and links here for every SimpleFIN difference. The app marks SimpleFIN as <UiElement>Beta</UiElement>.
 
 ## About SimpleFIN {#about}
 
@@ -70,9 +70,9 @@ When a bank keeps less history than you asked for, the account shows a reminder 
 
 ## Daily requests {#daily-requests}
 
-Each connection can make 20 SimpleFIN requests in any 24 hours, unless whoever runs your server sets another number from 1 to 24. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> share the requests. <UiElement>Requests, 24 hours</UiElement> in the connection's details shows how many are left, such as "18 of 20 left".
+Each connection can make 24 SimpleFIN requests in any 24 hours, unless whoever runs your server sets a lower number. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> share the requests. <UiElement>Requests, 24 hours</UiElement> in the connection's details shows how many are left, such as "18 of 24 left".
 
-When none are left, the next sync waits for a free request. <UiElement>Sync now</UiElement> then says "This connection has used its 20 SimpleFIN requests in the last 24 hours. More are available in 3 hours."
+When none are left, the next sync waits for a free request. <UiElement>Sync now</UiElement> then says "This connection has used its 24 SimpleFIN requests in the last 24 hours. More are available in 3 hours." When SimpleFIN Bridge itself asks the app to make fewer requests, it says "SimpleFIN says this connection has reached its request limit. More are available in 3 hours."
 
 ## Signing in to a bank again {#signing-in-to-a-bank-again}
 
@@ -99,7 +99,7 @@ Other pages describe these messages in general terms. The app words them this wa
 | Where you see it | The app says |
 |-|-|
 | A bank transaction in your ledger, on its bank icon | "From SimpleFIN" |
-| A refused change on a day the bank supplies | "SimpleFIN supplies this account's transactions from Jul 1, 2026 to today" |
+| A refused file import or bulk edit on a day the bank supplies | "SimpleFIN supplies this account's transactions from Jul 1, 2026 to today" |
 | A refused move to another account | "While the account is linked, transactions from SimpleFIN stay in Visa" |
 | A refused delete | "Imported from SimpleFIN. While Visa is linked, please edit this transaction instead" |
 | A refused archive | "This account is linked to SimpleFIN. Please unlink the account first." |

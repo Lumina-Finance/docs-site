@@ -3,11 +3,11 @@ title: Linked accounts
 description: What changes while an account follows a bank account, and how to unlink an account or disconnect a connection.
 ---
 
-Once an account is linked, its bank supplies the account's transactions from the start day of its import. A few things work differently as a result, all so that nothing counts twice. This page explains what changes, and how to unlink an account or disconnect a connection when you no longer want an account to sync.
+Once an account is linked, its bank supplies the account's transactions from the start day of its import. A few things work differently as a result, all so that nothing counts twice. This page explains what changes, and how to unlink an account or disconnect a connection when you want an account to stop syncing.
 
 ## Adding your own transactions
 
-The bank supplies every transaction from the import's start through today, so the app refuses transactions you try to place on those days. The refusal says that the provider supplies the account's transactions from the import's start date to today. The refusal applies to these actions:
+The bank supplies every transaction from the import's start through today, so the app refuses transactions you try to place on those days. The refusal applies to these actions:
 
 - Adding a transaction.
 - Changing a transaction's date or account so that the transaction lands on those days.
@@ -15,10 +15,12 @@ The bank supplies every transaction from the import's start through today, so th
 - Committing a file import.
 - Recording a starting balance.
 
+In the transaction dialogue, the calendar greys out the days the bank supplies. The dialogue says "Bank sync adds this account's transactions from Jul 1, 2026 to today, so they can't be added by hand. Please choose an earlier date or another account." A bulk edit, a file import or a starting balance names the provider instead, saying that the provider supplies the account's transactions from the import's start date to today.
+
 Days before the import's start stay yours to keep by hand, and so do dates after today. <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank takes over. Transactions you already entered on supplied days stay in place.
 
 :::example[A purchase the bank hasn't sent yet]
-Your Visa is linked with history from Jul 1, 2026. You want to add this morning's lunch before the bank settles it, and the app says the provider supplies the account's transactions from Jul 1, 2026 to today. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) quotes the wording.
+Your Visa is linked with history from Jul 1, 2026. You want to add this morning's lunch before the bank settles it, and the app says bank sync adds the account's transactions from Jul 1, 2026 to today, so they can't be added by hand. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) quotes the wording that names the provider.
 
 You don't need to add the lunch. The lunch may already show as pending, and once the bank settles it, the lunch arrives in your review list with its merchant and category left for you.
 :::
@@ -30,7 +32,7 @@ You can edit a transaction from the bank like any other, including its date and 
 - **Moving** a bank transaction to another account fails with a message that transactions from the provider stay in the account as long as the account has a link.
 - **Deleting** a bank transaction fails with a message that names the provider and asks you to edit the transaction instead as long as the account has a link.
 
-Both work again once you unlink the account. A transaction you move or delete then no longer belongs to the bank, so if the bank sends the transaction again, it arrives as a new item to review. Deleting the account itself removes its link along with its transactions.
+Both work again once you unlink the account. A transaction you move or delete then stops belonging to the bank, so if the bank sends the transaction again, it arrives as a new item to review. Deleting the account itself removes its link along with its transactions.
 
 ## Archiving a linked account
 
@@ -46,7 +48,7 @@ After unlinking, the account is yours to keep by hand again. Its <UiElement>Bank
 
 ### Linking again
 
-To start syncing again, choose <UiElement>Reconnect bank account</UiElement> in the <UiElement>Bank link</UiElement> section. The steps match the first time, and the bank account the account followed before is marked "Same account as before". You choose where the history starts again, and the last button reads <UiElement>Relink</UiElement>. Transactions the app already brought in don't arrive a second time.
+To start syncing again, choose <UiElement>Reconnect bank account</UiElement> in the <UiElement>Bank link</UiElement> section. The steps match the first time, and the bank account the account followed before is marked "Same account as before", and one under the same name is marked "Same name as before". You choose where the history starts again, and the last button reads <UiElement>Relink</UiElement>. Transactions the app already brought in don't arrive a second time.
 
 ## Disconnecting a connection {#disconnecting-a-connection}
 

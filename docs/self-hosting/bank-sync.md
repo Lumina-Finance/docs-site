@@ -3,13 +3,15 @@ title: Bank sync
 description: Set up bank sync on your instance, turn providers on or off, and set the worker's limits, with a section for each provider.
 ---
 
-Bank sync lets everyone on your instance bring in transactions from their banks through a provider, instead of importing files. The fetching runs in the background inside the app's container, so you add no extra service. This page covers what to check on an existing install, how to close or turn off a provider, and the settings that shape the workload of bank sync. Each provider has its own section at the end, with its settings and its permitted servers.
+Bank sync lets everyone on your instance bring in transactions from their banks through a provider, instead of importing files. The fetching runs in the background inside the app's container, so you add no extra service. This page covers what to check on an existing install, how to close or turn off a provider, and the settings that shape the workload of bank sync. Each provider has its own section at the end, with the settings that belong to it. The app marks every provider as <UiElement>Beta</UiElement> in its list of providers.
 
 ## How bank sync runs {#how-it-runs}
 
-When the app's container starts, the container also starts a background worker, as long as a bank provider is on. A standard install has one on by default, so it needs no setup. The worker uses the same `.env` file and the same `/data` volume as the app.
+When the app's container starts, the container also starts a background worker, as long as a bank provider is on. A standard install has every provider on by default, so it needs no setup. The worker uses the same `.env` file and the same `/data` volume as the app. If you would rather run the worker in a container of its own, see [`RUN_BANK_SYNC_WORKER`](environment-variables.md#run_bank_sync_worker).
 
-The worker looks for accounts that are due a sync every 5 minutes. The worker also runs each account's first import, the syncs people start with <UiElement>Sync now</UiElement>, the retries after a failed attempt, and the emails that tell people when a connection needs them.
+Before the worker takes any work, it waits until the app has migrated the database. It then checks that each provider's settings are usable and that your encryption key and bank transaction hash key are the ones your database was made with. If a check fails, the worker stops with an error in the log.
+
+The worker looks for accounts that are due a sync every 5 minutes. A sync takes in every account on a connection that is due within the next 12 hours, so the accounts of one connection sync together. The worker also runs each account's first import, the syncs people start with <UiElement>Sync now</UiElement>, the retries after a failed attempt, and the emails that tell people when a connection needs them. It ends a sync that runs longer than 5 minutes and counts the sync as a failed attempt.
 
 When the worker hasn't checked in for 15 minutes, the app holds back adding connections, linking accounts and <UiElement>Sync now</UiElement>, and says "Bank sync isn't set up on this server yet." in their place. Reviewing transactions that are already waiting stays available.
 
@@ -29,7 +31,7 @@ Then recreate the app to apply the change:
 docker compose up -d
 ```
 
-Bank sync needs two-factor sign-in on each account that uses it. After the update, people who already had connections with only a password see bank sync paused until they add an authenticator app or a passkey, and nothing is lost meanwhile. See [Two-factor sign-in](../user-guide/bank-sync/connecting-and-linking.md#two-factor-sign-in).
+Bank sync needs two-factor sign-in on each account that uses it, meaning an authenticator app or a passkey. An account that signs in only through single sign-on needs neither. After the update, people who already had connections with only a password see bank sync paused until they add an authenticator app or a passkey, and nothing is lost meanwhile. See [Two-factor sign-in](../user-guide/bank-sync/connecting-and-linking.md#two-factor-sign-in).
 
 ## Closing or turning off a provider {#closing-or-turning-off-a-provider}
 
@@ -90,4 +92,34 @@ The checks run on every request, so removing a server from the list stops the co
 Two settings shape SimpleFIN's workload:
 
 - [`BANK_SYNC_SIMPLEFIN_HISTORY_MONTHS`](environment-variables.md#bank_sync_simplefin_history_months) sets the earliest start of an import. With the default of 12, someone linking an account on October 9, 2026 can start as early as October 1, 2025. A change applies to imports started afterwards.
-- [`BANK_SYNC_SIMPLEFIN_DAILY_REQUESTS`](environment-variables.md#bank_sync_simplefin_daily_requests) caps the requests each connection makes in any 24 hours. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> all share the cap, and people can see how many requests they have left under <UiElement>Requests, 24 hours</UiElement> in the connection's details. The default is 20 and the highest value is 24.
+- [`BANK_SYNC_SIMPLEFIN_DAILY_REQUESTS`](environment-variables.md#bank_sync_simplefin_daily_requests) caps the requests each connection makes in any 24 hours. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> all share the cap, and people can see how many requests they have left under <UiElement>Requests, 24 hours</UiElement> in the connection's details. The default is 24, and that is also the highest value.
+
+## Lunch Flow {#lunch-flow}
+
+Lunch Flow is on by default. People connect it with an API key, and [Lunch Flow](../user-guide/bank-sync/providers/lunch-flow.md) in the user guide covers their side. The app contacts only Lunch Flow's own server, so no setting adds another.
+
+- [`BANK_SYNC_LUNCHFLOW_OFFERED`](environment-variables.md#bank_sync_lunchflow_offered) closes Lunch Flow, and [`BANK_SYNC_LUNCHFLOW_ENABLED`](environment-variables.md#bank_sync_lunchflow_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
+- [`BANK_SYNC_LUNCHFLOW_DAILY_REQUESTS`](environment-variables.md#bank_sync_lunchflow_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
+
+## Akahu {#akahu}
+
+Akahu is on by default. People connect it with the tokens of their own Akahu personal app, and [Akahu](../user-guide/bank-sync/providers/akahu.md) in the user guide covers their side. The app contacts only Akahu's own server, so no setting adds another.
+
+- [`BANK_SYNC_AKAHU_OFFERED`](environment-variables.md#bank_sync_akahu_offered) closes Akahu, and [`BANK_SYNC_AKAHU_ENABLED`](environment-variables.md#bank_sync_akahu_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
+- [`BANK_SYNC_AKAHU_DAILY_REQUESTS`](environment-variables.md#bank_sync_akahu_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
+
+## Pluggy {#pluggy}
+
+Pluggy is on by default. People connect it with the keys and item IDs of their own Pluggy application, and [Pluggy](../user-guide/bank-sync/providers/pluggy.md) in the user guide covers their side. The app contacts only Pluggy's own server, so no setting adds another.
+
+- [`BANK_SYNC_PLUGGY_OFFERED`](environment-variables.md#bank_sync_pluggy_offered) closes Pluggy, and [`BANK_SYNC_PLUGGY_ENABLED`](environment-variables.md#bank_sync_pluggy_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
+- [`BANK_SYNC_PLUGGY_DAILY_REQUESTS`](environment-variables.md#bank_sync_pluggy_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
+
+## Enable Banking {#enable-banking}
+
+Enable Banking is on by default. People connect it with their own Enable Banking application and sign in at their bank, and [Enable Banking](../user-guide/bank-sync/providers/enable-banking.md) in the user guide covers their side. The app contacts only Enable Banking's own server, so no setting adds another.
+
+When someone signs in at their bank, the bank sends them back to the address they use to open the app, followed by `/settings/bank-authorization`. They add that address to their Enable Banking application's redirect URLs, so people need to reach the app at the same address each time.
+
+- [`BANK_SYNC_ENABLE_BANKING_OFFERED`](environment-variables.md#bank_sync_enable_banking_offered) closes Enable Banking, and [`BANK_SYNC_ENABLE_BANKING_ENABLED`](environment-variables.md#bank_sync_enable_banking_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
+- [`BANK_SYNC_ENABLE_BANKING_DAILY_REQUESTS`](environment-variables.md#bank_sync_enable_banking_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 4, since banks let an app read an account without the person present only a few times a day.

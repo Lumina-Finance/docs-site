@@ -26,16 +26,17 @@ The dot's colour tells you at a glance whether anything needs you:
 | <UiElement>Synced 3 hours ago</UiElement> | Green | Everything is up to date as of the time shown. | Nothing. |
 | <UiElement>Not synced yet</UiElement> | Green | The account is linked and its first sync hasn't finished. | Nothing. |
 | <UiElement>Starts soon</UiElement> | Teal | The first import waits about 2 minutes for you to link your other accounts. | Link your other accounts, or choose <UiElement>Sync now</UiElement> to start at once. |
-| <UiElement>Importing · 2 of 5</UiElement> | Teal | The history is coming in, one part at a time. | Nothing. You can review what has arrived. |
+| <UiElement>Importing · 2 of 5</UiElement> | Teal | The history is coming in, one part at a time. When the connection has no request left, <UiElement>Sync details</UiElement> says when the next part starts. | Nothing. You can review what has arrived. |
 | <UiElement>Syncing</UiElement> | Teal | The app is fetching from the bank right now. | Nothing. |
 | <UiElement>Retrying at 4:30 PM</UiElement> | Teal | The last attempt failed, and the app tries again at that time. | Nothing, unless the failures continue. |
 | <UiElement>85 new to review</UiElement> | Yellow | 80 or more new transactions wait, so the account is close to pausing. | Review some. Syncing pauses at 100. |
 | <UiElement>Paused · 105 new to review</UiElement> | Yellow | 100 or more new transactions wait, so syncing has stopped. | Review until 50 or fewer wait, and syncing resumes. |
+| <UiElement>Sync paused</UiElement> | Yellow | Automatic syncing is paused for your account, and <UiElement>Sync details</UiElement> says "Automatic sync is paused". A sync you start with <UiElement>Sync now</UiElement> still runs. | Nothing, unless you want a sync right now. |
 | <UiElement>Last sync failure</UiElement> | Yellow | The last sync failed in a way the app doesn't retry, such as a payment problem to settle with the provider. The next daily sync tries again. | Fix the cause, then choose <UiElement>Sync now</UiElement>. |
-| <UiElement>Provider unavailable</UiElement> | Yellow | Your server no longer offers the connection's provider. | Ask whoever runs your server. |
+| <UiElement>Provider unavailable</UiElement> | Yellow | Your server doesn't offer the connection's provider. | Ask whoever runs your server. |
 | <UiElement>Needs bank sign-in</UiElement> | Red | Your bank wants you to sign in again on the provider's site. | Sign in there. |
-| <UiElement>Needs reconnection</UiElement> | Red | The provider no longer accepts the connection, so every account on the connection has stopped syncing. | Reconnect in Settings with a new credential. |
-| <UiElement>Needs two-factor sign-in</UiElement> | Red | Your account no longer has an authenticator app or a passkey, so bank sync is paused. | Add one under <UiPath>Settings → Security</UiPath>. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in). |
+| <UiElement>Needs reconnection</UiElement> | Red | The provider has stopped accepting the connection, so every account on the connection has stopped syncing. | Reconnect in Settings with a new credential. |
+| <UiElement>Needs two-factor sign-in</UiElement> | Red | Your account has lost its authenticator app and passkeys, so bank sync is paused. | Add one under <UiPath>Settings → Security</UiPath>. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in). |
 | <UiElement>Choose bank account</UiElement> | Red | The provider now lists the bank account differently, so the app can't tell the listing is the same bank account. | Choose the bank account again. |
 | <UiElement>Sync failure</UiElement> | Red | A sync failed and the app has no next attempt planned. <UiElement>Sync details</UiElement> gives the reason. | Fix the cause, then choose <UiElement>Sync now</UiElement>. |
 | <UiElement>No bank link</UiElement> | Hollow | The account isn't linked to a bank account. | Link the account if you want it to sync. |
@@ -47,9 +48,11 @@ Times and counts change with each account, so you may see <UiElement>Synced 2 da
 
 ## How often accounts sync
 
-Each linked account syncs about once a day, roughly 24 hours after its last sync started plus up to 30 minutes. Choose <UiElement>Sync now</UiElement> for new transactions sooner. If a sync fails, the app retries 30, 60 and 90 minutes after the attempt before. When those retries fail too, the account shows <UiElement>Sync failure</UiElement>. An outage is the exception, since the app then tries again every 12 hours.
+Each linked account syncs about once a day, roughly 24 hours after its last sync started plus up to 30 minutes. Choose <UiElement>Sync now</UiElement> for new transactions sooner. A sync takes in every account on the connection that is due within the next 12 hours, so the accounts of one connection sync together.
 
-Each connection can make a set number of requests to its provider in any 24 hours. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> share the requests. <UiElement>Requests, 24 hours</UiElement> in the connection's details shows how many are left, such as "18 of 20 left". When none are left, the next sync waits for a free request. The provider's page gives the daily total and whoever runs your server can change it. For SimpleFIN, see [Daily requests](providers/simplefin.md#daily-requests).
+If a sync fails, the app retries 30, 60 and 90 minutes after the attempt before. When those retries fail too, the account shows <UiElement>Sync failure</UiElement> and waits for you to choose <UiElement>Sync now</UiElement>. An outage is the exception. The app rests 12 hours after the retries, then tries again, and carries on that way. A sync that runs longer than 5 minutes counts as a failed attempt.
+
+Each connection can make a set number of requests to its provider in any 24 hours. Imports, daily syncs, retries and <UiElement>Sync now</UiElement> share the requests. <UiElement>Requests, 24 hours</UiElement> in the connection's details shows how many are left, such as "18 of 24 left". When none are left, the next sync waits for a free request. The provider's page gives the daily total and whoever runs your server can change it. For SimpleFIN, see [Daily requests](providers/simplefin.md#daily-requests).
 
 ## Syncing now
 
@@ -65,10 +68,12 @@ To check for new transactions right away, choose <UiElement>Sync now</UiElement>
 | "Please choose the bank account again first" | Confirm which bank account the account follows. |
 | "Paused until 50 or fewer items wait for review" | Review some of the waiting items. |
 | That the connection has used its requests for the last 24 hours, and when more are available | The connection's daily requests are used up. |
+| That the provider says the connection has reached its request limit, and when more are available | The provider asked the app to make fewer requests. |
+| "This provider is no longer available on this server, so syncing is off for this connection. Disconnecting keeps its transactions and waiting items." | Your server no longer offers the provider. |
 | "Please set up two-factor sign-in to use bank sync." | Your account has no authenticator app or passkey. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in). |
 | "Bank sync isn't set up on this server yet." | The server isn't running bank sync. Ask whoever runs your server. |
 
-Two of these messages name the provider. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) and [Daily requests](providers/simplefin.md#daily-requests) quote them.
+If the app can't start a sync, it says "Sync could not start. Please try again." Some of these messages name the provider. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) and [Daily requests](providers/simplefin.md#daily-requests) quote them.
 
 ## Statuses that need you
 
@@ -76,7 +81,7 @@ Two of these messages name the provider. For SimpleFIN, [Messages that name Simp
 
 Some banks ask you to sign in again every so often, or after you change your password. Until you do, the provider can't fetch that bank's accounts. Please sign in to your bank again on the provider's site. The account picks up on its next daily sync, and you can choose <UiElement>Sync now</UiElement> right after you sign in. For SimpleFIN, see [Signing in to a bank again](providers/simplefin.md#signing-in-to-a-bank-again).
 
-Only the accounts at that bank are affected. Accounts at your other banks keep syncing, even on the same connection.
+Only the accounts at that bank are affected. Accounts at your other banks keep syncing, even on the same connection. Enable Banking has no separate sign-in. When your bank asks you to sign in again, the connection shows <UiElement>Needs reconnection</UiElement> instead.
 
 ### Needs reconnection {#needs-reconnection}
 
@@ -86,13 +91,13 @@ The provider has stopped accepting the connection, for example because its acces
 2. Open <UiPath>Settings → Bank connections</UiPath> and open the connection. Its details say that the provider rejected the connection. From an account, <UiElement>Open settings</UiElement> takes you there.
 3. Choose <UiElement>Reconnect</UiElement>, paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
-The linked accounts resume from their stopping point. The app confirms with a message such as "Reconnected to Family banks. Syncing resumes for 3 accounts." and says if any account needs its bank account chosen again. For SimpleFIN, see [Reconnecting](providers/simplefin.md#reconnecting).
+For Enable Banking, you fill in the details again and sign in at your bank instead of pasting a credential. The linked accounts resume from their stopping point. The app confirms with a message such as "Reconnected to Family banks. Syncing resumes for 3 accounts." and says if any account needs its bank account chosen again. For SimpleFIN, see [Reconnecting](providers/simplefin.md#reconnecting).
 
 ### Choose bank account {#choose-bank-account}
 
 Now and then, the provider stops listing a linked bank account the way it did before, or lists the bank account in another currency, such as after a reconnection. The app stops syncing that account and asks you to confirm the account's matching bank account.
 
-Open the account's <UiElement>Bank link</UiElement> section and choose <UiElement>Choose bank account</UiElement>. Check the names and balances, pick the matching bank account, choose where history starts, and choose <UiElement>Relink</UiElement>.
+Open the account's <UiElement>Bank link</UiElement> section and choose <UiElement>Choose bank account</UiElement>. Check the names and balances, pick the matching bank account, choose where history starts, and choose <UiElement>Relink</UiElement>. The app imports from the start you choose. A transaction the provider now sends under a different identity waits for review again, so please look out for duplicates.
 
 ### Emails about your connections
 
@@ -109,13 +114,13 @@ In <UiPath>Settings → Bank connections</UiPath>, each connection has a status 
 | <UiElement>OK</UiElement> | The connection works. |
 | <UiElement>Needs bank sign-in</UiElement> | At least one bank on the connection needs you to sign in again on the provider's site. Hover over the ⓘ to see which bank. |
 | <UiElement>Needs reconnection</UiElement> | The provider rejected the connection. Reconnect with a new credential. |
-| <UiElement>Provider unavailable</UiElement> | Your server no longer offers the connection's provider. |
+| <UiElement>Provider unavailable</UiElement> | Your server doesn't offer the connection's provider. |
 
 ## Comparing with the bank's balance {#comparing-with-the-banks-balance}
 
 Once an account has synced, its <UiElement>Bank link</UiElement> section compares the bank's balance with your ledger's:
 
-- **The provider's name** labels the bank's balance, with the time the balance was read and the available balance when the bank sends one.
+- **The provider's name** labels the bank's balance. A line under the figures says "As of" and the time the app read the balance. The app shows no available balance.
 - **Ledger** is your account's balance at the end of that same day.
 - **Difference** is your ledger minus the bank's balance, or <UiElement>None</UiElement> for matching balances. A minus sign means your ledger is lower than the bank's balance, and a plus sign means your ledger is higher.
 
@@ -133,7 +138,7 @@ You linked your chequing account with history from Jul 1, 2026, and you reviewed
 The offer says "Adds a balance adjustment on Jun 30, 2026." with an <UiElement>Adjustment</UiElement> of +$849.75. Choose <UiElement>Record adjustment</UiElement>. The app adds a balance adjustment of $849.75 on Jun 30 with a note that the balance was matched to the bank's, and <UiElement>Difference</UiElement> reads <UiElement>None</UiElement>.
 :::
 
-If you entered any waiting items by hand, the offer says "If you entered any waiting items by hand, please review those items first." Dismissing a duplicate changes the amount. If the amount moved after you opened the section, the app says "The difference has changed. Please check the new amount and try again."
+While items wait for review, the offer adds "If you entered any waiting items by hand, please review those items first." Dismissing a duplicate changes the amount. If the amount moved after you opened the section, the app says "The difference has changed. Please check the new amount and try again."
 
 ## History reminders {#history-reminders}
 

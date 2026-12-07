@@ -11,13 +11,21 @@ A connection can read your bank accounts, so bank sync needs more than a passwor
 
 Until your account has one, <UiPath>Settings → Bank connections</UiPath> says "Bank sync needs two-factor sign-in. Please add an authenticator app or a passkey first.", and its <UiElement>Set up two-factor sign-in</UiElement> link takes you to Security.
 
-If your account already has connections and no longer has an authenticator app, a passkey, or sign-in through single sign-on alone, bank sync is paused rather than stopped for good. This happens when:
+Without one, every action that reaches your bank is unavailable, and each says "Please set up two-factor sign-in to use bank sync." These are:
 
-- You sign in with a recovery code, which removes your authenticator app and passkeys until you add them again.
+- <UiElement>Add a connection</UiElement>, and <UiElement>Reconnect</UiElement> for a connection that needs a new credential.
+- Links to an account, from its page, from the new account prompt and from the <UiElement>Link an account</UiElement> dropdown under a connection.
+- <UiElement>Sync now</UiElement> and <UiElement>Import a date range</UiElement>.
+
+Scheduled syncs and imports don't run either. You can still rename or disconnect a connection, and you can still review items already waiting.
+
+If your account already has connections and loses its authenticator app and passkeys while it still has a password, bank sync is paused rather than stopped for good. This happens when:
+
+- You sign in with a recovery code. That removes your authenticator app and passkeys until you add them again.
 - You set a password on an account that signed in only through single sign-on, in <UiPath>Settings → Security</UiPath> or through a password reset link.
 - Whoever runs your server stops offering your single sign-on provider, or moves it to a new address.
 
-Your accounts keep everything they brought in, and no sync runs until you add an authenticator app or a passkey. Each linked account's status shows <UiElement>Needs two-factor sign-in</UiElement>. Bank connections then says "Bank sync is paused until you set up two-factor sign-in. Please add an authenticator app or a passkey to sync your accounts again." Syncing resumes as soon as you add one. You can still rename or disconnect a connection while bank sync is paused.
+Your accounts keep everything they brought in, and no sync runs until you add an authenticator app or a passkey. Each linked account's status shows <UiElement>Needs two-factor sign-in</UiElement>. Bank connections then says "Bank sync is paused until you set up two-factor sign-in. Please add an authenticator app or a passkey to sync your accounts again." Syncing resumes after you add one. You can still rename or disconnect a connection while bank sync is paused, but reconnecting waits for two-factor sign-in.
 
 While you have a connection, Security won't let you remove your last authenticator app or passkey, or unlink single sign-on when your account has neither. Add another first, or disconnect your connections.
 
@@ -25,16 +33,16 @@ While you have a connection, Security won't let you remove your last authenticat
 
 ### Getting a credential
 
-Each provider gives you a credential to paste into the app, and the credential's name differs by provider. The provider's page under [Providers](index.md#providers) names the credential and points to the provider's own help for creating one. For SimpleFIN, see [Getting a setup token](providers/simplefin.md#getting-a-setup-token).
+Each provider gives you a credential to paste into the app, and the credential's name differs by provider. SimpleFIN asks for a setup token, Lunch Flow for an API key, Akahu for two tokens, and Pluggy for a client ID, a client secret and item IDs. Enable Banking asks for an application ID and a private key, and then has you sign in at your bank. The provider's page under [Providers](index.md#providers) names the credential and points to the provider's own help for creating one. For SimpleFIN, see [Getting a setup token](providers/simplefin.md#getting-a-setup-token).
 
-Banks you add on the provider's site later appear on the same connection, with no new credential.
+Banks you add on the provider's site later appear on the same connection, with no new credential. Pluggy and Enable Banking are the exceptions, since each connection names its banks.
 
 ### Adding the connection {#adding-the-connection}
 
 1. Open <UiPath>Settings → Bank connections</UiPath> and choose <UiElement>Add a connection</UiElement>.
 2. Choose your provider in the <UiElement>Provider</UiElement> dropdown. The dialogue then lists the provider's own steps for getting a credential.
 3. If you like, enter a <UiElement>Nickname</UiElement> of up to 64 characters, such as "Family banks". The app shows the nickname instead of the provider's name in every place that lists the connection.
-4. Paste the credential into its field and choose <UiElement>Connect</UiElement>. The provider's page lists the fields it asks for.
+4. Paste the credential into its field and choose <UiElement>Connect</UiElement>. The provider's page lists the fields it asks for. For Enable Banking the button reads <UiElement>Go to your bank</UiElement>, and your bank sends you back to the app when you finish.
 
 The app exchanges the credential for access to your bank accounts and lists them. You then see a message such as "Connected to Family banks with 4 bank accounts. Please link each bank account from the matching account's page." The message names the connection by its nickname, or by the provider's name when you gave none. If listing takes longer, the message says the bank accounts will appear shortly.
 
@@ -48,7 +56,11 @@ If the app loses the reply while adding a connection, it says "Oops, something w
 
 ## Linking an account
 
-A link tells the app each account's matching bank account. Only your own personal accounts can link, each account follows one bank account, and an archived account can't link. You can start from any of three places:
+A link tells the app each account's matching bank account. Only your own personal accounts of the type <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> can link, each account follows one bank account, and an archived account can't link.
+
+For an account of any other type, the <UiElement>Bank link</UiElement> section says "Transactions on this type of account can't be brought in from a bank yet." and <UiElement>Link bank account</UiElement> is unavailable, with the reason "Accounts of this type can't be linked to a bank yet." When you create such an account, <UiElement>Link a bank account</UiElement> is unavailable for the same reason. The limit applies when you link, and an account that is already linked keeps its link.
+
+You can start from any of three places:
 
 - **When you create an account.** After you save a new account, the app asks how to <UiElement>Keep it up to date</UiElement>. Choose <UiElement>Link a bank account</UiElement>, then <UiElement>Continue</UiElement>.
 - **From the account's page.** Choose the status beside <UiElement>Bank sync</UiElement> to open the account's <UiElement>Bank link</UiElement> section. Then choose <UiElement>Link bank account</UiElement>.
@@ -87,7 +99,9 @@ On October 9, 2026, you create a chequing account and link it right away. With a
 Choose <UiElement>3 months</UiElement> for a quick start, or <UiElement>12 months</UiElement> for a full year in your reports.
 :::
 
-How far back an import can reach depends on the provider and on any limit set by whoever runs your server. When the provider doesn't say how much history each bank keeps, the step adds a note that some banks keep less. For SimpleFIN, see [How far back history reaches](providers/simplefin.md#how-far-back-history-reaches). If a bank sends less than you ask for, the account shows a reminder at the end of the import, as covered in [Sync status and balances](sync-status-and-balances.md#history-reminders).
+How far back an import can reach depends on the provider and on any limit set by whoever runs your server. The earliest start is the first day of the month that many months back, so on October 9, 2026 a limit of 12 months gives Oct 1, 2025. The latest day is today. The step refuses any other day: the calendar greys out the day and says "The earliest start is Oct 1, 2025" or "The latest start is Oct 9, 2026", and for <UiElement>To</UiElement> it says "The latest end is Oct 9, 2026". An empty field says "Enter a start date" or "Enter an end date", and a <UiElement>From</UiElement> after <UiElement>To</UiElement> says "Must be on or before the end date".
+
+When the provider doesn't say how much history each bank keeps, the step adds a note that some banks keep less, such as "Lunch Flow reaches back up to 3 months, but some banks keep less." For SimpleFIN, see [How far back history reaches](providers/simplefin.md#how-far-back-history-reaches). If a bank sends less than you ask for, the account shows a reminder at the end of the import, as covered in [Sync status and balances](sync-status-and-balances.md#history-reminders).
 
 #### Accounts that already have transactions
 
@@ -113,10 +127,13 @@ The app brings in a long history in parts, and each provider sets the longest pa
 
 ## Managing your connections
 
-<UiPath>Settings → Bank connections</UiPath> lists each connection with its bank accounts ("2 of 4 linked"), the requests it has left ("18 of 20 left"), when you added it, and its status. Open a connection to see its details:
+<UiPath>Settings → Bank connections</UiPath> lists each connection with its bank accounts ("2 of 4 linked"), the requests it has left ("18 of 24 left"), when you added it, and its status. Open a connection to see its details:
 
 - **Status** reads <UiElement>OK</UiElement> while everything is in order. [Sync status and balances](sync-status-and-balances.md#connection-statuses) covers the others.
+- **Provider** names the provider, for a connection that has a nickname.
 - **Server** is the provider server in use for the connection.
+- **Added** is the day you added the connection.
+- **Institutions linked** counts the institutions that have a linked bank account, across all your connections with the provider.
 - **Requests, 24 hours** shows the share of the connection's daily requests still available. Syncs for every account on the connection share these requests, and the provider's page gives the daily total. For SimpleFIN, see [Daily requests](providers/simplefin.md#daily-requests).
 
 Below the details, the connection lists its bank accounts by institution, each with the account it feeds or a <UiElement>Link an account</UiElement> dropdown. Institutions that need you come first, under <UiElement>Needs attention</UiElement>. A bank account in a currency of its own shows "Link unavailable", and a bank account that none of your accounts can take shows "No account can take it".
