@@ -15,7 +15,7 @@ There are three kinds of item, and each row shows what the item is:
 
 | Kind | The row shows | What it is |
 |-|-|-|
-| New | The category and merchant that your import rules or [auto-match](../auto-match.md) gave it, or "Uncategorized" and the bank's description | A transaction the bank settled that isn't in your ledger yet |
+| New | The category and merchant that your import rules or [auto-match](../import-rules.md#matching-from-your-past-transactions) gave it, or "Uncategorized" and the bank's description | A transaction the bank settled that isn't in your ledger yet |
 | Correction | "The bank changed the amount" | A transaction you added that the bank has since changed |
 | Removal | "The bank no longer reports this transaction" | A transaction you added that the bank has stopped reporting |
 

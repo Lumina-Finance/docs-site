@@ -5,7 +5,7 @@ description: Bring your bank's transactions into Lumina Finance through a provid
 
 Bank sync brings your bank's transactions into Lumina Finance for you, so you don't have to type them in or import a file each week. A provider connects to your banks and shares their transactions with apps that have your permission. You connect once, choose which bank account feeds each of your accounts, and the app checks for new transactions about once a day.
 
-By default, nothing your bank sends changes a balance until you add it to your ledger. Each transaction waits for your review with a merchant and a category to confirm or fill in, so you decide what reaches your ledger. [Auto-match](../auto-match.md) and your [import rules](../import-rules.md) can fill in the merchant and category ahead of time. If you choose <UiElement>Apply rules and skip review</UiElement>, a scheduled sync adds a transaction straight to your ledger when your rules give it both.
+By default, nothing your bank sends changes a balance until you add it to your ledger. Each transaction waits for your review with a merchant and a category to confirm or fill in, so you decide what reaches your ledger. [Auto-match](../import-rules.md#matching-from-your-past-transactions) and your [import rules](../import-rules.md) can fill in the merchant and category ahead of time. If you choose <UiElement>Apply rules and skip review</UiElement>, a scheduled sync adds a transaction straight to your ledger when your rules give it both.
 
 ## Providers
 
@@ -57,4 +57,4 @@ The app doesn't compare the bank's transactions with the ones you entered by han
 - [Reviewing bank transactions](reviewing-transactions.md) covers adding, dismissing and correcting what the bank sends, and what happens when many wait at once.
 - [Sync status and balances](sync-status-and-balances.md) covers every status an account can show, <UiElement>Sync now</UiElement>, matching the bank's balance, and the history reminders.
 - [Linked accounts](linked-accounts.md) covers what changes while an account is linked, and how to unlink an account or disconnect a connection.
-- [Auto-match](../auto-match.md) covers how the app fills in a new transaction's merchant, category and tags from how you filed similar ones.
+- [Import rules](../import-rules.md) covers how your rules fill in a new transaction's merchant, category and tags, and how auto-match does the same from how you filed similar ones.
