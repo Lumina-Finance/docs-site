@@ -1,5 +1,6 @@
 ---
 title: Linked accounts
+sidebar_position: 4
 description: What changes while an account follows a bank account, and how to unlink an account or disconnect a connection.
 ---
 

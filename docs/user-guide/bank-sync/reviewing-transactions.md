@@ -1,9 +1,10 @@
 ---
 title: Reviewing bank transactions
+sidebar_position: 2
 description: Add or dismiss what your bank sends, accept the bank's changes, and see how pending transactions and a large backlog work.
 ---
 
-Everything a linked account's bank sends waits for your review before it changes your ledger, unless you chose <UiElement>Apply rules and skip review</UiElement> in your [import rules](../import-rules.md). In review, you confirm or fill in each transaction's merchant and category, decide what to do when the bank changes something, and dismiss anything unwanted.
+Everything a linked account's bank sends waits for your review before it changes your ledger, unless you chose <UiElement>Apply rules and skip review</UiElement> in your [import rules](../importing/import-rules.md). In review, you confirm or fill in each transaction's merchant and category, decide what to do when the bank changes something, and dismiss anything unwanted.
 
 ## Where items wait
 
@@ -15,7 +16,7 @@ There are three kinds of item, and each row shows what the item is:
 
 | Kind | The row shows | What it is |
 |-|-|-|
-| New | The category and merchant that your import rules or [auto-match](../import-rules.md#matching-from-your-past-transactions) gave it, or "Uncategorized" and the bank's description | A transaction the bank settled that isn't in your ledger yet |
+| New | The category and merchant that your import rules or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) gave it, or "Uncategorized" and the bank's description | A transaction the bank settled that isn't in your ledger yet |
 | Correction | "The bank changed the amount" | A transaction you added that the bank has since changed |
 | Removal | "The bank no longer reports this transaction" | A transaction you added that the bank has stopped reporting |
 

@@ -1,5 +1,6 @@
 ---
 title: Connecting and linking accounts
+sidebar_position: 1
 description: Connect a provider with its credential, link each account to one of your bank accounts, and choose where its history starts.
 ---
 

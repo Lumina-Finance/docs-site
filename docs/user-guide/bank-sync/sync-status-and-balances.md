@@ -1,5 +1,6 @@
 ---
 title: Sync status and balances
+sidebar_position: 3
 description: What each bank sync status means and what it needs from you, how to sync on demand, and how to match your balance to the bank's.
 ---
 

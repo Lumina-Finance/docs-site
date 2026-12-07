@@ -13,4 +13,4 @@ Each archive is named for its range, such as `lumina-finance-export-2024-01-01-t
 
 ## Long histories
 
-The app sets no size limit on exports, so any range succeeds no matter how long your history is. Large exports stream to the browser in parts and are joined into one archive on your device. If an export stops without saving a file behind a reverse proxy, ask whoever runs your server to check the export headers in [Setting the instance URL](../self-hosting/getting-started.md#setting-the-instance-url).
+The app sets no size limit on exports, so any range succeeds no matter how long your history is. Large exports stream to the browser in parts and are joined into one archive on your device. If an export stops without saving a file behind a reverse proxy, ask whoever runs your server to check the export headers in [Setting the instance URL](../../self-hosting/getting-started.md#setting-the-instance-url).

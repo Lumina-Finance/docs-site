@@ -66,7 +66,7 @@ With <UiElement>Apply rules myself</UiElement>, an imported file lands in <UiEle
 
 With the other two choices, the line reads "Your import rules changed after these items arrived." once you have edited a rule since. Please choose <UiElement>Reapply updated rules</UiElement> to fill in the waiting items again. <UiElement>Approve all</UiElement> adds every waiting item that holds a merchant and a category to your ledger.
 
-The skip-review choice applies only to a scheduled sync and to <UiElement>Sync now</UiElement>. A bank link's first import, a reconnection and a date range you ask for keep every transaction waiting, so you see what a new history brought. A transaction that only [auto-match](#matching-from-your-past-transactions) filled in always waits for your review. [Reviewing bank transactions](bank-sync/reviewing-transactions.md) covers what you can do with the items that wait.
+The skip-review choice applies only to a scheduled sync and to <UiElement>Sync now</UiElement>. A bank link's first import, a reconnection and a date range you ask for keep every transaction waiting, so you see what a new history brought. A transaction that only [auto-match](#matching-from-your-past-transactions) filled in always waits for your review. [Reviewing bank transactions](../bank-sync/reviewing-transactions.md) covers what you can do with the items that wait.
 
 ## Matching from your past transactions {#matching-from-your-past-transactions}
 
