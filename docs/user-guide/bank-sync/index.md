@@ -5,11 +5,11 @@ description: Bring your bank's transactions into Lumina Finance through a provid
 
 Bank sync brings your bank's transactions into Lumina Finance for you, so you don't have to type them in or import a file each week. A provider connects to your banks and shares their transactions with apps that have your permission. You connect once, choose which bank account feeds each of your accounts, and the app checks for new transactions about once a day.
 
-By default, nothing your bank sends changes a balance until you add it to your ledger. Each transaction waits for your review with a merchant and a category to confirm or fill in, so you decide what reaches your ledger. [Auto-match](../import-rules.md#matching-from-your-past-transactions) and your [import rules](../import-rules.md) can fill in the merchant and category ahead of time. If you choose <UiElement>Apply rules and skip review</UiElement>, a scheduled sync adds a transaction straight to your ledger when your rules give it both.
+By default, nothing your bank sends affects your balances until you review and add it to your ledger. Each transaction waits for you to confirm or fill in its merchant and category, though [import rules](../import-rules.md) and [auto-match](../import-rules.md#matching-from-your-past-transactions) can pre-fill them. If you choose <UiElement>Apply rules and skip review</UiElement>, scheduled syncs add transactions straight to your ledger whenever your rules supply both a merchant and a category.
 
 ## Providers
 
-Bank sync works with the providers below. Each provider's page covers what is specific to that provider, such as its credential, its messages, how far back its history reaches and how the provider limits requests.
+Bank sync works with these providers: Each provider's page covers what is specific to that provider, such as its credential, its messages, how far back its history reaches and how the provider limits requests.
 
 - [SimpleFIN](providers/simplefin.md)
 - [Lunch Flow](providers/lunch-flow.md)
@@ -49,7 +49,7 @@ Everything your provider sends for an account lands in one of four places:
 
 You can't add pending transactions. When the bank settles one, a new transaction arrives in the review list.
 
-The app doesn't compare the bank's transactions with the ones you entered by hand. Instead, from the day an import starts, the bank supplies the account's transactions and the app refuses new ones you try to enter by hand on those days. [Linked accounts](linked-accounts.md) explains what that means day to day.
+The app doesn't match bank transactions against entries you typed by hand. Instead, once an import starts, the bank becomes the source of truth from that start date onward, and the app blocks manual entries on those days. See [Linked accounts](linked-accounts.md) for what that means day to day.
 
 ## The guides
 

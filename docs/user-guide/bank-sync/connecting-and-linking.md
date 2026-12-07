@@ -14,7 +14,7 @@ Until your account has one, <UiPath>Settings → Bank connections</UiPath> says 
 Without one, every action that reaches your bank is unavailable, and each says "Please set up two-factor sign-in to use bank sync." These are:
 
 - <UiElement>Add a connection</UiElement>, and <UiElement>Reconnect</UiElement> for a connection that needs a new credential.
-- Links to an account, from its page, from the new account prompt and from the <UiElement>Link an account</UiElement> dropdown under a connection.
+- Linking an account, from its page, from the new account prompt and from the <UiElement>Link an account</UiElement> dropdown under a connection.
 - <UiElement>Sync now</UiElement> and <UiElement>Import a date range</UiElement>.
 
 Scheduled syncs and imports don't run either. You can still rename or disconnect a connection, and you can still review items already waiting.
@@ -56,7 +56,7 @@ If the app loses the reply while adding a connection, it says "Oops, something w
 
 ## Linking an account
 
-A link tells the app each account's matching bank account. Only your own personal accounts of the type <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> can link, each account follows one bank account, and an archived account can't link.
+A link pairs a Lumina Finance account with one bank account. Only your personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> and <UiElement>Credit card</UiElement> accounts can be linked, and archived accounts can't be linked.
 
 For an account of any other type, the <UiElement>Bank link</UiElement> section says "Transactions on this type of account can't be brought in from a bank yet." and <UiElement>Link bank account</UiElement> is unavailable, with the reason "Accounts of this type can't be linked to a bank yet." When you create such an account, <UiElement>Link a bank account</UiElement> is unavailable for the same reason. The limit applies when you link, and an account that is already linked keeps its link.
 
@@ -121,7 +121,7 @@ With <UiElement>Custom dates</UiElement>, set <UiElement>To</UiElement> before t
 
 Choose <UiElement>Link and import</UiElement>, and the app says "Link ready. Syncing starts soon." The import begins about 2 minutes later, so you can link your other accounts and import them together. Until then the status reads <UiElement>Starts soon</UiElement>, and <UiElement>Sync now</UiElement> starts the import at once.
 
-The app brings in a long history in parts, and each provider sets the longest part. A long import shows its progress, such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5". Everything the import finds waits for your review, and the import runs to completion whatever the count. When the connection has used its requests for the day, the next part waits for a free request, and the account says when. After the import, the account syncs about once a day.
+Long histories arrive in parts, with each provider setting the largest window per part, and show their progress (such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5"). Everything found waits for your review, and the import runs to completion regardless of how many items arrive. If a connection hits its daily request limit, the next part waits until requests free up and the account shows when it will resume. Once the initial import finishes, the account syncs roughly once a day.
 
 [Reviewing bank transactions](reviewing-transactions.md) covers the next step for each arriving transaction.
 

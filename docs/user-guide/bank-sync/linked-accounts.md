@@ -22,7 +22,7 @@ Days before the import's start stay yours to keep by hand, and so do dates after
 :::example[A purchase the bank hasn't sent yet]
 Your Visa is linked with history from Jul 1, 2026. You want to add this morning's lunch before the bank settles it, and the app says bank sync adds the account's transactions from Jul 1, 2026 to today, so they can't be added by hand. For SimpleFIN, [Messages that name SimpleFIN](providers/simplefin.md#messages) quotes the wording that names the provider.
 
-You don't need to add the lunch. The lunch may already show as pending, and once the bank settles it, the lunch arrives in your review list with its merchant and category left for you.
+You don't need to enter it yourself. It may already show as pending, and once the bank settles it, it will arrive in your review list ready for a merchant and category.
 :::
 
 ## Editing, moving and deleting bank transactions
@@ -42,7 +42,7 @@ You can't archive a linked account, because archiving records a balance adjustme
 
 To stop an account syncing, open its <UiElement>Bank link</UiElement> section and choose <UiElement>Unlink</UiElement>. The <UiElement>Unlink bank account</UiElement> dialogue says "New transactions from the bank stop coming into Visa. Unlinking keeps every transaction already in Visa and every item waiting for review." Choose <UiElement>Unlink</UiElement> again as confirmation.
 
-The app clears the account's pending transactions and zero-amount records, since nothing can update them any more. Your ledger and the items waiting for review stay untouched. The connection stays in Settings for your other accounts and for linking again.
+Pending transactions and zero-amount records are cleared since they can no longer update, while your ledger and items waiting for review stay untouched. Your connection remains in Settings for other accounts or if you decide to link again later.
 
 After unlinking, the account is yours to keep by hand again. Its <UiElement>Bank link</UiElement> section shows which bank account the account followed and until when.
 

@@ -3,7 +3,7 @@ title: Bank sync
 description: Set up bank sync on your instance, turn providers on or off, and set the worker's limits, with a section for each provider.
 ---
 
-Bank sync lets everyone on your instance bring in transactions from their banks through a provider, instead of importing files. The fetching runs in the background inside the app's container, so you add no extra service. This page covers what to check on an existing install, how to close or turn off a provider, and the settings that shape the workload of bank sync. Each provider has its own section at the end, with the settings that belong to it. The app marks every provider as <UiElement>Beta</UiElement> in its list of providers.
+Bank sync lets everyone on your instance bring in transactions from their banks through a provider, instead of importing files. The app runs bank sync in the background inside its own container, so you don't need to add another service. This page covers what to check on an existing install, how to close or turn off a provider, and the settings that shape the workload of bank sync. Each provider has its own section at the end, with the settings that belong to it. The app marks every provider as <UiElement>Beta</UiElement> in its list of providers.
 
 ## How bank sync runs {#how-it-runs}
 
@@ -11,13 +11,13 @@ When the app's container starts, the container also starts a background worker, 
 
 Before the worker takes any work, it waits until the app has migrated the database. It then checks that each provider's settings are usable and that your encryption key and bank transaction hash key are the ones your database was made with. If a check fails, the worker stops with an error in the log.
 
-The worker looks for accounts that are due a sync every 5 minutes. A sync takes in every account on a connection that is due within the next 12 hours, so the accounts of one connection sync together. The worker also runs each account's first import, the syncs people start with <UiElement>Sync now</UiElement>, the retries after a failed attempt, and the emails that tell people when a connection needs them. It ends a sync that runs longer than 5 minutes and counts the sync as a failed attempt.
+Every 5 minutes, the worker checks for accounts that are due for a sync and includes every account on the same connection due within the next 12 hours, so all accounts on a connection sync together. It also handles each account's first import, manual syncs from <UiElement>Sync now</UiElement>, retries after failed attempts, and emails letting people know when a connection needs attention. Any sync that runs longer than 5 minutes is stopped and counted as a failed attempt.
 
-When the worker hasn't checked in for 15 minutes, the app holds back adding connections, linking accounts and <UiElement>Sync now</UiElement>, and says "Bank sync isn't set up on this server yet." in their place. Reviewing transactions that are already waiting stays available.
+If the worker hasn't checked in for 15 minutes, the app disables adding connections, linking accounts and <UiElement>Sync now</UiElement>, showing "Bank sync isn't set up on this server yet." in their place. Reviewing transactions that are already waiting stays available.
 
 ## Updating an existing install {#existing-installs}
 
-Your `.env` file needs no change, since every bank sync setting has a default. Your compose file needs one line in the `app` service. When the container stops, the worker finishes the sync in progress first, and that can take a few minutes. Add `stop_grace_period` so Docker waits for the worker:
+Your `.env` file needs no changes because every bank sync setting has a default. You only need to add one line to the `app` service in your compose file. When the container stops, the worker finishes any sync in progress first, and that can take a few minutes. Add `stop_grace_period` so Docker waits for it to finish:
 
 ```yaml
 services:
@@ -37,11 +37,11 @@ Bank sync needs two-factor sign-in on each account that uses it, meaning an auth
 
 Every provider has two settings. Closing a provider stops new connections and keeps the existing ones. Turning a provider off stops the provider completely.
 
-When you close a provider, <UiElement>Add a connection</UiElement> becomes unavailable for that provider. If no provider is open, Settings says "No bank provider is open to new connections right now. Existing connections carry on as before." People who already connected can still link more accounts, and can reconnect or disconnect connections.
+When you close a provider, <UiElement>Add a connection</UiElement> becomes unavailable for that provider. If no provider is open, Settings says "No bank provider is open to new connections right now. Existing connections carry on as before." People who are already connected can still link more accounts, reconnect or disconnect.
 
-When you turn a provider off, the app stops offering the provider and no account on it syncs until you turn the provider back on. When no provider is on, the worker stays off. Transactions people already brought in stay in their accounts, and linked accounts still show their link. Those accounts show <UiElement>Provider unavailable</UiElement> as their status.
+When you turn a provider off, the app stops offering it and no account on it syncs until you turn it back on. When no provider is on, the worker stays off. Any transactions already imported stay in people's accounts, and linked accounts keep their links with <UiElement>Provider unavailable</UiElement> as their status.
 
-The provider's section below names its two settings. Apply either change by recreating the app:
+Each provider's section names its two settings. Apply either change by recreating the app:
 
 ```bash
 docker compose up -d --force-recreate app
@@ -55,7 +55,7 @@ The app checks this setting, and each provider's settings, when it starts and wo
 
 ## Emails and keys {#emails-and-keys}
 
-The worker sends its emails through the same [email settings](email.md) as the app. With the default `logging` backend, the emails go to the app's log, so find them with `docker compose logs app`. Three emails exist, and each tells a connection's owner that the connection needs a reconnection, a bank sign-in, or a new choice of bank account.
+The worker sends its emails through the same [email settings](email.md) as the app. With the default `logging` backend, the emails go to the app's log, so find them with `docker compose logs app`. The worker sends three kinds of email to let a connection's owner know when it needs to be reconnected, signed in to at the bank again, or linked to a bank account again.
 
 Each connection's access is stored encrypted under your [application encryption key](environment-variables.md#app_encryption_key), and [rotating the key](encryption-keys.md#rotate-the-key) re-encrypts that access along with your other stored secrets.
 
@@ -63,7 +63,7 @@ Bank sync also identifies each bank transaction by a keyed hash made with your [
 
 ## SimpleFIN {#simplefin}
 
-SimpleFIN is on by default, and the app always allows SimpleFIN Bridge's servers. [SimpleFIN](../user-guide/bank-sync/providers/simplefin.md) in the user guide covers the people's side.
+SimpleFIN is on by default, and SimpleFIN Bridge's servers are always allowed. See [SimpleFIN](../user-guide/bank-sync/providers/simplefin.md) in the user guide for how people set up and use it.
 
 ### Closing or turning off SimpleFIN {#turning-simplefin-off}
 
@@ -119,7 +119,7 @@ Pluggy is on by default. People connect it with the keys and item IDs of their o
 
 Enable Banking is on by default. People connect it with their own Enable Banking application and sign in at their bank, and [Enable Banking](../user-guide/bank-sync/providers/enable-banking.md) in the user guide covers their side. The app contacts only Enable Banking's own server, so no setting adds another.
 
-When someone signs in at their bank, the bank sends them back to the address they use to open the app, followed by `/settings/bank-authorization`. They add that address to their Enable Banking application's redirect URLs, so people need to reach the app at the same address each time.
+After signing in at their bank, people are sent back to the address they use to open the app, followed by `/settings/bank-authorization`. Because they add that address to their Enable Banking application's redirect URLs, they need to open the app at the same address every time.
 
 - [`BANK_SYNC_ENABLE_BANKING_OFFERED`](environment-variables.md#bank_sync_enable_banking_offered) closes Enable Banking, and [`BANK_SYNC_ENABLE_BANKING_ENABLED`](environment-variables.md#bank_sync_enable_banking_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
 - [`BANK_SYNC_ENABLE_BANKING_DAILY_REQUESTS`](environment-variables.md#bank_sync_enable_banking_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 4, since banks let an app read an account without the person present only a few times a day.

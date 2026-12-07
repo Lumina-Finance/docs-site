@@ -3,7 +3,7 @@ title: Showing a maintenance notice
 description: Tell people the app is down for maintenance, instead of leaving them with a "Couldn't reach the server" message.
 ---
 
-While the app restarts or is being updated, anyone with it open sees requests fail. Without a notice, the page says it couldn't reach the server. You can have it say the app is down for maintenance instead, by serving a small file next to the page.
+While the app restarts or updates, anyone with a tab open sees failing requests and a message saying the server couldn't be reached. You can show a maintenance screen instead by serving a small file alongside the app.
 
 ## Serving the file
 
@@ -13,14 +13,13 @@ Create a file named `maintenance.json` with this content, and serve it at the sa
 { "maintenance": true }
 ```
 
-The page reads the file only after a request to the app fails with no answer, or with a 502, 503 or 504 error page from something in front of the app. If the file says `"maintenance": true`, the page covers the whole app with a "We'll be back soon" screen, for anyone signed in or not. The screen says "Lumina Finance is currently undergoing maintenance. We will be back online very soon." in place of the unreachable-server message. It has no button, and the page stays underneath, so anything someone was typing is still there afterwards.
+The browser checks this file only after a request to the app gets no answer or returns a 502, 503 or 504 error from a proxy in front of the app. When the file contains `"maintenance": true`, a "We'll be back soon" screen covers the app for everyone, signed in or not, reading "Lumina Finance is currently undergoing maintenance. We will be back online very soon." It has no buttons, and the underlying page stays intact so nobody loses what they were typing.
 
 If there is no file, or it holds anything else, nothing changes.
 
-Once the screen shows, that page sends no more requests to the app. It stays until the person reloads the page, and the reload asks the app again.
-When the maintenance is over, delete the file. A file left in place brings the screen back after the next request that fails.
+Once the maintenance screen appears, the tab stops sending requests to the app until the person reloads it. Delete the file when maintenance is over, or the screen will reappear the next time a request fails.
 
-The file has to be served by something that keeps running while the app is down. The app can't serve it itself, since it's the app that isn't answering. The image's own web server stops with the app, so the file belongs on a web server or proxy in front of the app. That server can keep serving it while the app restarts.
+Serve the file from a web server or proxy in front of the app, because the image's own web server stops whenever the app goes down.
 
 :::warning[Don't let the file be cached]
 Serve it with a `Cache-Control: no-store` header. The page reads it past the browser's own cache, but a cache between the page and your server, such as a content delivery network, can keep serving the old copy and the notice with it after you've removed the file.
@@ -34,14 +33,14 @@ A proxy in front of the app can instead answer each request to the app's API wit
 { "maintenance": true }
 ```
 
-Answer only the API's requests this way. With the image's own web server, those are the paths under `/api/`. The page itself and its scripts must still load, or there's no page to show the notice. The page then shows the same screen as for the file, and needs no file to be served.
+Return this response only for API requests (under `/api/` with the bundled web server). The HTML page and its scripts must still load so the browser can render the maintenance screen, and you don't need to serve `maintenance.json`.
 
 ## What the page can't know
 
 - A page that was already open learns of the maintenance when its next request fails, so a tab left idle shows nothing until then.
-- If the web server holding the file is down too, nothing can tell the page, and it says it couldn't reach the server.
-- The page asks for the file at most once every 15 seconds, however many requests fail. It waits up to 3 seconds for the file before it shows the failure.
+- If the web server holding the file is also down, the browser falls back to saying it couldn't reach the server.
+- No matter how many requests fail, the browser checks the file at most once every 15 seconds and waits up to 3 seconds before showing the failure.
 
 ## After an update
 
-A signed-in page that was open before you updated the app notices that the app runs another version. It then shows "A new version of Lumina Finance is available. Please save your work and reload to update." at the top of the page, with a Reload button. The page never reloads by itself, so nothing anyone was typing is lost.
+A signed-in page that was open before you updated the app notices that the app runs another version. It then shows "A new version of Lumina Finance is available. Please save your work and reload to update." at the top of the page, with a <UiElement>Reload</UiElement> button. The page never reloads by itself, so nothing anyone was typing is lost.

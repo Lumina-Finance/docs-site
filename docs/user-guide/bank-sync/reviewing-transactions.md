@@ -25,15 +25,15 @@ Providers differ in whether they report transactions that a bank takes back. A p
 
 ## Adding a new transaction
 
-Open a new item to see <UiElement>Review bank item</UiElement>. A card shows exactly what the bank sent. Its top names the institution and the bank account, and below it sit <UiElement>Merchant</UiElement>, <UiElement>Amount</UiElement>, <UiElement>Date</UiElement>, <UiElement>Received</UiElement> and <UiElement>Note</UiElement>. The merchant and the note are the bank's own words, and a dash stands in for anything the bank didn't send. The form already has the account, type, amount and date from the bank. When your import rules or auto-match filled in a merchant, a category or tags, the form has them too, and each says what filled it in. Otherwise you add the merchant and the category.
+Select a new item to open <UiElement>Review bank item</UiElement>. A card at the side shows the raw details from the bank: the institution and bank account at the top, followed by <UiElement>Merchant</UiElement>, <UiElement>Amount</UiElement>, <UiElement>Date</UiElement>, <UiElement>Received</UiElement> and <UiElement>Note</UiElement>, with a dash for anything the bank omitted. The form pre-fills the account, type, amount and date from the bank, along with any merchant, category or tags added by your import rules or auto-match (labelled with what filled them in). Otherwise, choose a merchant and category yourself.
 
 When everything looks right, choose <UiElement>Add to ledger</UiElement>. The transaction joins your ledger and counts toward your balances from then on.
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> in the block adds every waiting new item that already holds a merchant and a category, usually from your import rules or auto-match. It covers the accounts the list shows and adds up to 1,000 items in one press, newest first, so please press it again if more remain. It skips an item without an amount, an item in an archived account, and an item dated before 1900 or more than ten years ahead. While nothing qualifies, the button is greyed out and says "No waiting item is ready to add: each needs a merchant and a category".
+<UiElement>Approve all</UiElement> adds every waiting new item in the current view that already has both a merchant and a category, typically from import rules or auto-match. It processes up to 1,000 items at a time, newest first, so please press it again if more remain. Items without an amount, in archived accounts, or dated before 1900 or more than ten years ahead are skipped. While nothing qualifies, the button is greyed out and says "No waiting item is ready to add: each needs a merchant and a category".
 
-When you change your import rules, a line in the block says "Your import rules changed after these items arrived." with <UiElement>Reapply updated rules</UiElement>. With <UiElement>Apply rules myself</UiElement>, the line says "Some items here haven't been through your current import rules." with <UiElement>Apply rules</UiElement>. The press puts every waiting new item of your own accounts through your rules again and replaces what the app filled in before.
+When you change your import rules, a line in the block says "Your import rules changed after these items arrived." with <UiElement>Reapply updated rules</UiElement>. With <UiElement>Apply rules myself</UiElement>, the line says "Some items here haven't been through your current import rules." with <UiElement>Apply rules</UiElement>. Choosing either button puts every waiting new item of your own accounts through your rules again and replaces what the app filled in before.
 
 To work through a long list, turn on <UiElement>Keep window open</UiElement> ("Review one item after another"), and the next item opens as soon as you add or dismiss one.
 
@@ -43,7 +43,7 @@ Bank descriptions often carry store numbers and locations, such as "COSTCO WHOLE
 
 ### Dismissing a transaction
 
-Choose <UiElement>Dismiss</UiElement> for a transaction you don't want in your ledger, then <UiElement>Yes, dismiss</UiElement> to confirm. The item leaves the list and stays gone when the bank sends it again. Nothing in the list brings it back, so please take a second look first. The one way back is <UiElement>Import a date range</UiElement> in the account's <UiElement>Bank link</UiElement> section with <UiElement>Bring back dismissed items</UiElement> ticked. Dismissed items in those dates then wait for review again. The option warns "Items you bring back may already be counted in a balance adjustment. Please check the account's balance after approving them."
+To skip a transaction you don't want in your ledger, choose <UiElement>Dismiss</UiElement> and confirm with <UiElement>Yes, dismiss</UiElement>. Dismissed items stay hidden even if the bank sends them again, so take a quick look before confirming. If you ever need one back, use <UiElement>Import a date range</UiElement> in the account's <UiElement>Bank link</UiElement> section with <UiElement>Bring back dismissed items</UiElement> ticked. Dismissed items in those dates then wait for review again. The option warns "Items you bring back may already be counted in a balance adjustment. Please check the account's balance after approving them."
 
 ### Working with several items
 
@@ -71,7 +71,7 @@ Your transaction stays in place until your decision.
 
 A strip above the list shows transactions the bank hasn't settled, such as "3 pending" with "Not in your balance until settlement". Open the strip to see each transaction and when the app last checked it.
 
-Pending transactions are for your information. You can't add or edit them, and they don't count toward any balance or report. Each sync replaces the strip with what the bank reports as pending right then. A transaction that settles arrives as a new item to review. A transaction that the bank drops leaves the strip.
+Pending transactions are read-only and don't count toward any balance or report. Each sync refreshes the strip with what is currently pending: settled transactions move to your review list as new items, and dropped ones disappear.
 
 Records with no amount appear in a separate strip, such as "1 hold" with "$0.00 records, not in your ledger or balances". Open a hold to see its card with the bank's merchant and note, the date and when the app received the record. A hold has nothing for you to decide. It leaves the strip when the bank stops reporting it, and the app clears the holds when you unlink the account.
 

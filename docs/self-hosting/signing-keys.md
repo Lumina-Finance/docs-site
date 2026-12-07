@@ -53,9 +53,9 @@ JWT_REFRESH_PRIVATE_KEY_PATH=/data/signing-keys/refresh.pem
 
 The app exposes its public keys as a JSON Web Key Set (JWKS) at `/api/auth/.well-known/jwks.json`. Gateways and reverse proxies that support JWT verification can use these keys to verify JWT signatures before forwarding requests to the application. For details on how to configure this, please refer to the documentation of the gateway or reverse proxy that you are using.
 
-Some verifiers find the keys through a discovery document instead, and require each token's issuer to equal the one in that document exactly. To publish the document, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina.example.com/api/auth` behind the bundled web server. The app then serves the document at that address followed by `/.well-known/openid-configuration`, to any caller, with no access token needed. It names the issuer, the address of the key set and the RS256 algorithm. An address without a trailing slash is the safer choice, since some verifiers join paths without allowing for one.
+Some verifiers look up keys through an OpenID discovery document instead and require every token's issuer to match it exactly. To publish one, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina-finance.example.com/api/auth` behind the bundled web server (omit any trailing slash, since some verifiers join paths without handling one). The app then serves the document publicly at that address followed by `/.well-known/openid-configuration`, listing the issuer, the key set address and the RS256 algorithm.
 
-Point the verifier's issuer at that same value, and make it require the audience `access`. The app's other tokens, such as the refresh token and sign-up confirmation links, carry the same issuer, and only the audience tells them apart from an access token. Changing the issuer signs everyone out.
+Configure your verifier with that same issuer and require the `access` audience. Other tokens, such as refresh tokens and sign-up confirmation links, share the issuer and differ only by audience. Note that changing the issuer signs everyone out.
 
 ### Changing the access key
 

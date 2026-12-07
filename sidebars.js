@@ -25,11 +25,12 @@ const sidebars = {
     'user-guide/bank-sync/providers/enable-banking',
     {
       type: 'html',
-      value: '<h2>Importing</h2>',
+      value: '<h2>Importing and exporting</h2>',
       className: 'docs-sidebar-section',
       defaultStyle: false,
     },
     'user-guide/import-rules',
+    'user-guide/exporting-data',
   ],
   selfHosting: [
     'self-hosting/getting-started',
@@ -57,7 +58,6 @@ const sidebars = {
     'self-hosting/database-role-passwords',
     'self-hosting/blocking-abuse',
     'self-hosting/maintenance-notice',
-    'self-hosting/export-size',
     {
       type: 'html',
       value: '<h2>Reference</h2>',

@@ -130,7 +130,7 @@ Items waiting for review and transactions the bank hasn't posted explain most di
 
 An import brings in transactions from its start day onward, but not what the account held before then. So your ledger usually differs from the bank's balance by the amount in the account the day before the import's start. Whenever the two balances differ, the section offers to match the bank's balance, with a title that names the provider. The offer records one balance adjustment that closes the gap.
 
-The adjustment is dated the day before the import started, so the adjustment never lands on a day of bank supply. Its amount is the bank's balance minus your ledger's, leaving out what adding your waiting items would change, since the bank's balance already holds those items. The offer waits while an import runs, and the offer returns with each new difference.
+The adjustment is dated the day before the import started, so the adjustment never lands on a day the bank supplies. Its amount is the bank's balance minus your ledger's, leaving out what adding your waiting items would change, since the bank's balance already holds those items. The offer waits while an import runs, and the offer returns with each new difference.
 
 :::example[Matching a chequing account]
 You linked your chequing account with history from Jul 1, 2026, and you reviewed everything the import brought in. The bank's balance reads $2,480.15 and your ledger's reads $1,630.40, so <UiElement>Difference</UiElement> shows −$849.75.

@@ -58,7 +58,7 @@ Without it, the app refuses the provider, sign-in fails and the logs name the ad
 
 By default, the app requires the provider to confirm that your email address is verified before it sends the link that creates a user account through single sign-on. Some self-hosted providers may not verify email addresses, or may not report them as verified. If new sign-ups show <UiElement>Sign-in failed</UiElement> with "Identity provider did not verify the email address", set [`OIDC_REQUIRE_VERIFIED_EMAIL`](environment-variables.md#oidc_require_verified_email) to `false`.
 
-With the setting off, someone with an account at your provider can type any email address as their own, and the app will email a link to that address. The account is created only when the address's owner opens the link and signs in with that same provider account, so someone who types an address they don't own gets no account. The address's owner gets emails they can ignore, up to the [daily limit of sign-up emails](email.md#signup-confirmation).
+With this setting off, anyone with an account at your provider can enter any email address during sign-up, and the app will send a confirmation link there. The account is only created if the owner of that email address opens the link and signs in with that same provider account, so entering someone else's address won't create an account for them. The email owner can simply ignore the messages, and they are capped by the [daily limit of sign-up emails](email.md#signup-confirmation).
 
 One risk remains with the setting off. If someone can get the address's owner signed in at the provider with their own provider account, opening the link creates an account that person can sign in to.
 
@@ -70,7 +70,7 @@ Once single sign-on is on, the login and sign-up pages show a button for the pro
 2. The app asks for their name, base currency and timezone. They select <UiElement>Create account</UiElement>, and the app shows <UiElement>Check your email to finish creating your account</UiElement>.
 3. They open the link in the email. The app shows <UiElement>Thanks for confirming your email</UiElement> and takes them to the provider, where they sign in with the same account again. The app then creates their account and signs them in.
 
-Nothing exists until the last step, so someone who leaves at any point before it has no account. The link works for 24 hours and can also be opened in a browser that's signed in to another account. If someone signs in with a different account at the provider that has no account here, the app asks them to continue with the account they signed up with.
+Nothing is saved until that final step, so leaving early creates no account. The link stays valid for 24 hours and works even in a browser already signed in to another account. Signing in at the provider with a different account prompts the person to switch back to the one they started with.
 
 The app sends this email the same way it sends [sign-up confirmation emails](email.md#signup-confirmation), so [email delivery](email.md#configure-smtp) must work before anyone can create an account through the provider. The same daily limit applies, and an address that already has an account is sent nothing.
 
@@ -86,7 +86,7 @@ The email address the provider reports must match the account's email address. I
 
 If you change `OIDC_GENERIC_ISSUER`, for example to move to a different identity provider, accounts linked under the old issuer no longer sign in through the provider's button. Changing the client ID, client secret, display name or scopes keeps every link.
 
-After the change, each person signs in another way and links the provider again from <UiPath>Settings → Security</UiPath>. Someone whose account has no password or passkey first selects <UiElement>Forgot password?</UiElement> on the login page, which sets a password and removes the account's old links. If you change the issuer back, links from before the change sign in again, except on accounts that reset their password in between.
+After the change, each person signs in another way and links the provider again from <UiPath>Settings → Security</UiPath>. Someone whose account has no password or passkey first selects <UiElement>Forgot password?</UiElement> on the login page to set a password and remove the account's old links. If you change the issuer back, links from before the change sign in again, except on accounts that reset their password in between.
 
 ## Removing the provider {#removing-the-provider}
 

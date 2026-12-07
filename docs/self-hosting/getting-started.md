@@ -35,7 +35,7 @@ Then, replace `DB_PASSWORD` with the generated password.
 If you let the app generate the encryption key, the db role passwords or the bank transaction hash key for you, you must persist the `/data/secrets` directory inside the container, since that's where the generated secrets are stored. If you lose the encryption key, everyone is permanently locked out of your instance, and you may lose all your data. The app also won't start without the bank transaction hash key, and starting over with a new one has a cost. Lost database role passwords are the exception, since the app generates new ones. More is explained in [Encryption and hash keys](encryption-keys.md).
 :::
 
-The app runs as user 65532 inside its container, and each time it starts it makes that user the owner of everything in `/data`, keeping each file's permissions. If you mount a folder from your machine at `/data` in place of a Docker volume, its files on your machine change owner too, so keep only the app's data in that folder. If the app can't take the folder over, for example on a network share that refuses a change of owner, it stops at start with a message naming the folder and how to fix it.
+Inside the container, the app runs as user `65532` and takes ownership of everything in `/data` on each startup while keeping file permissions intact. If you bind-mount a host folder at `/data` instead of using a Docker volume, those files on your machine change owner too, so keep only the app's data there. If the app can't change ownership (for example, on a network share that blocks it), startup stops with an error naming the folder and how to fix it.
 
 Besides the database password, the app uses 3 secrets you can set here: `APP_ENCRYPTION_KEY`, `MIGRATOR_DB_PASSWORD`, and `APP_DB_PASSWORD`. They are used to encrypt sensitive data like the OIDC client secrets and for enforcing RLS for db level user data separation. [The bank transaction hash key](#the-bank-transaction-hash-key) covers a fourth.
 
@@ -78,7 +78,7 @@ Once your reverse proxy is in place, set [`TRUSTED_PROXIES`](environment-variabl
 
 The app sends the browser security headers itself, apart from `Strict-Transport-Security`. That header tells browsers to open your address only over HTTPS, and HTTPS ends at your reverse proxy, so please add the header there. The app also refuses to open inside a frame on another page, so a dashboard that embeds the app shows a browser error where the app would be. Please open the app in its own tab or window instead.
 
-Exports reach the browser in parts, and the browser joins them into one file. Each part is its own request, so your reverse proxy has to pass the `Export-Part` request header, and the `Export-Next-Part`, `Export-Part-Index` and `Export-Last-Part` response headers, unchanged. An export stops without a file when any of them is missing. The `Export-Rows-Done` and `Export-Rows-Total` response headers drive the export's progress bar. Without them the file still saves, but the bar shows no progress.
+Exports reach the browser in parts and are joined into one file on your device. Because each part is a separate request, your reverse proxy must pass the `Export-Part` request header and the `Export-Next-Part`, `Export-Part-Index` and `Export-Last-Part` response headers unchanged, or the export fails without saving a file. The `Export-Rows-Done` and `Export-Rows-Total` response headers drive the progress bar, so without them the file still saves but the bar stays still.
 
 ### Setting up email
 

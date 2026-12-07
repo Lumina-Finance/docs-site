@@ -201,7 +201,7 @@ How long a refresh token keeps working after the app replaces it with a new one.
 
 The issuer the app includes in its signed tokens. Leave it unset unless a gateway or other token verifier in front of the app needs it.
 
-Set it to an `https://` address ending in `/auth`, such as `https://lumina.example.com/api/auth`, and the app also publishes a discovery document there. A verifier reads the document to find the signing keys. Use the address people reach the app on. With the bundled web server, the app's `/auth` routes sit under `/api`. See [Verifying JWT signatures](signing-keys.md#verifying-jwt-signatures).
+Set it to an `https://` address ending in `/auth`, such as `https://lumina-finance.example.com/api/auth`, and the app also publishes a discovery document there. A verifier reads the document to find the signing keys. Use the address people reach the app on. With the bundled web server, the app's `/auth` routes sit under `/api`. See [Verifying JWT signatures](signing-keys.md#verifying-jwt-signatures).
 
 Changing the issuer signs everyone out, because existing tokens name the old one, and stops any sign-up email links that haven't been used yet.
 
@@ -430,7 +430,7 @@ Whether the app's container also runs the bank sync worker. The container starts
 <dl>
 <EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether SimpleFIN is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through SimpleFIN, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+Controls whether SimpleFIN is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through SimpleFIN, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers what people see.
 
 </EnvironmentVariable>
 
@@ -442,7 +442,7 @@ Controls whether people can add new SimpleFIN connections. Set the variable to `
 
 <EnvironmentVariable name="BANK_SYNC_SIMPLEFIN_ORIGINS" type="Comma-separated list" defaultValue="Blank" example="https://simplefin.example.com">
 
-The SimpleFIN servers the app may contact in addition to SimpleFIN Bridge's servers, which are always allowed. Each entry is an `https://` address with an optional port, without a path. Each server must resolve to public addresses. [Choosing which SimpleFIN servers to allow](bank-sync.md#allowing-simplefin-servers) explains the checks on every request.
+The SimpleFIN servers the app may contact in addition to SimpleFIN Bridge's servers. SimpleFIN Bridge's servers are always allowed. Each entry is an `https://` address with an optional port, without a path. Each server must resolve to public addresses. [Choosing which SimpleFIN servers to allow](bank-sync.md#allowing-simplefin-servers) explains the checks on every request.
 
 </EnvironmentVariable>
 
@@ -464,7 +464,7 @@ The most requests each SimpleFIN connection makes in any rolling 24 hours. Impor
 <dl>
 <EnvironmentVariable name="BANK_SYNC_LUNCHFLOW_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether Lunch Flow is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Lunch Flow, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+Controls whether Lunch Flow is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Lunch Flow, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers what people see.
 
 </EnvironmentVariable>
 
@@ -486,7 +486,7 @@ The most times each Lunch Flow connection may import, sync or list its accounts 
 <dl>
 <EnvironmentVariable name="BANK_SYNC_AKAHU_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether Akahu is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Akahu, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+Controls whether Akahu is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Akahu, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers what people see.
 
 </EnvironmentVariable>
 
@@ -508,7 +508,7 @@ The most times each Akahu connection may import, sync or list its accounts in an
 <dl>
 <EnvironmentVariable name="BANK_SYNC_PLUGGY_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether Pluggy is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Pluggy, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+Controls whether Pluggy is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Pluggy, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers what people see.
 
 </EnvironmentVariable>
 
@@ -530,7 +530,7 @@ The most times each Pluggy connection may import, sync or list its accounts in a
 <dl>
 <EnvironmentVariable name="BANK_SYNC_ENABLE_BANKING_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether Enable Banking is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Enable Banking, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers the people's side.
+Controls whether Enable Banking is available. Set the variable to `false` to stop people connecting, reconnecting and linking accounts through Enable Banking, and to stop every scheduled sync. With no bank provider enabled, the bank sync worker stays off. Transactions people already brought in stay in their accounts. [Closing or turning off a provider](bank-sync.md#closing-or-turning-off-a-provider) covers what people see.
 
 </EnvironmentVariable>
 

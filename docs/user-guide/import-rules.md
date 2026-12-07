@@ -3,7 +3,7 @@ title: Import rules
 description: Set a merchant, a category and tags on imported transactions with rules you write once, and choose when the rules apply.
 ---
 
-Import rules set a merchant, a category and tags on the transactions that match them. You don't pick "Costco" and "Groceries" by hand on every import. A rule applies to the rows of the files you import and to the new transactions your bank sends. You keep your rules in <UiPath>Settings → Import rules</UiPath>.
+Import rules automatically assign a merchant, category and tags to matching transactions so you don't have to pick "Costco" and "Groceries" by hand every time. Rules run on both imported files and new bank transactions, and you can manage them in <UiPath>Settings → Import rules</UiPath>.
 
 ## Creating a rule
 
@@ -31,7 +31,7 @@ A rule leaves transfers alone, and it can't set a transfer category.
 
 ## Order matters
 
-The rules are checked in the order they are listed, from the top. A transaction takes its merchant from the first matching rule that sets one, and its category from the first matching rule that sets one. Tags are different. Every matching rule adds its tags. A tag the file already gives a row stays the file's.
+Rules run from top to bottom. A transaction takes its merchant from the first matching rule that sets one, and its category from the first matching rule that sets one. Tags work cumulatively: every matching rule adds its tags, alongside any tags already in the imported file.
 
 You can drag a rule by its grip, or open its actions menu and choose <UiElement>Move up</UiElement> or <UiElement>Move down</UiElement>. Please clear the search first, because rules can't be moved while the list is filtered.
 
@@ -54,7 +54,7 @@ A bank transaction that a rule filled in says "Filled in by" and the rule's name
 
 ## When rules apply
 
-<UiElement>When rules apply</UiElement> sits at the top of <UiPath>Settings → Import rules</UiPath>. It saves as soon as you choose, and the app confirms with "Import rules setting saved."
+<UiElement>When rules apply</UiElement> sits at the top of <UiPath>Settings → Import rules</UiPath>. It saves as soon as you choose an option, and the app confirms with "Import rules setting saved."
 
 | Choice | What it does |
 |-|-|
@@ -70,7 +70,7 @@ The skip-review choice applies only to a scheduled sync and to <UiElement>Sync n
 
 ## Matching from your past transactions {#matching-from-your-past-transactions}
 
-Auto-match fills in a new bank transaction's merchant, category and tags from how you filed similar bank transactions before, so you don't pick "Blue Bottle" and "Coffee" by hand every week. It follows the same <UiElement>When rules apply</UiElement> choice as your rules. With <UiElement>Apply rules myself</UiElement> it does nothing. With the other two choices it fills in each new bank transaction that none of your rules matches. Your rules always win, so a transaction a rule matched gets only what the rule sets. If you want a shop filed the same way every time, please write a rule for it.
+Auto-match pre-fills a new bank transaction's merchant, category and tags based on how you filed similar bank transactions in the past, saving you from picking "Blue Bottle" and "Coffee" every week. It follows your <UiElement>When rules apply</UiElement> setting: it stays off with <UiElement>Apply rules myself</UiElement>, and under the other two choices it fills in new bank transactions that don't match any rule. Your rules always take priority, so please write a rule if you want a specific shop filed the same way every time.
 
 Auto-match needs enough of your own history to learn from. It starts once you've added 50 bank transactions to your ledger with a merchant and a category, and until then a line above <UiElement>Waiting for review</UiElement> says "Auto-match starts once you've filed 50 imported transactions." It compares the bank's description of a new transaction with your past ones, and it fills in a merchant, a category or a tag only when your closest matches agree on it. When they disagree, the field stays empty for you to choose. Auto-match never learns from transactions you entered by hand or imported from a file, and it leaves the rows of an imported file to your rules.
 
