@@ -84,8 +84,6 @@ Then, check that the app starts and that you can use your existing TOTP authenti
 
 When you import an OFX or QFX statement or sync a bank, Lumina Finance doesn't keep your bank account numbers or the bank's transaction IDs. It keeps only a keyed hash of each one, so importing the same statement again skips the transactions you already have, and bank sync recognizes the ones it fetches again. The app makes those hashes with [`BANK_TRANSACTION_HASH_KEY`](environment-variables.md#bank_transaction_hash_key). The key can't be rotated, since the app doesn't keep what the hashes were made from.
 
-The app also derives the keys for its sign-in lock records from this key. If you change it, the saved lock counts and the browsers the app remembers from earlier sign-ins no longer match. Each browser is remembered again at its next sign-in.
-
 ### Backing up the key
 
 If you didn't set `BANK_TRANSACTION_HASH_KEY` yourself, the app generates it on first start and saves it in `/data/secrets/bank_transaction_hash_key`, next to the generated encryption key and outside the database. Back it up with your database, and keep it with every database backup you might restore.

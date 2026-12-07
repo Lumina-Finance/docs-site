@@ -43,9 +43,6 @@ Each address can receive up to 3 sign-up emails in a rolling 24-hour period, whi
 ## Email change emails {#email-change}
 
 When someone asks to change their account's email address, the app emails a confirmation link to the new address. The link works once, for 15 minutes. When it's opened, the account's address changes, every session of the account ends, and the old address gets a notice that has no link in it.
-
-Each account can ask 3 times in a rolling 24-hour period and 10 times in a rolling 30-day period. [`EMAIL_CHANGE_DAILY_LIMIT`](environment-variables.md#email_change_daily_limit) and [`EMAIL_CHANGE_MONTHLY_LIMIT`](environment-variables.md#email_change_monthly_limit) change those numbers. Every request counts, including one whose email can't be sent. The app then tells the person which day they can ask again.
-
 ## Applying and checking the settings {#test-delivery}
 
 Once you've saved the `.env` file, recreate the app to load the new settings. Then, request a password reset on the login screen to see if you can receive the email. Clicking on the link sent in the email should bring you to the password reset screen. A sign-up confirmation email works the same way.

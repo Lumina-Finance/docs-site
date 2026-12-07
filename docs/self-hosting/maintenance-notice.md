@@ -17,8 +17,7 @@ The page reads the file only after a request to the app fails with no answer, or
 
 If there is no file, or it holds anything else, nothing changes.
 
-Once the screen shows, that page sends no more requests to the app. It stays until the person reloads the page, and the reload asks the app again. To keep repeated reloads off the app, a browser that last saw the screen asks the app on at most 10 page loads a minute. A load past that shows the screen without asking, until the minute is up.
-
+Once the screen shows, that page sends no more requests to the app. It stays until the person reloads the page, and the reload asks the app again.
 When the maintenance is over, delete the file. A file left in place brings the screen back after the next request that fails.
 
 The file has to be served by something that keeps running while the app is down. The app can't serve it itself, since it's the app that isn't answering. The image's own web server stops with the app, so the file belongs on a web server or proxy in front of the app. That server can keep serving it while the app restarts.

@@ -3,13 +3,13 @@ title: Fail2ban integration
 description: Use fail2ban to ban addresses that repeatedly fail to sign in or flood sign-up and password reset requests.
 ---
 
-Lumina Finance writes a line to its log for each failed sign-in, each failed password reset, each failed sign-up or email change confirmation, and every sign-up, password reset and email change request. The line includes the address the request came from. [fail2ban](https://github.com/fail2ban/fail2ban) can read those lines and block an address that sends too many of them.
+Lumina Finance writes a line to its log for each failed sign-in, each failed password reset, and every sign-up and password reset request. The line includes the address the request came from. [fail2ban](https://github.com/fail2ban/fail2ban) can read those lines and block an address that sends too many of them.
 
 These lines never hold an email, name, request body or query string, and a sign-in that succeeds writes none.
 
 ## The built-in sign-in lock {#sign-in-lock}
 
-The app also locks sign-in to an email address for 30 minutes after 5 failed attempts. Wrong passwords and wrong second-factor codes count together. A browser that has signed in to the account before keeps its own count of 5, and every other browser, the Apple apps included, shares one count. Only a lock on a browser's own count signs the account out of all its sessions. While a count is locked, the login page says "Too many failed attempts." A completed sign-in clears the count, and waiting out the lock gives all 5 attempts back.
+The app also locks an email address for 30 minutes after 5 failed sign-in attempts. Wrong passwords and wrong second-factor codes count together, and the lock signs the account out of all its sessions. While an address is locked, the login page says "Too many failed attempts." A completed sign-in clears the count, and waiting out the lock gives all 5 attempts back.
 
 The count follows the address typed on the sign-in form, so an address with no account locks the same way and nobody can use the lock to find out which addresses have accounts. There's nothing to configure.
 
@@ -25,7 +25,7 @@ Set `TRUSTED_PROXIES` first, as [Behind a reverse proxy](#behind-a-reverse-proxy
 2. Create `/etc/fail2ban/filter.d/lumina-finance.conf`:
 
    ```ini
-   # Failed sign-ins, resets and confirmations, and sign-up, reset and email change requests, in the app's abuse log lines
+   # Failed sign-ins and resets, and sign-up requests, in the app's abuse log lines
    [Definition]
    failregex = \\?"route\\?":\\?"/auth/[^"\\]*\\?".*\\?"ip\\?":\\?"<ADDR>\\?"
    ignoreregex =

@@ -99,12 +99,6 @@ How many connections the app may open beyond `DB_POOL_SIZE` while all of those a
 How many seconds, at least 1, a request waits for a free connection before it fails. Raise it when the app serves many requests at once and they queue for connections in bursts, and lower it to make a request fail sooner instead.
 
 </EnvironmentVariable>
-
-<EnvironmentVariable name="REQUEST_STATEMENT_TIMEOUT_SECONDS" type="Duration in seconds" defaultValue={<code>60</code>} example="30">
-
-The longest, from 1 to 60 seconds, that one database query made for a request may run before the database stops it. The person then sees "Oops, the server took too long to answer. Please try again". The database role the app uses stops any query after 60 seconds, so a higher value isn't accepted. Imports the app saves after answering the request and bank sync keep the 60 seconds.
-
-</EnvironmentVariable>
 </dl>
 
 ## Instance URL and update checks
@@ -194,8 +188,7 @@ How long an access token is valid.
 
 <EnvironmentVariable name="JWT_REFRESH_TOKEN_EXPIRE_SECONDS" type="Duration in seconds" defaultValue={<code>86400</code>}>
 
-How long a refresh token is valid. A session also ends 30 days after sign-in, however often it renews. Each person can have 10 signed-in sessions at once, and a new sign-in beyond that ends the session renewed longest ago.
-
+How long a refresh token is valid. A session also ends 30 days after sign-in, however often it renews.
 </EnvironmentVariable>
 
 <EnvironmentVariable name="JWT_REFRESH_ROTATION_GRACE_SECONDS" type="Duration in seconds" defaultValue={<code>5</code>}>
@@ -342,17 +335,6 @@ The maximum number of sign-up confirmation emails one email address can receive 
 
 </EnvironmentVariable>
 
-<EnvironmentVariable name="EMAIL_CHANGE_DAILY_LIMIT" type="Number" defaultValue={<code>3</code>}>
-
-The maximum number of times one user account can ask to change its email address in a rolling 24-hour period. Every request counts, including one for an address another account already uses. After that, the app says which day the user can ask again.
-
-</EnvironmentVariable>
-
-<EnvironmentVariable name="EMAIL_CHANGE_MONTHLY_LIMIT" type="Number" defaultValue={<code>10</code>}>
-
-The maximum number of times one user account can ask to change its email address in a rolling 30-day period. The app counts it the same way as the daily limit.
-
-</EnvironmentVariable>
 </dl>
 
 ## Single sign-on
