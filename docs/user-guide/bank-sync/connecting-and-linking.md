@@ -122,9 +122,13 @@ With <UiElement>Custom dates</UiElement>, set <UiElement>To</UiElement> before t
 
 Choose <UiElement>Link and import</UiElement>, and the app says "Link ready. Syncing starts soon." The import begins about 2 minutes later, so you can link your other accounts and import them together. Until then the status reads <UiElement>Starts soon</UiElement>, and <UiElement>Sync now</UiElement> starts the import at once.
 
-Long histories arrive in parts, with each provider setting the largest window per part, and show their progress (such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5"). Everything found waits for your review, and the import runs to completion regardless of how many items arrive. If a connection hits its daily request limit, the next part waits until requests free up and the account shows when it will resume. Once the initial import finishes, the account syncs roughly once a day.
+Long histories arrive in parts, with each provider setting the largest window per part, and show their progress (such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5"). Everything found waits for your review, and the import runs to completion regardless of how many items arrive. If a connection hits its daily request limit, the next part waits until requests free up and the account shows when it will resume. Once the initial import finishes, the account syncs once a day at your daily sync time.
 
 [Reviewing bank transactions](reviewing-transactions.md) covers the next step for each arriving transaction.
+
+## Choosing when accounts sync
+
+<UiElement>Daily sync time</UiElement>, at the top of <UiPath>Settings → Bank connections</UiPath>, sets when all your linked accounts sync each day, in your profile's timezone. Choose the hour, the minutes (00 or 30) and AM or PM, and the change saves at once. It starts at 6:00 PM. Each sync begins shortly after the time you choose. If you use <UiElement>Sync now</UiElement> less than 12 hours before that time, the next automatic sync waits for the following day.
 
 ## Managing your connections
 
