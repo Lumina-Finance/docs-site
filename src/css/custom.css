@@ -204,7 +204,6 @@ measured in the browser */
   --tree-indent: calc(var(--tree-offset) + var(--tree-space));
   padding-inline: var(--tree-indent) 0;
 }
-.theme-doc-sidebar-menu .sidebar-providers > .menu__list { --tree-offset: 0.696rem; }
 .theme-doc-sidebar-menu .sidebar-importing > .menu__list { --tree-offset: 0.629rem; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible) { position: relative; }

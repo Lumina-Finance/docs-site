@@ -18,7 +18,7 @@ Every linked account shows a short status beside <UiElement>Bank sync</UiElement
 
 Each linked account syncs once a day, a little after your [daily sync time](connecting-and-linking.md#choosing-when-accounts-sync). For new transactions sooner, please choose <UiElement>Sync now</UiElement> in the <UiElement>Bank link</UiElement> section. If a sync can't run right now, the button says why.
 
-Each connection has a set number of requests a day, shared by every import and sync on it. Its provider's page gives the number.
+Each connection has a set number of requests a day, shared by every import and sync on it. The connection's details in Settings show how many are left.
 
 ## When syncing stops {#when-syncing-stops}
 
@@ -36,7 +36,7 @@ The provider has stopped accepting the connection, often because its access was 
 2. Open <UiPath>Settings → Bank connections</UiPath>, open the connection and choose <UiElement>Reconnect</UiElement>.
 3. Paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
-For Enable Banking, you sign in at your bank again instead of pasting a credential. Your linked accounts pick up where they stopped.
+An Enable Banking connection also needs this when your bank sign-in runs out, at most 180 days after you signed in. For Enable Banking, you sign in at your bank again instead of pasting a credential. Your linked accounts pick up where they stopped.
 
 ### Choose bank account {#choose-bank-account}
 

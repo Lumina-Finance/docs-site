@@ -63,7 +63,7 @@ Bank sync also identifies each bank transaction by a keyed hash made with your [
 
 ## SimpleFIN {#simplefin}
 
-SimpleFIN is on by default, and SimpleFIN Bridge's servers are always allowed. See [SimpleFIN](../user-guide/bank-sync/providers/simplefin.md) in the user guide for how people set up and use it.
+SimpleFIN is on by default, and SimpleFIN Bridge's servers are always allowed. See [SimpleFIN](../user-guide/bank-sync/providers.md#simplefin) in the user guide for how people set up and use it.
 
 ### Closing or turning off SimpleFIN {#turning-simplefin-off}
 
@@ -96,28 +96,28 @@ Two settings shape SimpleFIN's workload:
 
 ## Lunch Flow {#lunch-flow}
 
-Lunch Flow is on by default. People connect it with an API key, and [Lunch Flow](../user-guide/bank-sync/providers/lunch-flow.md) in the user guide covers their side. The app contacts only Lunch Flow's own server, so no setting adds another.
+Lunch Flow is on by default. People connect it with an API key, and [Lunch Flow](../user-guide/bank-sync/providers.md#lunch-flow) in the user guide covers their side. The app contacts only Lunch Flow's own server, so no setting adds another.
 
 - [`BANK_SYNC_LUNCHFLOW_OFFERED`](environment-variables.md#bank_sync_lunchflow_offered) closes Lunch Flow, and [`BANK_SYNC_LUNCHFLOW_ENABLED`](environment-variables.md#bank_sync_lunchflow_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
 - [`BANK_SYNC_LUNCHFLOW_DAILY_REQUESTS`](environment-variables.md#bank_sync_lunchflow_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
 
 ## Akahu {#akahu}
 
-Akahu is on by default. People connect it with the tokens of their own Akahu personal app, and [Akahu](../user-guide/bank-sync/providers/akahu.md) in the user guide covers their side. The app contacts only Akahu's own server, so no setting adds another.
+Akahu is on by default. People connect it with the tokens of their own Akahu personal app, and [Akahu](../user-guide/bank-sync/providers.md#akahu) in the user guide covers their side. The app contacts only Akahu's own server, so no setting adds another.
 
 - [`BANK_SYNC_AKAHU_OFFERED`](environment-variables.md#bank_sync_akahu_offered) closes Akahu, and [`BANK_SYNC_AKAHU_ENABLED`](environment-variables.md#bank_sync_akahu_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
 - [`BANK_SYNC_AKAHU_DAILY_REQUESTS`](environment-variables.md#bank_sync_akahu_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
 
 ## Pluggy {#pluggy}
 
-Pluggy is on by default. People connect it with the keys and item IDs of their own Pluggy application, and [Pluggy](../user-guide/bank-sync/providers/pluggy.md) in the user guide covers their side. The app contacts only Pluggy's own server, so no setting adds another.
+Pluggy is on by default. People connect it with the keys and item IDs of their own Pluggy application, and [Pluggy](../user-guide/bank-sync/providers.md#pluggy) in the user guide covers their side. The app contacts only Pluggy's own server, so no setting adds another.
 
 - [`BANK_SYNC_PLUGGY_OFFERED`](environment-variables.md#bank_sync_pluggy_offered) closes Pluggy, and [`BANK_SYNC_PLUGGY_ENABLED`](environment-variables.md#bank_sync_pluggy_enabled) turns it off, as [Closing or turning off a provider](#closing-or-turning-off-a-provider) describes.
 - [`BANK_SYNC_PLUGGY_DAILY_REQUESTS`](environment-variables.md#bank_sync_pluggy_daily_requests) caps how many times each connection imports, syncs or lists its accounts in any 24 hours. The default is 24.
 
 ## Enable Banking {#enable-banking}
 
-Enable Banking is on by default. People connect it with their own Enable Banking application and sign in at their bank, and [Enable Banking](../user-guide/bank-sync/providers/enable-banking.md) in the user guide covers their side. The app contacts only Enable Banking's own server, so no setting adds another.
+Enable Banking is on by default. People connect it with their own Enable Banking application and sign in at their bank, and [Enable Banking](../user-guide/bank-sync/providers.md#enable-banking) in the user guide covers their side. The app contacts only Enable Banking's own server, so no setting adds another.
 
 After signing in at their bank, people are sent back to the address they use to open the app, followed by `/settings/bank-authorization`. Because they add that address to their Enable Banking application's redirect URLs, they need to open the app at the same address every time.
 

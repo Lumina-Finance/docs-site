@@ -26,15 +26,7 @@ Nothing your bank sends affects your balances until you review it and add it to 
 
 ## Providers
 
-Bank sync works with these providers. Each page covers what to get from the provider and what differs about it.
-
-- [SimpleFIN](providers/simplefin.md)
-- [Lunch Flow](providers/lunch-flow.md)
-- [Akahu](providers/akahu.md)
-- [Pluggy](providers/pluggy.md), for Brazilian banks
-- [Enable Banking](providers/enable-banking.md), for European banks
-
-The app marks every provider as <UiElement>Beta</UiElement>. Whoever runs your server decides which providers you see.
+Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks. [Providers](providers.md) covers what to set up with each one. The app marks every provider as <UiElement>Beta</UiElement>, and whoever runs your server decides which ones you see.
 
 ## What you need
 

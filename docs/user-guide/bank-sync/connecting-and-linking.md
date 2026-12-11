@@ -22,11 +22,11 @@ If your account later loses its authenticator app and passkeys, bank sync pauses
 
 ## Connecting a provider {#adding-the-connection}
 
-1. Please get your provider's credential. Its page under [Providers](index.md#providers) says what the credential is and where to create it.
+1. Please get your provider's credential. [Providers](providers.md) says what each provider's credential is and where to create it.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>. If you like, give the connection a nickname first, such as "Family banks".
 
-The app then lists the bank accounts your provider shares. One connection covers every bank in your account with the provider, so banks you add there later appear on it too.
+The app then lists the bank accounts your provider shares. With most providers, one connection covers every bank you add there, now or later. Pluggy and Enable Banking need a connection for each bank.
 
 ## Linking an account {#linking-an-account}
 
@@ -47,7 +47,7 @@ The import starts about 2 minutes later, so you can link your other accounts and
 
 ### Choosing where history starts {#choosing-where-history-starts}
 
-The bank supplies every transaction from the day you choose through today. How far back you can go depends on the provider.
+The bank supplies every transaction from the day you choose through today. How far back you can go depends on the [provider](providers.md).
 
 For an account you already kept by hand, <UiElement>After the latest transaction</UiElement> starts the day after your newest transaction, so nothing arrives twice. An earlier start brings in transactions you may have entered already, and you dismiss those duplicates in review.
 
