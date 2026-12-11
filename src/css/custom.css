@@ -153,10 +153,47 @@ body { text-rendering: optimizeLegibility; }
 
 /* The support buttons are quieter than the star button, so they are shorter and use the coffee button's muted colours */
 .support-sponsor > a { min-height: 2.25rem; padding-block: 0.4rem; background: var(--ifm-background-color); color: var(--ifm-font-color-secondary); }
-.theme-doc-sidebar-menu .menu__list,
 .table-of-contents ul { position: relative; }
-.theme-doc-sidebar-menu .menu__list::before,
 .table-of-contents ul::before { content: ''; position: absolute; inset-block: 0.3rem; inset-inline-start: 0.35rem; width: 1px; background: color-mix(in srgb, var(--ifm-font-color-secondary) 18%, transparent); pointer-events: none; }
+
+/* A nested sidebar level hangs from a line under its parent's label. Each item but the last draws its own
+stretch of the line. The last item's row draws the line's end, curving into an arm level with the middle of
+the row's text and stopping just short of it. The row draws it, not the item, so an open sublist below the
+last item leaves the arm on the item's own label. A category's row is its collapsible box, because its link
+hides overflow */
+.theme-doc-sidebar-menu {
+  --tree-line: color-mix(in srgb, var(--ifm-font-color-secondary) 24%, transparent);
+  --tree-pad: 0.8rem; /* .menu__link's own side padding, where each label's text starts */
+  --tree-indent: 1.3rem;
+  --tree-gap: 0.25rem;
+  --tree-stop: 0.35rem;
+}
+/* The line runs down the middle of the parent label's first letter. Each list sets its own, so a deeper
+list never inherits a narrow letter's place. A category whose label starts with a narrow letter, such as
+"I", says so with the sidebar-initial-narrow class in its _category_.json */
+.theme-doc-sidebar-menu .menu__list { --tree-x: 1.07rem; padding-inline-start: var(--tree-indent); }
+.theme-doc-sidebar-menu .sidebar-initial-narrow > .menu__list { --tree-x: 0.91rem; }
+.theme-doc-sidebar-menu .menu__list > .menu__list-item,
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible) { position: relative; }
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before,
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--tree-x) - var(--tree-indent));
+  top: calc(var(--tree-gap) * -1);
+  pointer-events: none;
+}
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before { bottom: 0; width: 1px; background: var(--tree-line); }
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible)::before {
+  bottom: calc(50% - 0.5px);
+  width: calc(var(--tree-indent) + var(--tree-pad) - var(--tree-x) - var(--tree-stop));
+  border-inline-start: 1px solid var(--tree-line);
+  border-bottom: 1px solid var(--tree-line);
+  border-end-start-radius: 0.4rem;
+}
+/* The first item has no gap above it, so its stretch starts at the top of the list */
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:first-child:not(:last-child)::before,
+.theme-doc-sidebar-menu .menu__list > .menu__list-item:first-child:last-child > :is(.menu__link, .menu__list-item-collapsible)::before { top: 0; }
 .docs-sidebar-section { margin: 1.8rem 0.8rem 0.6rem; }
 .docs-sidebar-section h2 { display: flex; align-items: center; gap: 0.65rem; margin: 0; color: var(--ifm-color-primary); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.065em; line-height: 1.5; text-transform: uppercase; }
 .docs-sidebar-section h2::after { content: ''; flex: 1 0 1rem; max-width: 2.5rem; height: 1px; background: currentColor; opacity: 0.35; }
