@@ -17,6 +17,7 @@
   --banner-fg: #1c1510;
   --banner-fg-2: #564637;
   --banner-accent: #795422;
+  --banner-positive: #3a7850;
   --banner-grain: 0.85;
 
   background: linear-gradient(142deg, var(--banner-hi), var(--banner-bg) 55%, var(--banner-lo));
@@ -29,6 +30,7 @@
   --banner-fg: #ece6da;
   --banner-fg-2: #b3a597;
   --banner-accent: #c9a96a;
+  --banner-positive: #6ca07b;
   --banner-grain: 0.3;
 }
 
@@ -49,7 +51,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
   align-items: center;
   gap: 1.5rem;
   padding: 2.25rem 2.25rem;

@@ -8,7 +8,7 @@ description: Bring transactions into Lumina Finance, file them with rules you wr
   eyebrow="User guide"
   title="Importing and exporting"
   subtitle="Bring a file in, file it by rule, and take it all out again."
-  vignette="import-rule"
+  art="importing"
 />
 
 Transactions reach your ledger from a file you import and from a linked bank account. Import rules file both for you, and an export hands everything back in files you can open anywhere.

@@ -1,0 +1,68 @@
+/* The banner drawings take every colour from the banner, so they follow its light and dark themes */
+
+.art {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  justify-self: center;
+  overflow: visible;
+}
+
+.line,
+.faint,
+.dashed,
+.good,
+.ribbon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  stroke: var(--banner-accent);
+  stroke-width: 1.6;
+}
+
+.faint {
+  stroke: var(--banner-fg-2);
+  stroke-width: 1.4;
+  opacity: 0.4;
+}
+
+.dashed {
+  stroke: var(--banner-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 1 6;
+}
+
+.good {
+  stroke: var(--banner-positive);
+  stroke-width: 2;
+}
+
+.wash {
+  fill: color-mix(in srgb, var(--banner-accent) 9%, transparent);
+}
+
+.ribbon {
+  fill: color-mix(in srgb, var(--banner-accent) 28%, transparent);
+  stroke: var(--banner-accent);
+  stroke-width: 1.6;
+}
+
+.mark {
+  fill: color-mix(in srgb, var(--banner-accent) 55%, transparent);
+}
+
+.dot {
+  fill: var(--banner-accent);
+}
+
+.dotGood {
+  fill: var(--banner-positive);
+}
+
+.dotQuiet {
+  fill: color-mix(in srgb, var(--banner-fg-2) 45%, transparent);
+}

@@ -1,14 +1,14 @@
 import React from 'react';
-import {BannerVignette} from './BannerVignettes';
+import {BannerArt} from './BannerArt';
 import styles from './banner.module.css';
 
-/** Open a section's own page with the brand's plaster wall, the page's title and one piece of the
-app drawn beside it
+/** Open a section's own page with the brand's plaster wall, the page's title and a drawing of what
+the section is about
 
 The page carrying one sets `hide_title: true`, so this heading is the page's only first-level
-heading. `vignette` names one of the pieces in BannerVignettes.jsx
+heading. `art` names one of the drawings in BannerArt.jsx
 */
-export function GuideBanner({eyebrow, title, subtitle, vignette}) {
+export function GuideBanner({eyebrow, title, subtitle, art}) {
   return (
     <section className={styles.banner}>
       <div className={styles.frame}>
@@ -17,7 +17,7 @@ export function GuideBanner({eyebrow, title, subtitle, vignette}) {
           <h1 className={styles.title}>{title}</h1>
           {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
         </div>
-        <BannerVignette name={vignette} />
+        <BannerArt name={art} />
       </div>
     </section>
   );
