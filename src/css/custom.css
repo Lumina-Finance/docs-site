@@ -188,32 +188,42 @@ hides overflow */
 .theme-doc-sidebar-menu {
   --tree-line: color-mix(in srgb, var(--ifm-font-color-secondary) 24%, transparent);
   --tree-pad: var(--docs-link-pad); /* Where each label's text starts inside its link */
-  --tree-indent: 1.3rem;
-  --tree-gap: 0.25rem;
-  --tree-stop: 0.35rem;
+  --tree-space: 0.75rem; /* From the line to the text of the items hanging from it */
+  --tree-gap: 0.25rem; /* The space above each item but the first */
+  --tree-stop: 0.2rem;
 }
-/* The line runs down the middle of the parent label's first letter. Each list sets its own, so a deeper
-list never inherits a narrow letter's place. A category whose label starts with a narrow letter, such as
-"I", says so with the sidebar-initial-narrow class in its _category_.json */
-.theme-doc-sidebar-menu .menu__list { --tree-x: calc(var(--tree-pad) + 0.27rem); padding-inline: var(--tree-indent) 0; }
-.theme-doc-sidebar-menu .sidebar-initial-narrow > .menu__list { --tree-x: calc(var(--tree-pad) + 0.11rem); }
+/* The line runs down the middle of the second letter of the parent's label, and the items' text starts
+--tree-space to its right. A stylesheet can't measure a letter, so --tree-offset holds where that letter's
+middle sits after the label's first letter. Each list sets its own, so a deeper list never inherits its
+parent's. The default fits a capital then a lowercase letter, as in "Bank sync". A category whose first two
+letters sit elsewhere gets a class through className in its _category_.json and its own offset here,
+measured in the browser */
+.theme-doc-sidebar-menu .menu__list {
+  --tree-offset: 0.803rem;
+  --tree-x: calc(var(--tree-pad) + var(--tree-offset));
+  --tree-indent: calc(var(--tree-offset) + var(--tree-space));
+  padding-inline: var(--tree-indent) 0;
+}
+.theme-doc-sidebar-menu .sidebar-providers > .menu__list { --tree-offset: 0.696rem; }
+.theme-doc-sidebar-menu .sidebar-importing > .menu__list { --tree-offset: 0.629rem; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible) { position: relative; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible)::before {
   content: '';
   position: absolute;
-  inset-inline-start: calc(var(--tree-x) - var(--tree-indent));
+  /* Half the line's width back, so the line's middle sits on --tree-x */
+  inset-inline-start: calc(var(--tree-x) - var(--tree-indent) - 0.5px);
   top: calc(var(--tree-gap) * -1);
   pointer-events: none;
 }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before { bottom: 0; width: 1px; background: var(--tree-line); }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible)::before {
   bottom: calc(50% - 0.5px);
-  width: calc(var(--tree-indent) + var(--tree-pad) - var(--tree-x) - var(--tree-stop));
+  width: calc(var(--tree-space) + 0.5px - var(--tree-stop));
   border-inline-start: 1px solid var(--tree-line);
   border-bottom: 1px solid var(--tree-line);
-  border-end-start-radius: 0.4rem;
+  border-end-start-radius: 0.35rem;
 }
 /* The first item has no gap above it, so its stretch starts at the top of the list */
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:first-child:not(:last-child)::before,
