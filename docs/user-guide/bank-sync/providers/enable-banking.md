@@ -5,6 +5,15 @@ description: Register your own Enable Banking application, connect one bank by s
 
 This page covers what is specific to Enable Banking. The rest of the bank sync guide applies to every provider and links here for every Enable Banking difference. The app marks Enable Banking as <UiElement>Beta</UiElement>.
 
+<GuideFacts
+  items={[
+    {label: 'What you need', value: 'Application ID and private key'},
+    {label: 'History reaches', value: 'Up to 24 months'},
+    {label: 'Daily requests', value: '4 in any 24 hours'},
+    {label: 'Covers', value: 'European banks'},
+  ]}
+/>
+
 ## About Enable Banking {#about}
 
 Enable Banking is a service that connects apps to European banks. You register your own Enable Banking application, and each connection in the app covers one bank. You sign in at your bank itself, and Lumina Finance never sees your bank login. The bank then shares the accounts you choose with your application.

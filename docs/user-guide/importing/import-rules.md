@@ -5,6 +5,16 @@ description: Set a merchant, a category and tags on imported transactions with r
 
 Import rules automatically assign a merchant, category and tags to matching transactions so you don't have to pick "Costco" and "Groceries" by hand every time. Rules run on both imported files and new bank transactions, and you can manage them in <UiPath>Settings → Import rules</UiPath>.
 
+<GuideFlow
+  caption="Your When rules apply setting decides whether the app does this on its own."
+  steps={[
+    {icon: 'file', title: 'A transaction arrives', note: 'From a file you import or from a linked bank account.'},
+    {icon: 'funnel', title: 'Your rules check it', note: 'Conditions on the description, the amount, the account and more.'},
+    {icon: 'tag', title: 'A rule fills in fields', note: 'A merchant, a category and tags, in the order your rules run.'},
+    {icon: 'sparkle', title: 'Auto-match fills the rest', note: 'Where no rule matches, it follows how you filed similar transactions.'},
+  ]}
+/>
+
 ## Creating a rule
 
 Please choose <UiElement>Create rule</UiElement>. A rule has three parts.

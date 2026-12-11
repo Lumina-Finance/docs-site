@@ -5,6 +5,14 @@ description: Get your Akahu personal app's tokens, add the connection, and learn
 
 This page covers what is specific to Akahu. The rest of the bank sync guide applies to every provider and links here for every Akahu difference. The app marks Akahu as <UiElement>Beta</UiElement>.
 
+<GuideFacts
+  items={[
+    {label: 'What you need', value: 'An app ID token and a user access token'},
+    {label: 'History reaches', value: 'Up to 24 months'},
+    {label: 'Daily requests', value: '24 in any 24 hours'},
+  ]}
+/>
+
 ## About Akahu {#about}
 
 Akahu is a service that connects to your banks and shares their transactions with apps that have your permission. You connect your banks to a personal app in Akahu and sign in to them there, and Lumina Finance never sees your bank login. One personal app covers all the bank accounts you connect to it.

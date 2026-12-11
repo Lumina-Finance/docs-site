@@ -6,6 +6,16 @@ description: What each bank sync status means and what it needs from you, how to
 
 Every linked account shows a short status that tells you whether the account is up to date and whether it needs anything from you. This page explains each status, how often accounts sync, how to match your ledger to the bank's balance, and the reminders you may see after an import.
 
+<GuideFacts
+  caption="A coloured dot beside the status says whether anything needs you."
+  items={[
+    {label: 'Where to look', value: "The account's page, beside Bank sync"},
+    {label: 'How often', value: 'Once a day, at your daily sync time'},
+    {label: 'Sooner', value: 'Sync now, in the Bank link section'},
+    {label: 'If the balances differ', value: 'Record adjustment brings them together'},
+  ]}
+/>
+
 ## Where to find an account's status
 
 On an account's page, the status sits beside <UiElement>Bank sync</UiElement>, with a coloured dot. Choose the status to open the account's <UiElement>Bank link</UiElement> section. There the same status sits beside <UiElement>Status</UiElement>. Hover over or tap the ⓘ for <UiElement>Sync details</UiElement>, such as the time of the next sync.

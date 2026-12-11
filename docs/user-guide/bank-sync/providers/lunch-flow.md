@@ -5,6 +5,14 @@ description: Get an API key, add the connection, and learn how far back Lunch Fl
 
 This page covers what is specific to Lunch Flow. The rest of the bank sync guide applies to every provider and links here for every Lunch Flow difference. The app marks Lunch Flow as <UiElement>Beta</UiElement>.
 
+<GuideFacts
+  items={[
+    {label: 'What you need', value: 'An API key from Lunch Flow'},
+    {label: 'History reaches', value: 'Up to 3 months'},
+    {label: 'Daily requests', value: '24 in any 24 hours'},
+  ]}
+/>
+
 ## About Lunch Flow {#about}
 
 Lunch Flow is a service that connects to your banks and shares their transactions with apps that have your permission. You connect your banks in Lunch Flow and sign in to them there, and Lumina Finance never sees your bank login. One API key covers all the banks you connect in Lunch Flow.

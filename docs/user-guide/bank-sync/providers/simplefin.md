@@ -5,6 +5,14 @@ description: Get a setup token, add the connection, and learn how far back Simpl
 
 This page covers what is specific to SimpleFIN. The rest of the bank sync guide applies to every provider and links here for every SimpleFIN difference. The app marks SimpleFIN as <UiElement>Beta</UiElement>.
 
+<GuideFacts
+  items={[
+    {label: 'What you need', value: 'A setup token from SimpleFIN Bridge'},
+    {label: 'History reaches', value: 'Up to 12 months'},
+    {label: 'Daily requests', value: '24 in any 24 hours'},
+  ]}
+/>
+
 ## About SimpleFIN {#about}
 
 SimpleFIN Bridge is a service that connects to your banks and shares their transactions with apps that have your permission. You add your banks to SimpleFIN Bridge and sign in to them there, and Lumina Finance never sees your bank login. One setup token covers all the banks in your SimpleFIN Bridge account.

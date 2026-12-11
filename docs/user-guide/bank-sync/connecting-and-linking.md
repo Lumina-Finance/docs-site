@@ -6,6 +6,16 @@ description: Connect a provider with its credential, link each account to one of
 
 Bank sync takes two steps to set up. First you connect your provider in Settings, and that gives the app access to every bank account you hold with the provider. Then you link each of your accounts to the bank account it follows and choose the start of its history. A connection on its own brings in nothing, so you decide which accounts sync.
 
+<GuideSteps
+  caption="The first import brings in the history you chose, and everything it finds waits for your review."
+  steps={[
+    {title: 'Add two-factor sign-in', note: 'Bank sync needs an authenticator app or a passkey on your account.'},
+    {title: 'Connect your provider', note: 'Give its credential in Settings, under Bank connections.'},
+    {title: 'Link an account', note: 'Choose the bank account it follows and where its history starts.'},
+    {title: 'Choose a daily sync time', note: 'Set the time your accounts sync each day. It starts at 6:00 PM.'},
+  ]}
+/>
+
 ## Two-factor sign-in {#two-factor-sign-in}
 
 A connection can read your bank accounts, so bank sync needs more than a password to protect it. Before you connect a provider, add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. An account that signs in only through single sign-on, with no password, needs neither. Recovery codes don't count, since they're only a backup for a lost authenticator or passkey.

@@ -6,6 +6,16 @@ description: Add or dismiss what your bank sends, accept the bank's changes, and
 
 Everything a linked account's bank sends waits for your review before it changes your ledger, unless you chose <UiElement>Apply rules and skip review</UiElement> in your [import rules](../importing/import-rules.md). In review, you confirm or fill in each transaction's merchant and category, decide what to do when the bank changes something, and dismiss anything unwanted.
 
+<GuideFlow
+  joined={false}
+  caption="The same list carries the bank's corrections and removals for transactions you already added."
+  steps={[
+    {icon: 'check', title: 'Add to ledger', note: 'Confirm the merchant and category. The item joins your ledger as one transaction.'},
+    {icon: 'cross', title: 'Dismiss', note: 'Keep it out of your ledger. A dismissed item stays hidden even if the bank sends it again.'},
+    {icon: 'split', title: 'Split into parts', note: 'Divide a transaction you added into as many as 20 parts, each with its own category.'},
+  ]}
+/>
+
 ## Where items wait
 
 Items waiting for review appear in a block titled <UiElement>Waiting for review</UiElement> above the transaction list, on <UiElement>Transactions</UiElement> and on each linked account's page. The block says "Imported items stay out of every balance until you add them to your ledger." On <UiElement>Transactions</UiElement>, the block follows the account filter, so filtering to one account shows only that account's items.

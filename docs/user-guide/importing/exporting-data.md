@@ -5,6 +5,14 @@ description: Choose a date range to export your data, and see how a long history
 
 In Settings, <UiElement>Export all data</UiElement> downloads everything you own as a ZIP archive of CSV files. Selecting it opens a dialogue with <UiElement>Export all</UiElement> ticked and the <UiElement>From</UiElement> and <UiElement>To</UiElement> fields greyed out at the first and last days of your data. Leave it ticked to export everything, or untick it to pick a date range (leaving either field empty exports from the very first day or up to the very last).
 
+<GuideFacts
+  items={[
+    {label: 'Where', value: 'Settings, under Export all data'},
+    {label: 'What you get', value: 'A ZIP archive of CSV files'},
+    {label: 'How much', value: 'Everything you own, or the dates you choose'},
+  ]}
+/>
+
 ## What a date range keeps
 
 Filtering by date affects only dated items: transactions, budget periods and bank items. Everything else (accounts, categories, merchants and your profile) is included in every export so that each range stands on its own. Refunds whose original expense falls outside the range are still included without naming the expense, and bank items with no date appear in every range.

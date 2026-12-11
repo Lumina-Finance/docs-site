@@ -6,6 +6,15 @@ description: What changes while an account follows a bank account, and how to un
 
 Once an account is linked, its bank supplies the account's transactions from the start day of its import. A few things work differently as a result, all so that nothing counts twice. This page explains what changes, and how to unlink an account or disconnect a connection when you want an account to stop syncing.
 
+<GuideFlow
+  joined={false}
+  steps={[
+    {icon: 'bank', title: 'The bank leads', note: "From the import's start day to today, the app refuses transactions you add by hand."},
+    {icon: 'ledger', title: 'Earlier days stay yours', note: 'Days before that start, and dates after today, work as they always did.'},
+    {icon: 'unlink', title: 'Unlink whenever you like', note: 'The account keeps every transaction and every waiting item, and stops syncing.'},
+  ]}
+/>
+
 ## Adding your own transactions
 
 The bank supplies every transaction from the import's start through today, so the app refuses transactions you try to place on those days. The refusal applies to these actions:

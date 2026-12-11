@@ -5,6 +5,15 @@ description: Get your Pluggy application's keys and item IDs, add the connection
 
 This page covers what is specific to Pluggy. The rest of the bank sync guide applies to every provider and links here for every Pluggy difference. The app marks Pluggy as <UiElement>Beta</UiElement>.
 
+<GuideFacts
+  items={[
+    {label: 'What you need', value: 'Client ID, client secret and item IDs'},
+    {label: 'History reaches', value: 'Up to 12 months'},
+    {label: 'Daily requests', value: '24 in any 24 hours'},
+    {label: 'Covers', value: 'Brazilian banks'},
+  ]}
+/>
+
 ## About Pluggy {#about}
 
 Pluggy is a service that connects to your Brazilian banks and shares their transactions with apps that have your permission. You create your own Pluggy application, connect your banks to it and sign in to them there, and Lumina Finance never sees your bank login. Each bank you connect is an item with its own ID, and one connection in the app covers the items whose IDs you give it.
