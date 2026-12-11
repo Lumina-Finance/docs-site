@@ -1,5 +1,6 @@
 ---
 title: Exporting your data
+sidebar_position: 2
 description: Choose a date range to export your data, and see how a long history is served.
 ---
 

@@ -1,0 +1,146 @@
+/* The banner at the top of a section's own page: the brand's plaster wall and leaf shade, the
+   page's title and a line under it, beside a picture of the app
+
+   The wall, the shade and the type follow the release image's brand.css in the internal
+   repository, which takes them from the website. The plaster and leaf files are copies of the
+   website's own */
+
+.banner {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.9rem;
+
+  --banner-bg: #f2ede4;
+  --banner-hi: #fdfaf3;
+  --banner-lo: #e8ddca;
+  --banner-fg: #1c1510;
+  --banner-fg-2: #564637;
+  --banner-accent: #795422;
+  --banner-tooth: 0.9;
+  --banner-canopy: url('/img/brand/canopy-light.webp');
+  --banner-canopy-blend: multiply;
+  --banner-canopy-opacity: 0.6;
+}
+
+:global([data-theme='dark']) .banner {
+  --banner-bg: #141210;
+  --banner-hi: #231d17;
+  --banner-lo: #0d0b09;
+  --banner-fg: #ece6da;
+  --banner-fg-2: #b3a597;
+  --banner-accent: #c9a96a;
+  --banner-tooth: 0.35;
+  --banner-canopy: url('/img/brand/canopy-dark.webp');
+  --banner-canopy-blend: soft-light;
+  --banner-canopy-opacity: 0.5;
+}
+
+/* The lit wall, with the sun across from the shade so the words stay in the light */
+.wall {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 90% at var(--sun-x) var(--sun-y), var(--banner-hi) 0%, transparent 70%),
+    linear-gradient(var(--sun-angle), var(--banner-hi), var(--banner-bg) 45%, var(--banner-lo));
+}
+
+/* The plaster's grain over the light, as the site's own wall draws it */
+.wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/img/brand/plaster-tooth.webp') 0 0 / 180px;
+  mix-blend-mode: multiply;
+  opacity: var(--banner-tooth);
+}
+
+.canopy {
+  position: absolute;
+  width: var(--canopy-size);
+  height: var(--canopy-size);
+  left: var(--canopy-x);
+  top: var(--canopy-y);
+  background: var(--banner-canopy) center / contain no-repeat;
+  transform: rotate(var(--canopy-turn)) scaleX(var(--canopy-flip));
+  mix-blend-mode: var(--banner-canopy-blend);
+  opacity: var(--banner-canopy-opacity);
+  filter: blur(1px);
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem 2.25rem;
+  color: var(--banner-fg);
+}
+
+.words {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--banner-accent);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* Cormorant's figures are old-style by default, which read as letters at this size */
+.title {
+  margin: 0.55rem 0 0;
+  color: var(--banner-fg);
+  font-family: var(--docs-serif);
+  font-size: clamp(2.3rem, 7cqi, 3.5rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+.subtitle {
+  margin: 0.85rem 0 0;
+  max-width: 24ch;
+  color: var(--banner-fg-2);
+  font-family: var(--docs-serif);
+  font-size: clamp(1.05rem, 2.6cqi, 1.35rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+/* The picture sits where the release image puts its card, lifted off the wall */
+.shot {
+  overflow: hidden;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.85rem;
+  box-shadow: 0 2px 6px #1c151010, 0 18px 40px -22px #1c15104d;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@container (max-width: 44rem) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+  }
+
+  .subtitle {
+    max-width: none;
+  }
+}

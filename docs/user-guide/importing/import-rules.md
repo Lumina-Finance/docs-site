@@ -1,5 +1,6 @@
 ---
 title: Import rules
+sidebar_position: 1
 description: Set a merchant, a category and tags on imported transactions with rules you write once, and choose when the rules apply.
 ---
 

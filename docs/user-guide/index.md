@@ -1,8 +1,17 @@
 ---
 title: User guide
+hide_title: true
 sidebar_position: 1
 description: Guides to using Lumina Finance, grouped by topic.
 ---
+
+<GuideBanner
+  eyebrow="Lumina Finance"
+  title="User guide"
+  subtitle="The parts of the app worth a walk through, in plain steps."
+  shot="dashboard"
+  alt="The app's dashboard, with this month's spending and the accounts beside it"
+/>
 
 These guides cover the parts of Lumina Finance that take a little setting up, or that have more to them than the screen shows. Each topic has its own section in the sidebar.
 
@@ -21,7 +30,7 @@ These guides cover the parts of Lumina Finance that take a little setting up, or
     ],
   },
   {
-    to: '/user-guide/importing/import-rules/',
+    to: '/user-guide/importing/',
     icon: 'funnel',
     title: 'Importing and exporting',
     note: "Write a rule once and it fills in a transaction's merchant, category and tags as it arrives. Take your data out again whenever you want it.",
