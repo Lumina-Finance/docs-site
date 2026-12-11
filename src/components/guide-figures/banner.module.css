@@ -68,7 +68,7 @@
 .words {
   position: relative;
   z-index: 1;
-  max-width: 62cqi;
+  max-width: 72cqi;
   padding: 2.75rem 2.25rem 2.5rem;
 }
 
@@ -95,7 +95,8 @@
 
 .subtitle {
   margin: 0.85rem 0 0;
-  max-width: 26ch;
+  max-width: 50ch;
+  text-wrap: pretty;
   color: var(--banner-fg-2);
   font-family: var(--docs-serif);
   font-size: clamp(1.05rem, 2.6cqi, 1.35rem);
