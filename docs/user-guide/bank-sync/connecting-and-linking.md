@@ -37,6 +37,12 @@ Personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> and <Ui
 3. Choose where its history starts.
 4. Choose <UiElement>Link and import</UiElement>.
 
+<GuideClip
+  name="link-account"
+  label="Linking a savings account: opening its bank sync status, choosing Link bank account, picking the bank account, choosing where history starts and choosing Link and import"
+  caption="Linking an account, from its bank sync status to Link and import."
+/>
+
 The import starts about 2 minutes later, so you can link your other accounts and import them together. Everything it brings in waits for your [review](reviewing-transactions.md). You can also link an account right after you create it, or from its bank account under the connection in Settings.
 
 ### Choosing where history starts {#choosing-where-history-starts}

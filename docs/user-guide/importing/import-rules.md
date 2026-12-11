@@ -23,6 +23,13 @@ Import rules fill in a transaction's merchant, category and tags as it arrives, 
 4. Under <UiElement>Then</UiElement>, choose the merchant, the category and any tags the rule sets.
 5. Choose <UiElement>Create rule</UiElement>.
 
+<GuideClip
+  name="import-rule"
+  dark
+  label="Creating an import rule: naming it, adding a description condition and choosing the merchant and category it sets"
+  caption="Creating a rule that files Golden Pantry under Groceries."
+/>
+
 ## Order matters
 
 Rules run from the top of the list down. A transaction takes its merchant and its category from the first matching rule that sets each one, and it collects the tags of every rule that matches. Drag a rule by its grip to move it.
