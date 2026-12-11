@@ -71,15 +71,13 @@ Until you add a connection, the first step says so and offers <UiElement>Open se
 
 ### Choosing the bank account
 
-The first step lists the bank accounts on your connection, with each one's institution and balance. If you have more than one connection, a <UiElement>Connection</UiElement> dropdown at the top switches between them.
+The first step lists the bank accounts on your connection under their institution, with each one's name and balance. The institutions come in alphabetical order, and each institution's heading counts its bank accounts. If you have more than one connection, a <UiElement>Connection</UiElement> dropdown at the top switches between them.
 
 Some bank accounts can't be chosen, and the app says why when you hover over or tap one:
 
 - The bank account is in another currency, as in "In USD, but Everyday is in CAD". An account follows a bank account in its own currency.
 - The bank account uses a currency of its own, so the app says "Uses a currency of its own, so no link is possible".
 - Another of your accounts already follows the bank account, as in "Already linked to Savings".
-
-A bank account at an institution that differs from the one on your account shows "Not the institution on Everyday. Cards issued through another bank often show this." You can still choose that bank account.
 
 If a bank account you expect is missing, add it on the provider's site, then open the link flow again. The app refreshes its list when the last refresh is more than an hour old. A bank account held in a separate account with the provider needs its own connection in Settings.
 
@@ -122,13 +120,19 @@ With <UiElement>Custom dates</UiElement>, set <UiElement>To</UiElement> before t
 
 Choose <UiElement>Link and import</UiElement>, and the app says "Link ready. Syncing starts soon." The import begins about 2 minutes later, so you can link your other accounts and import them together. Until then the status reads <UiElement>Starts soon</UiElement>, and <UiElement>Sync now</UiElement> starts the import at once.
 
-Long histories arrive in parts, with each provider setting the largest window per part, and show their progress (such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5"). Everything found waits for your review, and the import runs to completion regardless of how many items arrive. If a connection hits its daily request limit, the next part waits until requests free up and the account shows when it will resume. Once the initial import finishes, the account syncs once a day at your daily sync time.
+Long histories arrive in parts, with each provider setting the largest window per part, and show their progress (such as "Importing from Jul 1, 2026" with "24 found" and "2 of 5"). Everything found waits for your review, and the import runs to completion regardless of how many items arrive. If a connection hits its daily request limit, the next part waits until requests free up and the account shows when it will resume. Once the initial import finishes, the account syncs once a day at your [daily sync time](#choosing-when-accounts-sync).
 
 [Reviewing bank transactions](reviewing-transactions.md) covers the next step for each arriving transaction.
 
-## Choosing when accounts sync
+## Choosing when accounts sync {#choosing-when-accounts-sync}
 
-<UiElement>Daily sync time</UiElement>, at the top of <UiPath>Settings → Bank connections</UiPath>, sets when all your linked accounts sync each day, in your profile's timezone. Choose the hour, the minutes (00 or 30) and AM or PM, and the change saves at once. It starts at 6:00 PM. Each sync begins shortly after the time you choose. If you use <UiElement>Sync now</UiElement> less than 12 hours before that time, the next automatic sync waits for the following day.
+<UiElement>Daily sync time</UiElement>, at the top of <UiPath>Settings → Bank connections</UiPath>, sets when your linked accounts sync each day. It applies to every connection and account you have, and it reads the time in your profile's timezone. The setting has three dropdowns for the hour, the minutes (00 or 30) and AM or PM. It starts at 6:00 PM.
+
+Each change saves as you make it, and the app says "Daily sync time saved." If a change can't be saved, a message under the setting gives the reason and the dropdowns go back to the saved time. If your account can only read its data, the dropdowns are unavailable.
+
+Each sync starts a little after the time you choose, up to 30 minutes later, so syncs don't all start on the hour. After a sync, the next one waits for the first chosen time that is at least 12 hours later. If you choose <UiElement>Sync now</UiElement> less than 12 hours before your daily sync time, the next automatic sync waits for the following day.
+
+Changing the time, or your profile's timezone, moves each account's next daily sync to the next chosen time that is at least 12 hours after its last attempt. A time that has already passed today waits for tomorrow, so a change never starts a sync on its own. An account waiting to retry after a failure keeps its retry, and an account that hasn't synced yet isn't moved.
 
 ## Managing your connections
 

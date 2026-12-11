@@ -49,7 +49,7 @@ Times and counts change with each account, so you may see <UiElement>Synced 2 da
 
 ## How often accounts sync
 
-Each linked account syncs about once a day, roughly 24 hours after its last sync started plus up to 30 minutes. Choose <UiElement>Sync now</UiElement> for new transactions sooner. A sync takes in every account on the connection that is due within the next 12 hours, so the accounts of one connection sync together.
+Each linked account syncs once a day, at your [daily sync time](connecting-and-linking.md#choosing-when-accounts-sync) plus up to 30 minutes. The time starts at 6:00 PM and you can change it under <UiPath>Settings → Bank connections</UiPath>. After a sync, the next one waits for the first daily sync time at least 12 hours later. Choose <UiElement>Sync now</UiElement> for new transactions sooner. A sync takes in every account on the connection that is due within the next 12 hours, so the accounts of one connection sync together.
 
 If a sync fails, the app retries 30, 60 and 90 minutes after the attempt before. When those retries fail too, the account shows <UiElement>Sync failure</UiElement> and waits for you to choose <UiElement>Sync now</UiElement>. An outage is the exception. The app rests 12 hours after the retries, then tries again, and carries on that way. A sync that runs longer than 5 minutes counts as a failed attempt.
 
@@ -127,9 +127,19 @@ Once an account has synced, its <UiElement>Bank link</UiElement> section compare
 
 Items waiting for review and transactions the bank hasn't posted explain most differences. If the bank sends a balance the app can't read exactly in your account's currency, the bank's balance reads <UiElement>Unavailable</UiElement> and the app compares nothing.
 
+### Credit card balances {#credit-card-balances}
+
+Your ledger keeps what a credit card owes as a negative balance. Banks differ in the sign they send, and some send what you owe as a positive number. Then <UiElement>Difference</UiElement> shows a gap even when your ledger is right.
+
+For a credit card, <UiElement>Owed shown as positive</UiElement> sits on the line with "As of", beside the bank's balance. It shows once the bank's balance is readable. Please turn it on if the bank's balance shown there has what you owe with the wrong sign. The app then reads the bank's balance with the opposite sign, and the bank's balance, <UiElement>Difference</UiElement> and the offer to match the balance all follow. The setting saves at once and belongs to this account's bank link. If it can't save, the app says "Couldn't save this setting. Please try again", and the switch keeps its saved position. If your account can only read its data, the switch is unavailable.
+
+:::example[A card whose balance has the wrong sign]
+Your Visa owes $420.00, so your ledger reads −$420.00. The bank sends $420.00, so <UiElement>Difference</UiElement> shows −$840.00. Turn on <UiElement>Owed shown as positive</UiElement>. The bank's balance then reads −$420.00 and <UiElement>Difference</UiElement> reads <UiElement>None</UiElement>.
+:::
+
 ## Matching the bank's balance {#matching-the-banks-balance}
 
-An import brings in transactions from its start day onward, but not what the account held before then. So your ledger usually differs from the bank's balance by the amount in the account the day before the import's start. Whenever the two balances differ, the section offers to match the bank's balance, with a title that names the provider. The offer records one balance adjustment that closes the gap.
+An import brings in transactions from its start day onward, but not what the account held before then. So your ledger usually differs from the bank's balance by the amount in the account the day before the import's start. Whenever the two balances differ, the section offers to match the bank's balance, with a title that names the provider, such as "Match SimpleFIN's balance". The offer records one balance adjustment that closes the gap. For a credit card, please check first that the [credit card setting](#credit-card-balances) suits your bank, since the offer follows the sign the app reads. If your account can only read its data, the section shows no offer.
 
 The adjustment is dated the day before the import started, so the adjustment never lands on a day the bank supplies. Its amount is the bank's balance minus your ledger's, leaving out what adding your waiting items would change, since the bank's balance already holds those items. The offer waits while an import runs, and the offer returns with each new difference.
 
