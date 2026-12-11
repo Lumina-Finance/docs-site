@@ -11,22 +11,22 @@
   margin: 0 0 2rem;
   color: var(--banner-fg);
 
-  --banner-bg: #f2ede4;
-  --banner-hi: #fdfaf3;
-  --banner-lo: #e8ddca;
+  --banner-bg: #f6f2eb;
+  --banner-hi: #fcfaf6;
+  --banner-lo: #efe8dc;
   --banner-fg: #1c1510;
   --banner-fg-2: #564637;
   --banner-accent: #795422;
-  --banner-grain: 0.85;
-  --banner-mark: 0.13;
+  --banner-grain: 0.55;
+  --banner-mark: 0.1;
 
   background: linear-gradient(142deg, var(--banner-hi), var(--banner-bg) 55%, var(--banner-lo));
 }
 
 :global([data-theme='dark']) .banner {
-  --banner-bg: #171411;
-  --banner-hi: #231d17;
-  --banner-lo: #100e0c;
+  --banner-bg: #151310;
+  --banner-hi: #1b1814;
+  --banner-lo: #110f0d;
   --banner-fg: #ece6da;
   --banner-fg-2: #b3a597;
   --banner-accent: #c9a96a;
@@ -55,7 +55,7 @@
   aspect-ratio: 1;
   opacity: var(--banner-mark);
   pointer-events: none;
-  mask-image: linear-gradient(200deg, #000 30%, transparent 85%);
+  mask-image: radial-gradient(circle at 80% 20%, #000 15%, transparent 70%);
 }
 
 .stem,
