@@ -9,7 +9,6 @@ description: Guides to using Lumina Finance, grouped by topic.
   eyebrow="Lumina Finance"
   title="User guide"
   subtitle="The parts of the app worth a walk through, in plain steps."
-  art="guide"
 />
 
 These guides cover the parts of Lumina Finance that take a little setting up, or that have more to them than the screen shows.
