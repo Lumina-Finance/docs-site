@@ -28,11 +28,11 @@ Providers differ in whether they report transactions that a bank takes back. A p
 
 Select a new item to open <UiElement>Review bank item</UiElement>. A card at the side shows the raw details from the bank: the institution and bank account at the top, followed by <UiElement>Merchant</UiElement>, <UiElement>Amount</UiElement>, <UiElement>Date</UiElement>, <UiElement>Received</UiElement> and <UiElement>Note</UiElement>, with a dash for anything the bank omitted. The form pre-fills the account, type, amount and date from the bank, along with any merchant, category or tags added by your import rules or auto-match (labelled with what filled them in). Otherwise, choose a merchant and category yourself.
 
-When everything looks right, choose <UiElement>Add to ledger</UiElement>. The transaction joins your ledger and counts toward your balances from then on.
+When everything looks right, choose <UiElement>Add to ledger</UiElement>. The item joins your ledger as one transaction and counts toward your balances from then on. <UiElement>Review bank item</UiElement> has no <UiElement>Split</UiElement> button, so to split the transaction, please add it first and follow [Splitting a transaction](#splitting-a-transaction).
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting new item in the current view that already has both a merchant and a category, typically from import rules or auto-match. It processes up to 1,000 items at a time, newest first, so please press it again if more remain. Items without an amount, in archived accounts, or dated before 1900 or more than ten years ahead are skipped. While nothing qualifies, the button is greyed out and says "No waiting item is ready to add: each needs a merchant and a category".
+<UiElement>Approve all</UiElement> adds every waiting new item in the current view that already has both a merchant and a category, typically from import rules or auto-match. Each item joins your ledger as one whole transaction, never split. It processes up to 1,000 items at a time, newest first, so please press it again if more remain. Items without an amount, in archived accounts, or dated before 1900 or more than ten years ahead are skipped. While nothing qualifies, the button is greyed out and says "No waiting item is ready to add: each needs a merchant and a category".
 
 When you change your import rules, a line in the block says "Your import rules changed after these items arrived." with <UiElement>Reapply updated rules</UiElement>. With <UiElement>Apply rules myself</UiElement>, the line says "Some items here haven't been through your current import rules." with <UiElement>Apply rules</UiElement>. Choosing either button puts every waiting new item of your own accounts through your rules again and replaces what the app filled in before.
 
@@ -48,7 +48,26 @@ To skip a transaction you don't want in your ledger, choose <UiElement>Dismiss</
 
 ### Working with several items
 
-On <UiElement>Transactions</UiElement>, you can select several waiting items along with your transactions. <UiElement>Dismiss</UiElement> then dismisses the selected items together. To add the items together instead, choose a merchant and a category in the bulk edit.
+On <UiElement>Transactions</UiElement>, you can select several waiting items along with your transactions. <UiElement>Dismiss</UiElement> then dismisses the selected items together. To add the items together instead, choose a merchant and a category in the bulk edit. Each item joins your ledger as one whole transaction.
+
+Selecting one part of a [split transaction](#splitting-a-transaction) selects every part of it. A bulk edit can't change the account, date or direction of a split transaction. It also can't change a split transaction's category, merchant or tags, since its parts hold those. Please leave split transactions out of the selection or open one to change it.
+
+## Splitting a transaction
+
+A transaction you added from a waiting item can be divided into 2 to 20 parts, such as a grocery trip that covers food and household goods. The list shows each part in the transaction's place, with the whole amount under each part's own. Budgets, reports and exports count the parts. Balances count the transaction once, so the split changes no balance.
+
+To split a transaction:
+
+1. Please open the transaction from the list and choose <UiElement>Split</UiElement> in the window's header. The first part takes the transaction's category and whole amount, and a second part starts empty.
+2. Please choose a category and an amount for each part. <UiElement>Add part</UiElement> adds another part. The merchant you chose for the transaction applies to every part.
+3. Please make the parts add up to the transaction's amount. The line under the parts shows how much is "left to split" or "over the total". Each part needs a category and an amount above zero. A part can't take a transfer category.
+4. Choose <UiElement>Save</UiElement>.
+
+<UiElement>Add part</UiElement> is greyed out at 20 parts. The remove button on a part is greyed out while only 2 remain. <UiElement>Remove split</UiElement> undoes the split. The transaction takes part 1's category, merchant and tags.
+
+<UiElement>Split</UiElement> is greyed out for a transfer and for an expense with linked refunds and for a refund linked to an expense. Please unlink the refund first.
+
+A split transaction keeps its tie to the bank, so the bank icon appears beside each part. A correction or removal from the bank applies to the whole transaction, as covered under [Corrections](#corrections) and [Removals](#removals).
 
 ## Corrections
 
@@ -59,11 +78,13 @@ Banks sometimes change a transaction after settlement. When that happens to a tr
 
 Either choice leaves your merchant, category and notes unchanged. Your transaction stays untouched until your decision.
 
+A split transaction takes a changed date for all its parts at once. A changed amount works differently, because the parts have to add up to it. While the parts don't, <UiElement>Accept bank change</UiElement> is greyed out with "This transaction is split. Please open it, restore the bank's amount and make its parts add up to it". Please open the transaction, choose <UiElement>Restore bank value</UiElement> under <UiElement>Amount</UiElement>, change the parts until nothing is left to split, and choose <UiElement>Save</UiElement>. The correction then closes. <UiElement>Keep current value</UiElement> leaves the split as it is.
+
 ## Removals
 
 A provider can tell the app that a bank has dropped a transaction in your ledger. A removal then waits for your review and opens <UiElement>Review bank removal</UiElement>. Its table shows your transaction under <UiElement>In your ledger</UiElement> and "Gone" under <UiElement>Bank</UiElement>.
 
-- <UiElement>Remove from ledger</UiElement> takes the transaction out of your ledger.
+- <UiElement>Remove from ledger</UiElement> takes the transaction out of your ledger. A split transaction goes with all its parts.
 - <UiElement>Keep transaction</UiElement> leaves the transaction in your ledger.
 
 Your transaction stays in place until your decision.
@@ -92,4 +113,4 @@ The count includes new items only. The pause applies to that account, so other a
 
 Once you add a bank transaction, a bank icon appears beside the transaction in the list. Hover over or tap the icon to see "From" and the provider's name, as in [SimpleFIN's messages](providers/simplefin.md#messages). If you edited a value the bank sent, the tooltip adds "You edited a value from the bank". When a correction for the transaction is waiting, a <UiElement>Needs review</UiElement> marker beside the icon takes you to the item.
 
-You can edit a bank transaction's date, amount, merchant, category and notes like any other. When you open a bank transaction, the card beside the form shows the bank's original data. If you changed the date or the amount, the bank's value appears under the field with <UiElement>Restore bank value</UiElement> to put the value back. While the account is linked, a bank transaction can't be deleted or moved to another account, as covered in [Linked accounts](linked-accounts.md#editing-moving-and-deleting-bank-transactions).
+You can edit a bank transaction's date, amount, merchant, category and notes like any other. On a split transaction, the parts hold the category, so please change an amount together with its parts. A part can't be deleted on its own. When you open a bank transaction, the card beside the form shows the bank's original data. If you changed the date or the amount, the bank's value appears under the field with <UiElement>Restore bank value</UiElement> to put the value back. While the account is linked, a bank transaction can't be deleted or moved to another account, as covered in [Linked accounts](linked-accounts.md#editing-moving-and-deleting-bank-transactions).
