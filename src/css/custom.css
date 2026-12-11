@@ -116,7 +116,7 @@ body { text-rendering: optimizeLegibility; }
 .theme-admonition > :first-child code {
   top: -0.12em;
 }
-.navbar { border-bottom: 1px solid var(--docs-border); padding-inline: 1.5rem; }
+.navbar { border-bottom: 1px solid var(--docs-border); padding-inline: var(--docs-gutter); }
 .navbar__title { font-weight: 550; letter-spacing: -0.035em; }
 .navbar__logo { height: 2rem; }
 .navbar__link { font-size: 0.9rem; font-weight: 500; }
@@ -137,7 +137,31 @@ body { text-rendering: optimizeLegibility; }
 /* Keep the search library's hidden text measurement outside the page layout */
 .navbar pre[aria-hidden='true'] { left: -10000px; }
 .theme-doc-sidebar-container { border-right-color: var(--docs-border) !important; }
-.theme-doc-sidebar-menu { padding: 1.25rem 0.5rem; }
+.theme-doc-sidebar-menu { padding-block: 1.25rem; }
+
+/* The sidebars share the navbar's side gutter. Labels, chevrons and buttons start and end on it, the way the
+navbar's logo and the mobile menu's close button do, and a link's shaded box reaches past it by the link's
+own padding */
+:root { --docs-gutter: 1.5rem; --docs-link-pad: 0.6rem; }
+@media (max-width: 996px) { :root { --docs-gutter: 1rem; } }
+.theme-doc-sidebar-container nav.menu,
+.navbar-sidebar__item { padding-inline: 0; }
+/* Docusaurus sizes the sidebar's inner box to the full sidebar width, under its 1px border, so the menu stops at the border */
+.theme-doc-sidebar-container nav.menu { margin-inline-end: 1px; }
+.theme-doc-sidebar-menu,
+.docs-mobile-primary-menu { padding-inline: calc(var(--docs-gutter) - var(--docs-link-pad)); }
+.navbar-sidebar__brand,
+.navbar-sidebar__back { padding-inline: var(--docs-gutter); }
+/* Infima pulls the back button out over its panel's old side padding, which the panel no longer has */
+.navbar-sidebar__back { width: 100%; margin-inline: 0; }
+.docs-sidebar-stars { margin-inline: var(--docs-link-pad); }
+/* A chevron's drawing sits 0.175rem inside its box, so the box moves out by that much */
+.theme-doc-sidebar-menu .menu__caret { padding-inline-end: calc(var(--docs-link-pad) - 0.175rem); }
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after { margin-inline-end: -0.175rem; }
+/* The logo image has empty space left of the mark, 290 of its 1080 pixels, so the mark itself starts on the
+gutter. On a phone's navbar the logo follows the menu button, so only the menu panel's logo moves there */
+@media (min-width: 997px) { .navbar__brand .navbar__logo { margin-inline-start: calc(-2rem * 290 / 1080); } }
+.navbar-sidebar__brand .navbar__logo { margin-inline-start: calc(-2rem * 290 / 1080); }
 .theme-doc-sidebar-container .menu,
 .navbar-sidebar__item:has(> .theme-doc-sidebar-menu) { display: flex; flex-direction: column; }
 .navbar-sidebar__item:has(> .docs-mobile-primary-menu) { display: flex; flex-direction: column; }
@@ -163,7 +187,7 @@ last item leaves the arm on the item's own label. A category's row is its collap
 hides overflow */
 .theme-doc-sidebar-menu {
   --tree-line: color-mix(in srgb, var(--ifm-font-color-secondary) 24%, transparent);
-  --tree-pad: 0.8rem; /* .menu__link's own side padding, where each label's text starts */
+  --tree-pad: var(--docs-link-pad); /* Where each label's text starts inside its link */
   --tree-indent: 1.3rem;
   --tree-gap: 0.25rem;
   --tree-stop: 0.35rem;
@@ -171,8 +195,8 @@ hides overflow */
 /* The line runs down the middle of the parent label's first letter. Each list sets its own, so a deeper
 list never inherits a narrow letter's place. A category whose label starts with a narrow letter, such as
 "I", says so with the sidebar-initial-narrow class in its _category_.json */
-.theme-doc-sidebar-menu .menu__list { --tree-x: 1.07rem; padding-inline-start: var(--tree-indent); }
-.theme-doc-sidebar-menu .sidebar-initial-narrow > .menu__list { --tree-x: 0.91rem; }
+.theme-doc-sidebar-menu .menu__list { --tree-x: calc(var(--tree-pad) + 0.27rem); padding-inline: var(--tree-indent) 0; }
+.theme-doc-sidebar-menu .sidebar-initial-narrow > .menu__list { --tree-x: calc(var(--tree-pad) + 0.11rem); }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible) { position: relative; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before,
@@ -194,10 +218,10 @@ list never inherits a narrow letter's place. A category whose label starts with 
 /* The first item has no gap above it, so its stretch starts at the top of the list */
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:first-child:not(:last-child)::before,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:first-child:last-child > :is(.menu__link, .menu__list-item-collapsible)::before { top: 0; }
-.docs-sidebar-section { margin: 1.8rem 0.8rem 0.6rem; }
+.docs-sidebar-section { margin: 1.8rem var(--docs-link-pad) 0.6rem; }
 .docs-sidebar-section h2 { display: flex; align-items: center; gap: 0.65rem; margin: 0; color: var(--ifm-color-primary); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.065em; line-height: 1.5; text-transform: uppercase; }
 .docs-sidebar-section h2::after { content: ''; flex: 1 0 1rem; max-width: 2.5rem; height: 1px; background: currentColor; opacity: 0.35; }
-.menu__link { font-size: 0.9rem; line-height: 1.5; padding: 0.6rem 0.8rem; }
+.menu__link { font-size: 0.9rem; line-height: 1.5; padding: 0.6rem var(--docs-link-pad); }
 /* Number article sections visually without changing heading text, anchors, or navigation */
 .theme-doc-markdown { counter-reset: section subsection subsubsection section-level-5 section-level-6; }
 .theme-doc-markdown > h2 { counter-increment: section; counter-set: subsection 0 subsubsection 0 section-level-5 0 section-level-6 0; }
@@ -423,7 +447,6 @@ a.docs-path:hover { border-color: var(--ifm-color-primary); color: var(--ifm-fon
 :focus-visible { outline: 2px solid var(--ifm-color-primary); outline-offset: 4px; }
 
 @media (max-width: 996px) {
-  .navbar { padding-inline: 1rem; }
   .theme-doc-toc-mobile { border: 1px solid var(--docs-border); border-radius: 0.5rem; }
 }
 
