@@ -34,16 +34,16 @@ To work through a long list, turn on <UiElement>Keep window open</UiElement>, an
 
 A transaction you added from the bank can be divided into parts, each with its own category, such as a grocery trip that covers food and household goods. Budgets and reports count the parts, and the account's balance stays the same.
 
-1. Please open the transaction from the list and choose <UiElement>Split</UiElement> in the window's header.
-2. Give each part a category and an amount. <UiElement>Add part</UiElement> adds another, up to 20.
-3. Make the parts add up to the transaction's amount. The line under the parts shows how much is left.
-4. Choose <UiElement>Save</UiElement>.
-
 <GuideClip
   name="review-split"
   label="Adding a bank item to the ledger, then opening it, choosing Split and giving each part a category and an amount until nothing is left to split"
   caption="Adding an item from review, then splitting it into two parts."
 />
+
+1. Please open the transaction from the list and choose <UiElement>Split</UiElement> in the window's header.
+2. Give each part a category and an amount. <UiElement>Add part</UiElement> adds another, up to 20.
+3. Make the parts add up to the transaction's amount. The line under the parts shows how much is left.
+4. Choose <UiElement>Save</UiElement>.
 
 To split an item still waiting for review, please add it to your ledger first. <UiElement>Remove split</UiElement> turns the parts back into one transaction.
 

@@ -17,18 +17,18 @@ Import rules fill in a transaction's merchant, category and tags as it arrives, 
 
 ## Creating a rule
 
-1. Please open <UiPath>Settings → Import rules</UiPath> and choose <UiElement>Create rule</UiElement>.
-2. Give the rule a name.
-3. Under <UiElement>When</UiElement>, add the conditions a transaction must meet, such as a description that contains "costco".
-4. Under <UiElement>Then</UiElement>, choose the merchant, the category and any tags the rule sets.
-5. Choose <UiElement>Create rule</UiElement>.
-
 <GuideClip
   name="import-rule"
   dark
   label="Creating an import rule: naming it, adding a description condition and choosing the merchant and category it sets"
   caption="Creating a rule that files Golden Pantry under Groceries."
 />
+
+1. Please open <UiPath>Settings → Import rules</UiPath> and choose <UiElement>Create rule</UiElement>.
+2. Give the rule a name.
+3. Under <UiElement>When</UiElement>, add the conditions a transaction must meet, such as a description that contains "costco".
+4. Under <UiElement>Then</UiElement>, choose the merchant, the category and any tags the rule sets.
+5. Choose <UiElement>Create rule</UiElement>.
 
 ## Order matters
 
