@@ -9,8 +9,6 @@
   position: relative;
   overflow: hidden;
   margin: 0 0 2rem;
-  border: 1px solid var(--docs-border);
-  border-radius: 0.9rem;
   color: var(--banner-fg);
 
   --banner-bg: #f2ede4;
