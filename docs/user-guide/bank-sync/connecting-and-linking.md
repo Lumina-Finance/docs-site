@@ -34,12 +34,13 @@ You can link personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiEle
 
 <GuideClip
   name="link-account"
+  dark
   label="Linking a savings account: opening its bank sync status, choosing Link bank account, picking the bank account, choosing where history starts and choosing Link and import"
   caption="Linking an account, from its bank sync status to Link and import."
 />
 
 1. Please open the account, choose the status next to <UiElement>Bank sync</UiElement>, then choose <UiElement>Link bank account</UiElement>.
-2. Pick the bank account. If one can't be linked, such as an account in another currency, hover over it or tap it to see why.
+2. Pick the bank account and choose <UiElement>Continue</UiElement>. If one can't be linked, such as an account in another currency, hover over it or tap it to see why.
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 

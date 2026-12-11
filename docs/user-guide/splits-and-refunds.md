@@ -8,12 +8,13 @@ Some purchases don't fit in one category, and some money comes back later. A spl
 
 ## Splitting a transaction {#splitting-a-transaction}
 
-Split a transaction when one payment covers more than one kind of spending, such as a supermarket trip with groceries and household goods.
+Split a transaction when one payment covers more than one kind of spending, such as a supermarket trip with groceries and toiletries.
 
 <GuideClip
   name="review-split"
-  label="Adding a bank item to the ledger, then opening it, choosing Split and giving each part a category and an amount until nothing is left to split"
-  caption="Adding an item from review, then splitting it into two parts."
+  dark
+  label="Opening a $120.61 Golden Pantry purchase, choosing Split, giving $96.49 to Groceries and the remaining $24.12 to Personal Care, then saving"
+  caption="Splitting a supermarket trip into groceries and personal care."
 />
 
 1. Please open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
@@ -28,7 +29,7 @@ If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see wh
 To turn the parts back into one transaction, open it, choose <UiElement>Remove split</UiElement> and save.
 
 :::example[A supermarket trip]
-You spend $96.40 at Golden Pantry, $71.15 of it on food and $25.25 on cleaning supplies. You split it into $71.15 under "Groceries" and $25.25 under "Household". Your groceries budget counts $71.15, and the account's balance still drops by $96.40.
+You spend $120.61 at Golden Pantry, $96.49 of it on food and $24.12 on toiletries. You split it into $96.49 under "Groceries" and $24.12 under "Personal Care". Your groceries budget counts $96.49, and the account's balance still drops by $120.61.
 :::
 
 ## Refunds {#refunds}
@@ -47,10 +48,17 @@ On an account linked to your bank, the refund comes from the bank, so please lin
 
 ### Linking a refund that's already in your ledger {#linking-a-refund}
 
-A refund from your bank or from an imported file is already in your ledger, so you link it to the purchase:
+A refund from your bank or from an imported file is already in your ledger, so you link it to the purchase.
+
+<GuideClip
+  name="refund-link"
+  dark
+  label="Opening an $89.49 Shopporium purchase, choosing Link an existing refund, picking the $34.50 Shopporium return under Likely matches, choosing Link and saving, then reopening the purchase to show Partly refunded"
+  caption="Linking a $34.50 return to the purchase it came from."
+/>
 
 1. Please open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
-2. Pick the matching transaction. The likeliest matches are at the top.
+2. Pick the matching transaction and choose <UiElement>Link</UiElement>. The likeliest matches are at the top.
 3. Choose <UiElement>Save</UiElement>.
 
 To undo a link, open either transaction, choose the unlink icon next to the other one, and save.
@@ -60,7 +68,7 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 The link itself doesn't change any balance, budget or insight. The refund counts like any money coming in, in its own category. When it's in the same category as the purchase, it reduces that category's spending.
 
 :::example[Returning part of an order]
-You pay $180.00 at Northwind Outfitters for a jacket and a pair of boots, filed under "Clothing". A week later you return the boots, and $60.00 comes back to your card. You link the $60.00 to the purchase. The purchase now shows <UiElement>Partly refunded</UiElement> with $120.00 left to refund. Your clothing spending for the month is $120.00.
+You pay $89.49 at Shopporium for a desk lamp and a bookshelf, filed under "Shopping". Two days later you return the bookshelf, and $34.50 comes back to your card, also under "Shopping". You link the $34.50 to the purchase. The purchase now shows <UiElement>Partly refunded</UiElement> with $54.99 left to refund. Your shopping spending for the month goes down by $34.50.
 :::
 
 ## Splits and refunds together
