@@ -9,8 +9,7 @@ description: Guides to using Lumina Finance, grouped by topic.
   eyebrow="Lumina Finance"
   title="User guide"
   subtitle="The parts of the app worth a walk through, in plain steps."
-  shot="dashboard"
-  alt="The app's dashboard, with this month's spending and the accounts beside it"
+  vignette="from-bank"
 />
 
 These guides cover the parts of Lumina Finance that take a little setting up, or that have more to them than the screen shows. Each topic has its own section in the sidebar.

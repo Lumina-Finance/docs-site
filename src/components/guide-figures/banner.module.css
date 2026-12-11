@@ -1,5 +1,5 @@
 /* The banner at the top of a section's own page: one plaster surface carrying the page's title,
-   a line under it and a picture of the app that runs to the banner's own edge
+   a line under it and one piece of the app, drawn as the release image draws its card
 
    The plaster, the colours and the type follow the release image's brand.css in the internal
    repository, which takes them from the website. The grain file is a copy of the website's own */
@@ -43,20 +43,20 @@
   pointer-events: none;
 }
 
-/* The words and the picture share the wall, with the picture running to its edge. The grid sits
-   inside the banner rather than on it, since a container's own box can't answer its queries */
+/* The words and the app's card share the wall. The grid sits inside the banner rather than on it,
+   since a container's own box can't answer its queries */
 .frame {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
   align-items: center;
-  min-height: 100%;
+  gap: 1.5rem;
+  padding: 2.25rem 2.25rem;
 }
 
 .words {
   min-width: 0;
-  padding: 2.75rem 1.5rem 2.75rem 2.25rem;
 }
 
 .eyebrow {
@@ -91,34 +91,14 @@
   line-height: 1.22;
 }
 
-/* The picture is part of the banner, not a card laid on it, so it fills its side of the wall */
-.shot {
-  position: relative;
-  align-self: stretch;
-  min-height: 100%;
-  overflow: hidden;
-}
-
-.image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-
 @container (max-width: 44rem) {
   .frame {
     grid-template-columns: minmax(0, 1fr);
+    padding: 0 1.5rem 1.75rem;
   }
 
   .words {
-    padding: 1.75rem 1.5rem 1.5rem;
-  }
-
-  .image {
-    height: auto;
-    aspect-ratio: 16 / 9;
+    padding: 1.75rem 0 1.5rem;
   }
 
   .subtitle {
