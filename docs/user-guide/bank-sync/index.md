@@ -1,46 +1,46 @@
 ---
 title: Bank sync
 hide_title: true
-description: Bring your bank's transactions into Lumina Finance through a provider, and review each one before it reaches your balances.
+description: Bring your bank transactions into Lumina Finance automatically through a provider, and check each one before it counts.
 ---
 
 <GuideBanner
   eyebrow="User guide"
   title="Bank sync"
-  subtitle="Your bank's transactions, in your ledger once you have seen them."
+  subtitle="Bring in your bank transactions automatically, and check each one before it counts."
 />
 
-Bank sync brings your bank's transactions into Lumina Finance, so you don't have to type them in or import a file each week. A provider connects to your banks and shares their transactions with apps you allow. You connect once, choose which bank account feeds each of your accounts, and the app checks for new transactions once a day.
+Bank sync brings your bank transactions into Lumina Finance, so you don't have to type them in or import a file. It works through a provider, a service that connects to your bank and shares your transactions with apps you allow. You connect the provider once, link each account to its bank account, and the app checks for new transactions every day.
 
 <GuideFlow
   steps={[
     {title: 'Your bank', note: 'Holds the transactions.'},
     {title: 'Your provider', note: 'Shares them with the app.'},
-    {title: 'Waiting for review', note: 'Each waits for you to look.'},
+    {title: 'Waiting for review', note: 'You check each one.'},
     {title: 'Your ledger', note: 'What you add counts.'},
   ]}
 />
 
-Nothing your bank sends affects your balances until you review it and add it to your ledger. [Import rules](../importing/import-rules.md) and auto-match fill in the merchant and category for you, and if you like, transactions your rules fully fill in can skip review.
+New transactions don't change your balances until you review them and add them to your ledger. [Import rules](../importing/import-rules.md) and auto-match fill in the merchant and category for you. If you like, transactions your rules fill in completely can skip review.
 
 ## Providers
 
-Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks. [Providers](providers.md) covers what to set up with each one. The app marks every provider as <UiElement>Beta</UiElement>, and whoever runs your server decides which ones you see.
+Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks. [Providers](providers.md) shows how to set up each one. Every provider is marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
 
 ## What you need
 
-- An account with a provider, with your banks added on the provider's site.
+- An account with a provider, with your banks added there.
 - A personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> account in Lumina Finance for each bank account you want to sync.
-- An authenticator app or a passkey on your Lumina Finance account, as [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in) explains.
-- A server with bank sync turned on. If you don't see <UiElement>Bank connections</UiElement> in Settings, please ask whoever runs your server, or read [Bank sync](../../self-hosting/bank-sync.md) in the self-hosting guide if that is you.
+- An authenticator app or a passkey on your Lumina Finance account. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in).
+- Bank sync turned on for your server. If you don't see <UiElement>Bank connections</UiElement> in Settings, please ask whoever runs your server. If that's you, see [Bank sync](../../self-hosting/bank-sync.md) in the self-hosting guide.
 
 ## Getting started
 
 1. Please [connect your provider](connecting-and-linking.md#adding-the-connection) under <UiPath>Settings → Bank connections</UiPath>.
-2. [Link each account](connecting-and-linking.md#linking-an-account) to its bank account and choose where its history starts.
-3. [Review](reviewing-transactions.md) what arrives, and add each transaction to your ledger.
-4. Once the import is done, [match the bank's balance](sync-status-and-balances.md#matching-the-banks-balance) if the two differ.
+2. [Link each account](connecting-and-linking.md#linking-an-account) to its bank account, and choose how far back to import.
+3. [Review](reviewing-transactions.md) what comes in, and add each transaction to your ledger.
+4. When the import is done, [match the bank's balance](sync-status-and-balances.md#matching-the-banks-balance) if yours is different.
 
-## Linked days belong to the bank
+## Your bank keeps the record
 
-The app doesn't match bank transactions against ones you typed by hand. Instead, from the day an import starts, the bank supplies the account's transactions, and the app won't take entries by hand on those days. [Linked accounts](linked-accounts.md) explains what that means day to day.
+Lumina Finance doesn't try to match bank transactions to ones you entered yourself. Instead, from the day a linked account's import starts, its transactions come from the bank, and you can't add your own for those days. [Linked accounts](linked-accounts.md) explains what this means day to day.

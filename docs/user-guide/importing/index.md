@@ -1,26 +1,26 @@
 ---
 title: Importing and exporting
 hide_title: true
-description: Bring transactions into Lumina Finance, file them with rules you write once, and take your data out again.
+description: Fill in new transactions with import rules, and download all your data from Lumina Finance.
 ---
 
 <GuideBanner
   eyebrow="User guide"
   title="Importing and exporting"
-  subtitle="Bring a file in, file it by rule, and take it all out again."
+  subtitle="Fill in new transactions with rules, and download all your data."
 />
 
-Transactions reach your ledger from a file you import and from a linked bank account. Import rules file both for you, and an export hands everything back in files you can open anywhere.
+New transactions come from files you import and from linked bank accounts. Import rules fill in the details on both, so you don't have to. When you want your data outside the app, an export gives you all of it as spreadsheets.
 
 <GuideCards cards={[
   {
     to: '/user-guide/importing/import-rules/',
     title: 'Import rules',
-    note: "A rule sets a transaction's merchant, category and tags as it arrives, so the same shop is filed the same way every time. Auto-match fills in what no rule covers.",
+    note: "Set a transaction's merchant, category and tags as it comes in, the same way every time.",
   },
   {
     to: '/user-guide/importing/exporting-data/',
     title: 'Exporting your data',
-    note: 'Everything you own as spreadsheets in one archive, or only the dates you choose.',
+    note: 'Download everything as spreadsheets, or only the dates you choose.',
   },
 ]} />
