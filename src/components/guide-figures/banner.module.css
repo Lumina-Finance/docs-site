@@ -1,9 +1,8 @@
 /* The banner at the top of a section's own page: one plaster surface carrying the page's title, with
-   the app's mark drawn large and faint, cropped by the banner's top and right edges
+   the app's mark drawn large in the banner's own bronze, fading out towards the words
 
    The plaster, the colours and the type follow the release image's brand.css in the internal
-   repository, which takes them from the website. The grain file is a copy of the website's own, and
-   the mark's two colours are the website's --logo-gold and --logo-leaf */
+   repository, which takes them from the website. The grain file is a copy of the website's own */
 
 .banner {
   container-type: inline-size;
@@ -19,7 +18,7 @@
   --banner-fg-2: #564637;
   --banner-accent: #795422;
   --banner-grain: 0.85;
-  --banner-mark: 0.2;
+  --banner-mark: 0.13;
 
   background: linear-gradient(142deg, var(--banner-hi), var(--banner-bg) 55%, var(--banner-lo));
 }
@@ -32,7 +31,7 @@
   --banner-fg-2: #b3a597;
   --banner-accent: #c9a96a;
   --banner-grain: 0.3;
-  --banner-mark: 0.16;
+  --banner-mark: 0.14;
 }
 
 /* The plaster's grain over the light, as the site's own wall draws it */
@@ -56,14 +55,12 @@
   aspect-ratio: 1;
   opacity: var(--banner-mark);
   pointer-events: none;
+  mask-image: linear-gradient(200deg, #000 30%, transparent 85%);
 }
 
-.stem {
-  fill: #d9a44c;
-}
-
+.stem,
 .leaf {
-  fill: #6b7f5c;
+  fill: var(--banner-accent);
 }
 
 /* The words stay clear of the mark on a wide banner. A container's own box can't answer its
