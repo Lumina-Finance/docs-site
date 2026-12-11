@@ -67,4 +67,4 @@ You pay $180.00 at Northwind Outfitters for a jacket and a pair of boots, filed 
 
 A refund links to one part of a split, not to the whole transaction. If you return something from a split purchase, please link the refund to the part it belongs to.
 
-A transaction with refund links can't be split, and a refund that's linked can't be split either. To split one, please unlink its refunds first, split it, then link each refund to its part.
+A refund can't be split, and neither can a purchase with refunds linked to it. To split a purchase that has refunds, please unlink them first, split the purchase, then link each refund to its part.
