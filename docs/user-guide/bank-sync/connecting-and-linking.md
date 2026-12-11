@@ -148,6 +148,14 @@ Changing the time, or your profile's timezone, moves each account's next daily s
 
 <UiPath>Settings → Bank connections</UiPath> lists each connection with its bank accounts ("2 of 4 linked"), the requests it has left ("18 of 24 left"), when you added it, and its status. Open a connection to see its details:
 
+<GuideShot
+  name="bank-connections"
+  width={2200}
+  height={1322}
+  alt="A bank connection's details, with its status and requests on the left and its bank accounts on the right"
+  caption="A connection's details. Each bank account on the right points to the account it feeds."
+/>
+
 - **Status** reads <UiElement>OK</UiElement> while everything is in order. [Sync status and balances](sync-status-and-balances.md#connection-statuses) covers the others.
 - **Provider** names the provider, for a connection that has a nickname.
 - **Server** is the provider server in use for the connection.

@@ -6,6 +6,14 @@ description: Add or dismiss what your bank sends, accept the bank's changes, and
 
 Everything a linked account's bank sends waits for your review before it changes your ledger, unless you chose <UiElement>Apply rules and skip review</UiElement> in your [import rules](../importing/import-rules.md). In review, you confirm or fill in each transaction's merchant and category, decide what to do when the bank changes something, and dismiss anything unwanted.
 
+<GuideShot
+  name="bank-review"
+  width={2200}
+  height={1322}
+  alt="The Review bank item window over the transactions list, with the bank's details beside the form"
+  caption="The review window. The card at the side holds the bank's own details, and the form beside it is what joins your ledger."
+/>
+
 <GuideFlow
   joined={false}
   caption="The same list carries the bank's corrections and removals for transactions you already added."

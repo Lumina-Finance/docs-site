@@ -20,6 +20,14 @@ Every linked account shows a short status that tells you whether the account is 
 
 On an account's page, the status sits beside <UiElement>Bank sync</UiElement>, with a coloured dot. Choose the status to open the account's <UiElement>Bank link</UiElement> section. There the same status sits beside <UiElement>Status</UiElement>. Hover over or tap the ⓘ for <UiElement>Sync details</UiElement>, such as the time of the next sync.
 
+<GuideShot
+  name="bank-link"
+  width={2200}
+  height={1322}
+  alt="An account's Bank link section, with its status, the bank's balance beside the ledger's, and the buttons under them"
+  caption="An account's bank link, with the bank's balance beside your ledger's and the difference between them."
+/>
+
 The dot's colour tells you at a glance whether anything needs you:
 
 | Dot | Meaning |
