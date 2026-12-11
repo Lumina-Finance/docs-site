@@ -16,14 +16,12 @@ Transactions reach your ledger from a file you import and from a linked bank acc
 <GuideCards cards={[
   {
     to: '/user-guide/importing/import-rules/',
-    icon: 'funnel',
     title: 'Import rules',
     note: "A rule sets a transaction's merchant, category and tags as it arrives, so the same shop is filed the same way every time. Auto-match fills in what no rule covers.",
   },
   {
     to: '/user-guide/importing/exporting-data/',
-    icon: 'file',
     title: 'Exporting your data',
-    note: 'Every account, transaction, budget and merchant you own, as CSV files in one archive, for everything or for the dates you choose.',
+    note: 'Everything you own as spreadsheets in one archive, or only the dates you choose.',
   },
 ]} />

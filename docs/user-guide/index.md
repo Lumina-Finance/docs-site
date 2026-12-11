@@ -12,30 +12,27 @@ description: Guides to using Lumina Finance, grouped by topic.
   art="guide"
 />
 
-These guides cover the parts of Lumina Finance that take a little setting up, or that have more to them than the screen shows. Each topic has its own section in the sidebar.
+These guides cover the parts of Lumina Finance that take a little setting up, or that have more to them than the screen shows.
 
 <GuideCards cards={[
   {
     to: '/user-guide/bank-sync/',
-    icon: 'bank',
     title: 'Bank sync',
-    note: "Connect a bank through a provider, link each account to the bank account it follows, and review what the bank sends before it reaches your ledger.",
-    items: [
-      'Connecting and linking accounts',
-      'Reviewing bank transactions',
-      'Sync status and balances',
-      'Linked accounts',
-      'A page for each of the five providers',
+    note: 'Connect your bank through a provider, and review what it sends before it reaches your ledger.',
+    pages: [
+      {title: 'Connecting and linking accounts', to: '/user-guide/bank-sync/connecting-and-linking/'},
+      {title: 'Reviewing bank transactions', to: '/user-guide/bank-sync/reviewing-transactions/'},
+      {title: 'Sync status and balances', to: '/user-guide/bank-sync/sync-status-and-balances/'},
+      {title: 'Linked accounts', to: '/user-guide/bank-sync/linked-accounts/'},
     ],
   },
   {
     to: '/user-guide/importing/',
-    icon: 'funnel',
     title: 'Importing and exporting',
-    note: "Write a rule once and it fills in a transaction's merchant, category and tags as it arrives. Take your data out again whenever you want it.",
-    items: [
-      'Import rules and auto-match',
-      'Exporting your data',
+    note: 'File transactions by rule as they arrive, and take your data out whenever you want it.',
+    pages: [
+      {title: 'Import rules', to: '/user-guide/importing/import-rules/'},
+      {title: 'Exporting your data', to: '/user-guide/importing/exporting-data/'},
     ],
   },
 ]} />
