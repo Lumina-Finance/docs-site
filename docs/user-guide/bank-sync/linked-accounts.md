@@ -24,13 +24,13 @@ All of these work again once the account is unlinked.
 
 ## Unlinking an account
 
-To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account keeps all its transactions and everything waiting for review, and from then on it takes transactions entered by hand again.
+To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on it takes transactions entered by hand again.
 
 To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section, and transactions already in the account won't come in a second time.
 
 ## Disconnecting a connection {#disconnecting-a-connection}
 
-To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked but keeps its transactions. To connect again later, the connection needs a new credential.
+To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked but will still keep its transactions. To connect again later, the connection needs a new credential.
 
 :::danger[Remove access at the provider too]
 After disconnecting, please also remove Lumina Finance's access on the provider's site, so the provider stops sharing the bank's data. The provider's help explains how.

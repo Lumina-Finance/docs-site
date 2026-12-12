@@ -34,11 +34,11 @@ If 100 new items pile up in one account, that account stops syncing, and syncing
 
 ### Dismissing a transaction
 
-<UiElement>Dismiss</UiElement> keeps an item out of the ledger, and the item stays dismissed even if the bank sends the same transaction again.
+<UiElement>Dismiss</UiElement> keeps an item out of the ledger, and the item will still stay dismissed even if the bank sends the same transaction again.
 
 ## When the bank changes a transaction {#corrections}
 
-Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the ledger keeps its version unless the bank's change is accepted.
+Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the ledger will still keep its version unless the bank's change is accepted.
 
 ## Pending transactions
 

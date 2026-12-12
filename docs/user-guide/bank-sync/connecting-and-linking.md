@@ -21,7 +21,7 @@ Because a bank connection can read bank accounts, it needs more than a password 
 :::warning[Bank sync needs two-factor sign-in]
 Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced stay in the ledger.
+If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced will still stay in the ledger.
 :::
 
 ## Connecting a provider {#adding-the-connection}

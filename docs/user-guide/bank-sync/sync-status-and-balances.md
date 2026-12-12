@@ -37,7 +37,7 @@ The provider no longer accepts the connection, usually because its access was re
 3. Paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
 :::info[Enable Banking needs reconnecting at least every 180 days]
-[Enable Banking](providers.md#enable-banking) connections also need reconnecting when the bank sign-in expires, at most 180 days after it. Instead of pasting a credential, reconnecting just means signing in to the bank again, and the linked accounts carry on from where they stopped.
+[Enable Banking](providers.md#enable-banking) connections also need reconnecting when the bank sign-in expires, at most 180 days after it. Instead of pasting a credential, reconnecting just means signing in to the bank again, and the linked accounts will still carry on from where they stopped.
 :::
 
 ### Choose bank account {#choose-bank-account}

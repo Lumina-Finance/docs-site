@@ -22,7 +22,7 @@ Split a transaction when one payment covers more than one kind of spending, such
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
 
-Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance doesn't change, because the purchase is still one payment. Every part shares the transaction's merchant, but opening a part gives it its own notes and tags.
+Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance will still stay the same, because the purchase is still one payment. Every part shares the transaction's merchant, but opening a part gives it its own notes and tags.
 
 If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. For example, a bank transaction waiting for review needs to be [added to the ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) before it can be split.
 
@@ -67,7 +67,7 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 
 ### How refunds count {#how-refunds-count}
 
-The link itself doesn't change any balance, budget or insight. Instead, the refund counts like any money coming in, in its own category, so when it's in the same category as the purchase, it reduces that category's spending.
+Every balance, budget and insight will still stay the same after the link, because the refund already counts like any money coming in, in its own category. When the refund is in the same category as the purchase, the refund reduces that category's spending.
 
 :::example[Returning part of an order]
 An $89.49 order at Shopporium buys a desk lamp and a bookshelf, filed under "Shopping". Two days later the bookshelf goes back, and $34.50 comes back to the card, also under "Shopping". Once the $34.50 is linked, the purchase shows <UiElement>Partly refunded</UiElement> with $54.99 left to refund, and the month's shopping spending goes down by $34.50.
