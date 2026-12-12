@@ -21,7 +21,7 @@ Each new item goes into your ledger once its details look right.
 To add a new transaction:
 
 1. Select a new item under <UiElement>Waiting for review</UiElement>.
-2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
+2. Select the merchant and category as usual. If you have [import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) enabled, they may have been filled in automatically.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
 For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed.

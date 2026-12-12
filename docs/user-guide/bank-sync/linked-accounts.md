@@ -6,9 +6,9 @@ description: What changes while an account is linked to its bank, and how to unl
 
 Once an account is linked, its transactions come from your bank, from the day its import started onward. A few things work differently as a result, so that the same transaction never counts twice.
 
-## Adding transactions in the app {#adding-your-own-transactions}
+## Adding transactions manually {#adding-your-own-transactions}
 
-A linked account refuses transactions added in the app on any day from the import's start date onward, future days included, so those days are greyed out in the calendar. Only the days before the start date stay open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where your bank's record starts.
+A linked account refuses manually created transactions on any day from the import's start date onward, future days included, so those days are greyed out in the calendar. Only the days before the start date stay open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where your bank's record starts.
 
 There's no need to enter this morning's purchase or a payment that's on its way. Once your bank has the transaction, it shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for [review](reviewing-transactions.md).
 
@@ -24,7 +24,7 @@ All of these work again once the account is unlinked.
 
 ## Unlinking an account
 
-To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on it accepts transactions added in the app again.
+To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on it accepts manually created transactions again.
 
 To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section, and transactions already in the account won't come in a second time.
 

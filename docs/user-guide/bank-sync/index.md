@@ -12,8 +12,8 @@ description: Sync transactions from your bank automatically, and review each one
 
 Bank sync brings transactions from your bank into Lumina Finance automatically, so there's no need to type them in or import a file. It works through a provider, a service that connects to your bank and shares its transactions with Lumina Finance.
 
-:::info[You can't add your own transactions on days the bank covers]
-Once an account is linked, its transactions come from your bank for [every day from its import's start date onward](linked-accounts.md#adding-your-own-transactions), future days included, while days before that date still accept transactions added in the app.
+:::info[You can't add transactions manually once an account is linked]
+Once an account is linked, its transactions come from your bank for [every day from its import's start date onward](linked-accounts.md#adding-your-own-transactions), future days included, while days before that date will still accept manually created transactions. This functionality will also return without restrictions once you [disable bank sync](linked-accounts.md#unlinking-an-account) for that account.
 :::
 
 Bank sync works through any of these providers:
