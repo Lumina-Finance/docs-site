@@ -24,7 +24,9 @@ To add a new transaction:
 2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
-For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed. A purchase that spans several categories goes into your ledger first, and can then be [split](../splits-and-refunds.md#splitting-a-transaction).
+For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed.
+
+A purchase that spans several categories goes into your ledger first, and can then be [split](../splits-and-refunds.md#splitting-a-transaction) there.
 
 ### Adding many at once {#approve-all}
 

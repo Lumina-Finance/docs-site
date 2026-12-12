@@ -16,7 +16,7 @@ Once two-factor sign-in is on, bank sync takes two steps to set up. First, conne
 
 ## Two-factor sign-in {#two-factor-sign-in}
 
-Because a bank connection can read bank accounts, it needs more than a password to protect it.
+Because a bank connection can read your bank accounts, it needs more than a password to protect it.
 
 :::warning[Bank sync needs two-factor sign-in]
 Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
@@ -34,7 +34,7 @@ To connect a provider:
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once connected, the app lists the bank accounts your provider shares. With most providers, that one connection covers every bank added there, even banks added later. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, though, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
+Once connected, the app lists your bank accounts from that provider. With most providers, that one connection covers every bank added there, even banks added later. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, though, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
 
 ## Linking an account {#linking-an-account}
 

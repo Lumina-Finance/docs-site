@@ -74,7 +74,7 @@ A connection only covers the item IDs it was given, so for a bank connected to t
 Each Enable Banking connection covers one bank, and the sign-in happens at your bank itself.
 
 :::warning[Link your accounts right after signing in]
-Many banks only share older history for about an hour after the sign-in, so it's best to link your accounts as soon as the connection is made.
+Many banks only share older history for a short time after the sign-in, so it's best to link your accounts as soon as the connection is made.
 :::
 
 To connect Enable Banking:

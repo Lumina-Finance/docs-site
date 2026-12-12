@@ -26,11 +26,11 @@ Each of these three statuses means the account can't sync until something's done
 
 ### Needs bank sign-in {#needs-bank-sign-in}
 
-Your bank wants a new sign-in at your provider, and only the accounts at that bank are affected. Once the sign-in is done, the accounts pick up again at the next daily sync, or straight away with <UiElement>Sync now</UiElement>.
+Your bank wants a new sign-in at your provider, and only your accounts at that bank are affected. Once the sign-in is done, those accounts pick up again at the next daily sync, or straight away with <UiElement>Sync now</UiElement>.
 
 ### Needs reconnection {#needs-reconnection}
 
-Your provider no longer accepts the connection, usually because its access was removed on the provider's site, so every account on the connection stops syncing until the connection is reconnected.
+Your provider no longer accepts the connection, usually because Lumina Finance's access was removed on the provider's site, so every account on the connection stops syncing until the connection is reconnected.
 
 To reconnect a connection:
 
@@ -38,7 +38,7 @@ To reconnect a connection:
 2. Open <UiPath>Settings → Bank connections</UiPath>, open the connection and choose <UiElement>Reconnect</UiElement>.
 3. Paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
-:::info[Enable Banking needs reconnecting every 180 days]
+:::info[Enable Banking needs a new bank sign-in within 180 days]
 [Enable Banking](providers.md#enable-banking) connections also need reconnecting when your bank sign-in expires, at most 180 days after your last sign-in. This kind of reconnection only needs a new sign-in at your bank, with no credential to paste, and your linked accounts will still carry on from where they stopped.
 :::
 
@@ -52,7 +52,7 @@ After an account syncs, its <UiElement>Bank link</UiElement> section shows your 
 
 ### Matching your bank's balance {#matching-the-banks-balance}
 
-The import only brings in transactions from [the chosen day](connecting-and-linking.md#choosing-where-history-starts), so your ledger's balance is missing whatever the account held before then. <UiElement>Record adjustment</UiElement> makes up for it by adding one balance adjustment on the day before the import started, so the two balances match.
+The import only brings in transactions from [the chosen day](connecting-and-linking.md#choosing-where-history-starts), so your ledger's balance is missing whatever the account held before then. <UiElement>Record adjustment</UiElement> makes up the missing amount by adding one balance adjustment on the day before the import started, so the two balances match.
 
 :::example[Example: matching a checking account]
 For example, a checking account might be linked starting from Jul 1, 2026, with every imported transaction reviewed. If the bank says $2,480.15 and the ledger says $1,630.40, <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
