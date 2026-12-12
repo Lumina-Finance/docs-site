@@ -12,4 +12,4 @@ description: Fill in new transactions with import rules, and download all your d
 
 New transactions come from files you import and from linked bank accounts. Import rules fill in the details on both, so you don't have to. When you want your data outside the app, an export gives you all of it as spreadsheets.
 
-<DocCardList />
+<DocCardList className="docs-category-cards" />

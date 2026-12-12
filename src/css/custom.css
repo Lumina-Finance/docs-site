@@ -469,19 +469,6 @@ a.docs-path:hover { border-color: var(--ifm-color-primary); color: var(--ifm-fon
   .theme-doc-markdown > h3 { font-size: 1.2rem; margin-top: 1.75rem; }
 }
 
-/* Docusaurus' own doc cards, as the user guide's front page lists its topics: flat, with the serif title and the
-   whole summary, and the accent border on hover in place of the raised shadow */
-a.card.theme-doc-card-container {
-  height: 100%;
-  border: 1px solid var(--docs-border);
-  border-radius: 0.5rem;
-  background: transparent;
-  box-shadow: none;
-  text-decoration: none !important;
-}
-a.card.theme-doc-card-container:hover { border-color: var(--ifm-color-primary); box-shadow: none; }
-.theme-doc-card-heading { margin-bottom: 0.5rem; font-family: var(--docs-serif); font-size: 1.6rem; font-weight: 500; letter-spacing: -0.01em; }
-.theme-doc-card-description { overflow: visible; white-space: normal; color: var(--ifm-font-color-secondary); font-size: 0.95rem; line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }

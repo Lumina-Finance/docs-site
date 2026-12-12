@@ -10,5 +10,5 @@ belongs to no category, so it reads the whole sidebar instead, and a new topic f
 export function GuideSections() {
   const sidebar = useDocsSidebar();
   const items = sidebar.items.filter((item) => !(item.type === 'link' && item.docId === 'user-guide/index'));
-  return <DocCardList items={items} />;
+  return <DocCardList className="docs-category-cards" items={items} />;
 }
