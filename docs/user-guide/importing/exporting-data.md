@@ -12,4 +12,4 @@ To export your data:
 2. Keep <UiElement>Export all</UiElement> ticked for everything. For only some dates, untick it and choose the dates.
 3. Choose <UiElement>Export</UiElement> to download the file.
 
-A date range only limits data that has a date, such as transactions and budget periods. Every export still includes all your accounts, categories and merchants, so the account, category and merchant of each exported transaction are always in the export too.
+A date range only limits data that has a date, such as transactions and budget periods. Every export still includes all your accounts, categories and merchants, so the account, category and merchant of each exported transaction are always in the same export.

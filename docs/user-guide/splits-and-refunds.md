@@ -24,7 +24,9 @@ To split a transaction:
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
 
-Budgets and insights then count each part in its own category, but the account's balance will still stay the same, because the purchase is still one payment. Every part shares the transaction's merchant, and opening a part gives it its own notes and tags.
+Budgets and insights then count each part in its own category, but the account's balance will still stay the same, because the purchase is still one payment.
+
+Every part shares the transaction's merchant, and opening a part gives it its own notes and tags.
 
 If <UiElement>Split</UiElement> is greyed out, hovering over it or tapping it shows why. For example, a bank transaction waiting for review needs to be [added to your ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) before it can be split.
 
@@ -40,15 +42,15 @@ When money comes back for a purchase, linking the refund to that purchase keeps 
 
 ### Adding a refund {#adding-a-refund}
 
+:::tip[On a linked account, link the bank's refund instead]
+On an account [linked to your bank](bank-sync/index.md), the refund will come in with your other bank transactions, so please [link it](#linking-a-refund) once it's in your ledger.
+:::
+
 To add a refund that isn't in your ledger yet:
 
 1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
 2. Enter the refund's amount and date as usual. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
 3. Choose <UiElement>Save</UiElement>.
-
-:::tip[On a linked account, link the bank's refund instead]
-On an account [linked to your bank](bank-sync/index.md), the refund comes in with your other bank transactions, so please [link it](#linking-a-refund) once it's in your ledger.
-:::
 
 ### Linking a refund that's already in your ledger {#linking-a-refund}
 
@@ -74,11 +76,11 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 A refund counts like any money coming in, in its own category. When the refund shares the purchase's category, it lowers that category's spending as soon as it's in your ledger. The link itself will still leave every balance, budget and insight as it was, and only adds the refund to the purchase's record.
 
 :::example[Example: returning part of an order]
-For example, an $89.49 order at Shopporium might buy a desk lamp and a bookshelf, filed under "Shopping". If the bookshelf goes back two days later, $34.50 will come back to the card, also under "Shopping". The month's shopping spending will drop by $34.50 right away, and once the $34.50 is linked, the purchase will show <UiElement>Partly refunded</UiElement> with $54.99 left to refund.
+For example, an $89.49 order at Shopporium might buy a desk lamp and a bookshelf, filed under "Shopping". If the bookshelf goes back two days later, $34.50 will come back to the card under "Shopping", like the purchase. The month's shopping spending will drop by $34.50 right away, and once the $34.50 is linked, the purchase will show <UiElement>Partly refunded</UiElement> with $54.99 left to refund.
 :::
 
 ## Splits and refunds together
 
-A refund links to one part of a split, not to the whole transaction, so a return from a split purchase links to the part it belongs to.
+A refund links to one part of a split, not to the whole transaction, so the return joins the part it belongs to.
 
-A refund can't be split, and neither can a purchase with refunds linked to it. To split a purchase that has refunds, please unlink the refunds first, split the purchase, then link each refund to its part.
+A refund can't be split, and neither can a purchase with refunds linked to it, because each link joins one whole refund to one purchase or one part of it. To split a purchase that has refunds, please unlink the refunds first, split the purchase, then link each refund to its part.
