@@ -21,8 +21,8 @@ You can sync your banks through any of these providers:
 - [SimpleFIN](providers.md#simplefin)
 - [Lunch Flow](providers.md#lunch-flow)
 - [Akahu](providers.md#akahu)
-- [Pluggy](providers.md#pluggy), for Brazilian banks
-- [Enable Banking](providers.md#enable-banking), for European banks
+- [Pluggy](providers.md#pluggy)
+- [Enable Banking](providers.md#enable-banking)
 
 Before you start, please make sure you have:
 
