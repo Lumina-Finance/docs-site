@@ -66,8 +66,8 @@ The import brings in every transaction from the chosen day up to today, and how 
 
 For an account with transactions entered by hand, <UiElement>After the latest transaction</UiElement> is a handy option, because it starts the import the day after the newest transaction, so no transaction comes in twice. Any earlier day works too, and the duplicates can then be [dismissed](reviewing-transactions.md#dismissing-a-transaction) in review.
 
-:::example[Picking up after the last entry]
-A Visa card's transactions were entered by hand up to May 15, 2026. When the card is linked, <UiElement>After the latest transaction</UiElement> starts the import on May 16.
+:::example[Example: linking a card entered by hand]
+Say a Visa card's transactions were entered by hand up to May 15, 2026. When the card is linked with <UiElement>After the latest transaction</UiElement>, the import starts on May 16.
 :::
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}

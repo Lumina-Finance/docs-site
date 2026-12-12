@@ -38,8 +38,8 @@ To create a rule:
 
 Rules are checked from the top of the list down, so a transaction gets its merchant and category from the first matching rule that sets them. Tags work differently, and a transaction gets the tags from every rule that matches. To change the order, drag a rule by its handle.
 
-:::example[Two rules for one shop]
-"Large Costco trips" sets the category "Home" for Costco purchases of $200.00 or more. Below it, "Costco" sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
+:::example[Example: two rules for one shop]
+Say a rule called "Large Costco trips" sets the category "Home" for Costco purchases of $200.00 or more. Below it, "Costco" sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
 :::
 
 ## When rules apply

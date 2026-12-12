@@ -30,8 +30,8 @@ If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see wh
 
 To turn the parts back into one transaction, open it, choose <UiElement>Remove split</UiElement> and save.
 
-:::example[A supermarket trip]
-A $120.61 trip to Golden Pantry spends $96.49 on food and $24.12 on toiletries. A split puts $96.49 under "Groceries" and $24.12 under "Personal Care". The groceries budget counts $96.49, and the account's balance still drops by $120.61.
+:::example[Example: splitting a supermarket trip]
+Say a $120.61 trip to Golden Pantry spends $96.49 on food and $24.12 on toiletries. A split puts $96.49 under "Groceries" and $24.12 under "Personal Care". The groceries budget counts $96.49, and the account's balance still drops by $120.61.
 :::
 
 ## Refunds {#refunds}
@@ -73,8 +73,8 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 
 Every balance, budget and insight will still stay the same after the link, because the refund already counts like any money coming in, in its own category. When the refund is in the same category as the purchase, the refund reduces that category's spending.
 
-:::example[Returning part of an order]
-An $89.49 order at Shopporium buys a desk lamp and a bookshelf, filed under "Shopping". Two days later the bookshelf goes back, and $34.50 comes back to the card, also under "Shopping". Once the $34.50 is linked, the purchase shows <UiElement>Partly refunded</UiElement> with $54.99 left to refund, and the month's shopping spending goes down by $34.50.
+:::example[Example: returning part of an order]
+Say an $89.49 order at Shopporium buys a desk lamp and a bookshelf, filed under "Shopping". Two days later the bookshelf goes back, and $34.50 comes back to the card, also under "Shopping". Once the $34.50 is linked, the purchase shows <UiElement>Partly refunded</UiElement> with $54.99 left to refund, and the month's shopping spending goes down by $34.50.
 :::
 
 ## Splits and refunds together
