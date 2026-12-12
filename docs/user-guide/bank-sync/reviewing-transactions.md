@@ -16,6 +16,10 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
 
 ## Adding a new transaction
 
+:::info[You can't add transactions manually once an account is linked]
+On a linked account, every transaction from its import's start date onward, future days included, comes from your bank and waits for review under <UiElement>Waiting for review</UiElement>. The app refuses [manually created transactions](connecting-and-linking.md#adding-your-own-transactions) on those days so that nothing is counted twice. Days before that date will still accept manually created transactions, and every day will accept them again once you [disable bank sync](connecting-and-linking.md#unlinking-an-account) for that account.
+:::
+
 To add a new transaction:
 
 1. Select a new item under <UiElement>Waiting for review</UiElement>.
