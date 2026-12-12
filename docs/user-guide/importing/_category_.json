@@ -1,5 +1,6 @@
 {
   "label": "Importing and exporting",
   "position": 3,
-  "className": "sidebar-importing"
+  "className": "sidebar-importing",
+  "description": "Fill in new transactions with rules, and download all your data."
 }
