@@ -62,12 +62,10 @@ The import starts shortly after the last account is linked, so every account lin
 
 ### Choosing how far back to import {#choosing-where-history-starts}
 
-The import brings in every transaction from the chosen day up to today, and how far back the import can go depends on the [provider](providers.md).
-
-For an account with transactions entered by hand, <UiElement>After the latest transaction</UiElement> is a handy option, because it starts the import the day after the newest transaction, so no transaction comes in twice. Any earlier day works too, and the duplicates can then be [dismissed](reviewing-transactions.md#dismissing-a-transaction) in review.
+The import brings in every transaction from the chosen day up to today, and how far back the import can go depends on the [provider](providers.md). If the account already has transactions entered by hand, <UiElement>After the latest transaction</UiElement> picks up the day after the newest hand-entered transaction, so the same transaction never comes in twice. An earlier day works as well, and any duplicates it brings in can be [dismissed](reviewing-transactions.md#dismissing-a-transaction) in review.
 
 :::example[Example: linking a card entered by hand]
-Say a Visa card's transactions were entered by hand up to May 15, 2026. When the card is linked with <UiElement>After the latest transaction</UiElement>, the import starts on May 16.
+For example, a Visa card's transactions might have been entered by hand up to May 15, 2026. When the card is linked with <UiElement>After the latest transaction</UiElement>, the import starts on May 16.
 :::
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}

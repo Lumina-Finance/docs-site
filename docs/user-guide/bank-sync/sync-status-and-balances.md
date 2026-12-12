@@ -55,7 +55,7 @@ After an account syncs, its <UiElement>Bank link</UiElement> section shows the b
 The import only brings in transactions from [the chosen day](connecting-and-linking.md#choosing-where-history-starts), so the ledger's balance is missing whatever the account held before then. To make up for it, choose <UiElement>Record adjustment</UiElement>, and the app adds one balance adjustment on the day before the import started so the two balances match.
 
 :::example[Example: matching a checking account]
-Say a checking account was linked starting from Jul 1, 2026, and every imported transaction has been reviewed. The bank says $2,480.15 and the ledger says $1,630.40. <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
+For example, a checking account might be linked starting from Jul 1, 2026, with every imported transaction reviewed. If the bank says $2,480.15 and the ledger says $1,630.40, <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
 :::
 
 ### Credit card balances {#credit-card-balances}
