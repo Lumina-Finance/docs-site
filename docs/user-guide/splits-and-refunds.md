@@ -22,7 +22,7 @@ Split a transaction when one payment covers more than one kind of spending, such
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
 
-Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance stays the same, though, since it's still one payment. Every part shares the transaction's merchant, but opening a part gives it its own notes and tags.
+Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance doesn't change, because the purchase is still one payment. Every part shares the transaction's merchant, but opening a part gives it its own notes and tags.
 
 If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. For example, a bank transaction waiting for review needs to be [added to the ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) before it can be split.
 

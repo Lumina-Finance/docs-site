@@ -38,7 +38,7 @@ If 100 new items pile up in one account, that account stops syncing, and syncing
 
 ## When the bank changes a transaction {#corrections}
 
-Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the review either takes the bank's change or keeps the ledger's. Nothing changes in the ledger until then.
+Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the ledger keeps its version unless the bank's change is accepted.
 
 ## Pending transactions
 
@@ -46,4 +46,4 @@ Transactions the bank hasn't finished processing show in a strip above the list.
 
 ## Bank transactions in the ledger
 
-Transactions from the bank have a bank icon, but otherwise they edit like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts the bank's back. While the account is linked, though, [moving or deleting them](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.
+Transactions from the bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting them](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.

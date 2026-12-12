@@ -4,7 +4,7 @@ sidebar_position: 4
 description: What changes while an account is linked to its bank, and how to unlink an account or disconnect a connection.
 ---
 
-Once an account is linked, its transactions come from the bank, from the day its import started onward. A few things work differently as a result, so that nothing gets counted twice.
+Once an account is linked, its transactions come from the bank, from the day its import started onward. A few things work differently as a result, so that the same transaction never counts twice.
 
 ## Adding transactions by hand {#adding-your-own-transactions}
 
@@ -14,7 +14,7 @@ There's no need to enter this morning's purchase or a payment that's on its way.
 
 ## Editing, moving and deleting bank transactions {#editing-moving-and-deleting-bank-transactions}
 
-A bank transaction edits like any other. While the account is linked, though, the app doesn't allow:
+Bank transactions can be edited like any other transaction. While the account is linked, though, the app doesn't allow:
 
 - moving a bank transaction to another account
 - deleting a bank transaction

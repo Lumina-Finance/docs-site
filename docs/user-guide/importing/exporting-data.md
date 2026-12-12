@@ -10,4 +10,4 @@ description: Download all your data as spreadsheets, or only the dates you choos
 2. Leave <UiElement>Export all</UiElement> ticked to get everything, or untick it and choose the dates.
 3. Choose <UiElement>Export</UiElement> to download the file.
 
-A date range only limits things that have a date, such as transactions and budget periods. Accounts, categories and merchants come with every export, though, so each file still makes sense on its own.
+A date range only limits things that have a date, such as transactions and budget periods. Accounts, categories and merchants come with every export, so each file still makes sense on its own.

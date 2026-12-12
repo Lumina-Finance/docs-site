@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Connect a provider, link each account to its bank account, choose how far back to import, and set when accounts sync.
 ---
 
-Once two-factor sign-in is on, bank sync takes two steps to set up. First, connect the provider in Settings so the app can see the bank accounts there, then link each account to its bank account. Only linked accounts sync, since a connection on its own doesn't bring anything in.
+Once two-factor sign-in is on, bank sync takes two steps to set up. First, connect the provider in Settings so the app can see the bank accounts there, then link each account to its bank account. Only linked accounts sync, since a connection alone imports no transactions.
 
 <GuideSteps
   steps={[
@@ -21,7 +21,7 @@ Because a bank connection can read bank accounts, it needs more than a password 
 :::warning[Bank sync needs two-factor sign-in]
 Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If the last authenticator app or passkey is removed later, bank sync pauses until there's one again. Nothing it already brought in is lost, though.
+If the last authenticator app or passkey is removed later, bank sync pauses until there's one again. Transactions that already synced stay in the ledger.
 :::
 
 ## Connecting a provider {#adding-the-connection}
@@ -48,7 +48,7 @@ Bank sync links personal <UiElement>Checking</UiElement>, <UiElement>Savings</Ui
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
-The import starts about 2 minutes later, so there's time to link the other accounts and import them all together. Everything it brings in then waits for [review](reviewing-transactions.md) before it's added.
+The import starts about 2 minutes later, so there's time to link the other accounts and import them all together. Each imported transaction then waits for [review](reviewing-transactions.md) before going into the ledger.
 
 The app also offers to link an account right after creating it, and from the connection in Settings.
 
@@ -64,7 +64,7 @@ A Visa card's transactions were entered by hand up to May 15, 2026. When the car
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}
 
-Linked accounts sync once a day, starting within 30 minutes of the <UiElement>Daily sync time</UiElement>. It's 6:00 PM by default, in the profile's timezone, and the setting sits at the top of <UiPath>Settings → Bank connections</UiPath>. A new time doesn't start a sync by itself, though.
+Linked accounts sync once a day, starting within 30 minutes of the <UiElement>Daily sync time</UiElement>. It's 6:00 PM by default, in the profile's timezone, and the setting sits at the top of <UiPath>Settings → Bank connections</UiPath>. A change to the time doesn't start a sync.
 
 ## Managing connections
 
