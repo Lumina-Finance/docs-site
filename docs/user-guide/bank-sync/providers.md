@@ -8,11 +8,15 @@ A provider connects to your banks and shares their transactions with the apps yo
 
 Each provider imports a different amount of history, but an import can't reach further back than your bank keeps, so some banks bring in less. Once a provider is connected, you can [link your accounts](connecting-and-linking.md#linking-an-account) to start importing.
 
+:::info[Some of this page may only apply to self-hosted users]
+Each server chooses which providers it offers, so some providers on this page may not show up under <UiPath>Settings → Bank connections</UiPath> in your app.
+:::
+
 ## SimpleFIN {#simplefin}
 
 SimpleFIN imports up to 12 months of history, and any banks added on SimpleFIN Bridge later will show up on the same connection.
 
-:::info[Create the token right before pasting it]
+:::tip[Create the token right before pasting it]
 A setup token only works once, so an older token won't connect.
 :::
 
