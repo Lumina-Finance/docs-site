@@ -11,7 +11,7 @@ Each linked account shows its sync status next to <UiElement>Bank sync</UiElemen
   width={2200}
   height={1322}
   alt="An account's Bank link section, with its status, the bank's balance beside the ledger's, and the buttons under them"
-  caption="An account's bank link, with the bank's balance next to yours and the difference between them."
+  caption="This is an account's Bank link section after a sync."
 />
 
 ## When accounts sync
@@ -37,7 +37,7 @@ Your provider no longer accepts the connection, usually because its access was r
 3. Paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
 :::note[Enable Banking sign-ins expire]
-Enable Banking connections also need reconnecting when your bank sign-in expires, at most 180 days after you signed in. Instead of pasting a credential, you just sign in to your bank again, and your linked accounts carry on from where they stopped.
+[Enable Banking](providers.md#enable-banking) connections also need reconnecting when your bank sign-in expires, at most 180 days after you signed in. Instead of pasting a credential, you just sign in to your bank again, and your linked accounts carry on from where they stopped.
 :::
 
 ### Choose bank account {#choose-bank-account}
@@ -52,8 +52,8 @@ After an account syncs, its <UiElement>Bank link</UiElement> section shows the b
 
 The import only brings in transactions from [the day you chose](connecting-and-linking.md#choosing-where-history-starts), so your balance is missing whatever the account held before then. To make up for it, choose <UiElement>Record adjustment</UiElement>, and the app adds one balance adjustment on the day before the import started so your balance matches the bank's.
 
-:::example[Matching a chequing account]
-You linked your chequing account starting from Jul 1, 2026, and reviewed everything it brought in. The bank says $2,480.15 and your balance is $1,630.40. <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
+:::example[Matching a checking account]
+You linked your checking account starting from Jul 1, 2026, and reviewed everything it brought in. The bank says $2,480.15 and your balance is $1,630.40. <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
 :::
 
 ### Credit card balances {#credit-card-balances}

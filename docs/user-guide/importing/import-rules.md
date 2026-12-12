@@ -21,7 +21,7 @@ Import rules fill in a transaction's merchant, category and tags as it comes in,
   name="import-rule"
   dark
   label="Creating an import rule: naming it, adding a description condition and choosing the merchant and category it sets"
-  caption="Creating a rule that files Golden Pantry under Groceries."
+  caption="This rule files Golden Pantry under Groceries."
 />
 
 1. Please open <UiPath>Settings → Import rules</UiPath> and choose <UiElement>Create rule</UiElement>.
@@ -44,7 +44,7 @@ Rules are checked from the top of the list down, so a transaction gets its merch
 
 - <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for your review.
 - <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for your [review](../bank-sync/reviewing-transactions.md).
-- <UiElement>Apply rules and skip review</UiElement>. The same, except a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
+- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
 
 If you change a rule while transactions are waiting for review, choose <UiElement>Reapply updated rules</UiElement> above them to fill them in again.
 

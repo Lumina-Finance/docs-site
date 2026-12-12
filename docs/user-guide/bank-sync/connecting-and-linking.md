@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Connect a provider, link each account to its bank account, choose how far back to import, and set when accounts sync.
 ---
 
-Bank sync takes two steps to set up. First you connect your provider in Settings so the app can see the bank accounts you have there, and then you link each of your accounts to its bank account. Only the accounts you link will sync, since a connection on its own doesn't bring anything in.
+Once two-factor sign-in is on, bank sync takes two steps to set up. First you connect your provider in Settings so the app can see the bank accounts you have there, and then you link each of your accounts to its bank account. Only the accounts you link will sync, since a connection on its own doesn't bring anything in.
 
 <GuideSteps
   steps={[
@@ -38,7 +38,7 @@ You can link personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiEle
   name="link-account"
   dark
   label="Linking a savings account: opening its bank sync status, choosing Link bank account, picking the bank account, choosing where history starts and choosing Link and import"
-  caption="Linking an account, from its bank sync status to Link and import."
+  caption="This clip links a savings account, from its bank sync status to Link and import."
 />
 
 1. Please open the account, choose the status next to <UiElement>Bank sync</UiElement>, then choose <UiElement>Link bank account</UiElement>.
@@ -46,7 +46,9 @@ You can link personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiEle
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
-The import starts about 2 minutes later, so you have time to link your other accounts and import them all together. Everything it brings in then waits for your [review](reviewing-transactions.md) before it's added. Besides the account's page, you can also link an account right after you create it, or from the connection in Settings.
+The import starts about 2 minutes later, so you have time to link your other accounts and import them all together. Everything it brings in then waits for your [review](reviewing-transactions.md) before it's added.
+
+You can also link an account right after you create it, or from the connection in Settings.
 
 ### Choosing how far back to import {#choosing-where-history-starts}
 
@@ -64,14 +66,14 @@ Your linked accounts sync once a day, starting within 30 minutes of the <UiEleme
 
 ## Managing your connections
 
-You'll find all your connections under <UiPath>Settings → Bank connections</UiPath>, and opening one shows its status, how many requests it has left today, and which of your accounts each bank account is linked to.
+You'll find all your connections under <UiPath>Settings → Bank connections</UiPath>, and opening one shows its status, how many requests it has left today, and its bank accounts.
 
 <GuideShot
   name="bank-connections"
   width={2200}
   height={1322}
   alt="A bank connection's details, with its status and requests on the left and its bank accounts on the right"
-  caption="A connection's details. Each bank account on the right shows the account it's linked to."
+  caption="Each bank account on the right shows which of your accounts it's linked to."
 />
 
 If you stop using a connection, you can [disconnect it](linked-accounts.md#disconnecting-a-connection) from the same place.

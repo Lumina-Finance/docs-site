@@ -70,5 +70,5 @@ Each Enable Banking connection covers one bank, and you sign in at the bank itse
 Since each connection covers one bank, please add a new connection for each of your other banks.
 
 :::warning[Link your accounts right after you sign in]
-Many banks only share older history for about an hour after you sign in, so please link your accounts right away.
+Many banks only share older history for about an hour after you sign in.
 :::

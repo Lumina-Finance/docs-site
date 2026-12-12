@@ -14,7 +14,7 @@ Split a transaction when one payment covers more than one kind of spending, such
   name="review-split"
   dark
   label="Opening a $120.61 Golden Pantry purchase, choosing Split, giving $96.49 to Groceries and the remaining $24.12 to Personal Care, then saving"
-  caption="Splitting a supermarket trip into groceries and personal care."
+  caption="This supermarket trip gets split into groceries and personal care."
 />
 
 1. Please open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
@@ -56,7 +56,7 @@ A refund from your bank or from an imported file is already in your ledger, so i
   name="refund-link"
   dark
   label="Opening an $89.49 Shopporium purchase, choosing Link an existing refund, picking the $34.50 Shopporium return under Likely matches, choosing Link and saving, then reopening the purchase to show Partly refunded"
-  caption="Linking a $34.50 return to the purchase it came from."
+  caption="This $34.50 return gets linked to the purchase it came from."
 />
 
 1. Please open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.

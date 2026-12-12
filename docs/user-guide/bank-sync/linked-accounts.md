@@ -14,7 +14,13 @@ There's no need to enter this morning's purchase yourself. It shows as [pending]
 
 ## Editing, moving and deleting bank transactions {#editing-moving-and-deleting-bank-transactions}
 
-You can edit a bank transaction like any other. While the account is linked, though, you can't move a bank transaction to another account or delete it, and you can't archive the account. All of these work again once you unlink the account.
+You can edit a bank transaction like any other. While the account is linked, though, you can't:
+
+- move a bank transaction to another account
+- delete a bank transaction
+- archive the account
+
+All of these work again once you unlink the account.
 
 ## Unlinking an account
 
