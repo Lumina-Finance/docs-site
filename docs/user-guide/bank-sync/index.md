@@ -16,8 +16,8 @@ Bank sync brings your bank transactions into Lumina Finance, so you don't have t
   steps={[
     {title: 'Your bank', note: 'Holds the transactions.'},
     {title: 'Your provider', note: 'Shares them with the app.'},
-    {title: 'Waiting for review', note: 'You check each one.'},
-    {title: 'Your ledger', note: 'What you add counts.'},
+    {title: 'Waiting for review', note: 'You check each one before adding it.'},
+    {title: 'Your ledger', note: 'Added transactions count toward your balances.'},
   ]}
 />
 
