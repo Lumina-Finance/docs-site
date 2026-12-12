@@ -25,15 +25,13 @@ New transactions don't change your balances until you review them and add them t
 
 ## Providers
 
-Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks, and [Providers](providers.md) shows how to set up each one. They're all still marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
+Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks, and [Providers](providers.md) shows how to set up each one. They're all still marked <UiElement>Beta</UiElement> in the app while we keep improving them.
 
 ## What you need
 
 - An account with a provider, with your banks added there.
 - A personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> account in Lumina Finance for each bank account you want to sync.
 - An authenticator app or a passkey on your Lumina Finance account. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in).
-- Bank sync turned on for your server. If you don't see <UiElement>Bank connections</UiElement> in Settings, please ask whoever runs your server. If that's you, see [Bank sync](../../self-hosting/bank-sync.md) in the self-hosting guide.
-
 ## Getting started
 
 1. Please [connect your provider](connecting-and-linking.md#adding-the-connection) under <UiPath>Settings → Bank connections</UiPath>.
