@@ -39,7 +39,7 @@ To create a rule:
 Rules are checked from the top of the list down, so a transaction gets its merchant and category from the first matching rule that sets them. Tags work differently, and a transaction gets the tags from every rule that matches. To change the order, drag a rule by its handle.
 
 :::example[Example: two rules for one shop]
-For example, a rule called "Large Costco trips" might set the category "Home" for Costco purchases of $200.00 or more, while a rule below it, "Costco", sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
+For example, a rule called "Large Costco trips" might set the category "Home" for Costco purchases of $200.00 or more. A rule below it, "Costco", sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
 :::
 
 ## When rules apply
@@ -50,7 +50,7 @@ For example, a rule called "Large Costco trips" might set the category "Home" fo
 - <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
 - <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
 
-Whichever option is set, a change to a rule leaves transactions already waiting for review as they were, but <UiElement>Reapply updated rules</UiElement> above those transactions fills them in again with the new rule.
+A change to a rule doesn't touch transactions already waiting for review. To run those transactions against your updated rules, press <UiElement>Reapply updated rules</UiElement> above the list.
 
 ## Auto-match {#matching-from-your-past-transactions}
 

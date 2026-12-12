@@ -4,7 +4,7 @@ sidebar_position: 2
 description: Add or dismiss what your bank sends, and decide what to do when the bank changes a transaction.
 ---
 
-New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page, and they don't count toward any balance until they're added to your ledger. Most of what waits there is new, but a few items are changes your bank made to transactions already in your ledger.
+New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page. They don't count toward any balance until they're added to your ledger. Most of what waits there is new, but a few items are changes your bank made to transactions already in your ledger.
 
 <GuideShot
   name="bank-review"
@@ -44,7 +44,7 @@ If 100 new items pile up in one account, that account stops syncing, and syncing
 
 ## When the bank changes a transaction {#corrections}
 
-Banks sometimes change or remove a transaction after it's in your ledger. When that happens, an item waits for review with your version next to the bank's, and your ledger will still keep your version unless the bank's change is accepted.
+Banks sometimes change or remove a transaction after it's in your ledger. When that happens, the change waits for review, showing your version and the bank's side by side. Your ledger will still keep your version until the bank's change is accepted.
 
 ## Pending transactions
 

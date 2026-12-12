@@ -64,4 +64,4 @@ Lumina Finance shows what's owed on a credit card as a negative balance, but som
 
 ## History reminders {#history-reminders}
 
-If your provider sends less history than the import asked for, a reminder in the <UiElement>Bank link</UiElement> section shows the day the history actually starts, usually because that's as far back as your bank goes.
+If your provider sends less history than the import asked for, a reminder in the <UiElement>Bank link</UiElement> section shows the day the history actually starts. Usually that's as far back as your bank goes.
