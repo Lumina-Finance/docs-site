@@ -40,7 +40,7 @@ When money comes back for a purchase, link the refund to that purchase. The purc
 
 ### Adding a refund {#adding-a-refund}
 
-To add a refund to a purchase entered by hand:
+To add a refund that isn't in the ledger yet:
 
 1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
