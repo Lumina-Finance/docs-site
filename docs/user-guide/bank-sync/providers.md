@@ -16,7 +16,7 @@ A provider connects to your banks and shares their transactions with apps that h
   ]}
 />
 
-Each card shows the most history its provider allows, though some banks keep less than that. Once a provider is connected, the next step is to [link your accounts](connecting-and-linking.md#linking-an-account).
+Each card shows the most history its provider allows, but some banks keep less than that. Once a provider is connected, the next step is to [link your accounts](connecting-and-linking.md#linking-an-account).
 
 ## SimpleFIN {#simplefin}
 
