@@ -4,7 +4,7 @@ sidebar_position: 2
 description: Add or dismiss what your bank sends, and decide what to do when the bank changes a transaction.
 ---
 
-New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of the account's page. They don't count toward any balance until you add them to your ledger. Most are new transactions, and a few are changes the bank made to ones you've already added.
+New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page. They don't count toward any balance until you add them to your ledger. Most are new transactions, and a few are changes the bank made to ones you've already added.
 
 <GuideShot
   name="bank-review"
@@ -46,4 +46,4 @@ If 100 new items are waiting in one account, that account stops syncing until yo
 
 ## Bank transactions in your ledger
 
-Transactions from your bank have a bank icon. You can edit them like any other transaction, and <UiElement>Restore bank value</UiElement> puts back a date or amount you changed. While the account is linked, you can't move or delete them. See [Linked accounts](linked-accounts.md#editing-moving-and-deleting-bank-transactions).
+Transactions from your bank have a bank icon. You can edit them like any other transaction, and <UiElement>Restore bank value</UiElement> puts back a date or amount you changed. While the account is linked, you can't [move or delete them](linked-accounts.md#editing-moving-and-deleting-bank-transactions).

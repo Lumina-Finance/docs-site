@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Fill in the merchant, category and tags of new transactions with rules you write once, and let auto-match handle the rest.
 ---
 
-Import rules fill in a transaction's merchant, category and tags as it comes in, so you don't have to pick "Costco" and "Groceries" every time. They work on files you import and on new bank transactions. When no rule matches a bank transaction, auto-match fills it in based on how you've filed similar ones.
+Import rules fill in a transaction's merchant, category and tags as it comes in, so you don't have to pick "Costco" and "Groceries" every time. They work on files you import and on new [bank transactions](../bank-sync/index.md). When no rule matches a bank transaction, auto-match fills it in based on how you've filed similar ones.
 
 <GuideFlow
   steps={[
@@ -43,7 +43,7 @@ Rules are checked from the top of the list down. A transaction gets its merchant
 <UiElement>When rules apply</UiElement>, at the top of <UiPath>Settings → Import rules</UiPath>, has three options:
 
 - <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for your review.
-- <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for your review.
+- <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for your [review](../bank-sync/reviewing-transactions.md).
 - <UiElement>Apply rules and skip review</UiElement>. The same, except a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
 
 If you change a rule while transactions are waiting for review, choose <UiElement>Reapply updated rules</UiElement> above them to fill them in again.

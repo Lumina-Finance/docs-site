@@ -24,7 +24,7 @@ Split a transaction when one payment covers more than one kind of spending, such
 
 Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance doesn't change, since it's still one payment. Every part shares the transaction's merchant, but you can open a part to give it its own notes and tags.
 
-If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. A bank transaction waiting for review needs to be added to your ledger first.
+If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. A bank transaction waiting for review needs to be [added to your ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) first.
 
 To turn the parts back into one transaction, open it, choose <UiElement>Remove split</UiElement> and save.
 
@@ -44,7 +44,7 @@ If you enter transactions yourself, add the refund from the purchase:
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
 3. Choose <UiElement>Save</UiElement>.
 
-On an account linked to your bank, the refund comes from the bank, so please link it once you've added it to your ledger.
+On an account [linked to your bank](bank-sync/index.md), the refund comes from the bank, so please link it once you've added it to your ledger.
 
 ### Linking a refund that's already in your ledger {#linking-a-refund}
 

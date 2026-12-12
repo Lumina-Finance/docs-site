@@ -26,7 +26,7 @@ If you later remove your last authenticator app or passkey, bank sync pauses. No
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>. You can give the connection a nickname first, such as "Family banks".
 
-The app then lists the bank accounts your provider shares. With most providers, one connection covers every bank you add there, including banks you add later. Pluggy and Enable Banking need a separate connection for each bank.
+The app then lists the bank accounts your provider shares. With most providers, one connection covers every bank you add there, including banks you add later. [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
 
 ## Linking an account {#linking-an-account}
 
@@ -50,7 +50,7 @@ The import starts about 2 minutes later, so you have time to link your other acc
 
 The import brings in every transaction from the day you choose up to today. How far back you can go depends on your [provider](providers.md).
 
-If you've been entering an account's transactions yourself, choose <UiElement>After the latest transaction</UiElement>. The import then starts the day after your newest transaction, so you don't get duplicates. If you pick an earlier day, you'll need to dismiss the duplicates in review.
+If you've been entering an account's transactions yourself, choose <UiElement>After the latest transaction</UiElement>. The import then starts the day after your newest transaction, so you don't get duplicates. If you pick an earlier day, you'll need to [dismiss the duplicates](reviewing-transactions.md#dismissing-a-transaction) in review.
 
 :::example[Picking up where you left off]
 You've been entering your Visa transactions yourself, and the latest is from May 15, 2026. When you link the card, <UiElement>After the latest transaction</UiElement> starts the import on May 16.

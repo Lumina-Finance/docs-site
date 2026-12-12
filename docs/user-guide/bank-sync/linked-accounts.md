@@ -10,7 +10,7 @@ Once an account is linked, its transactions come from the bank, from the day its
 
 You can't add a transaction yourself on a day the bank covers, and those days are greyed out in the calendar. You can still add transactions before the import's start date, and for dates after today. <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank's record starts.
 
-There's no need to enter this morning's purchase yourself. It shows as pending until the bank settles it, then waits for your review.
+There's no need to enter this morning's purchase yourself. It shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for your [review](reviewing-transactions.md).
 
 ## Editing, moving and deleting bank transactions {#editing-moving-and-deleting-bank-transactions}
 

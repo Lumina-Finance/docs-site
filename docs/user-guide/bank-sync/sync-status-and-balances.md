@@ -4,7 +4,7 @@ sidebar_position: 3
 description: Check an account's sync status, sync on demand, get syncing going again, and match your balance to the bank's.
 ---
 
-Each linked account shows its sync status next to <UiElement>Bank sync</UiElement> on its page, with a coloured dot. Green means it's up to date, and teal means the app is working on it. Yellow means it's waiting on you or the bank, and red means syncing has stopped until you fix something. Choose the status to open the account's <UiElement>Bank link</UiElement> section, where the ⓘ explains what the status means and what to do.
+Each linked account shows its sync status next to <UiElement>Bank sync</UiElement> on its page. Choose the status to open the account's <UiElement>Bank link</UiElement> section, where the ⓘ explains what the status means and what to do.
 
 <GuideShot
   name="bank-link"
@@ -40,15 +40,15 @@ Enable Banking connections also need this when your bank sign-in expires, at mos
 
 ### Choose bank account {#choose-bank-account}
 
-Your provider now lists a linked bank account differently, so the app needs you to confirm it's the same account. Please choose <UiElement>Choose bank account</UiElement> in the <UiElement>Bank link</UiElement> section, pick the matching bank account and how far back to import, then choose <UiElement>Relink</UiElement>. Afterwards, please watch for duplicates in review.
+Your provider now lists a linked bank account differently, so the app needs you to confirm it's the same account. Please choose <UiElement>Choose bank account</UiElement> in the <UiElement>Bank link</UiElement> section, pick the matching bank account and how far back to import, then choose <UiElement>Relink</UiElement>. Afterwards, please watch for duplicates in [review](reviewing-transactions.md).
 
 ## Comparing with the bank's balance {#comparing-with-the-banks-balance}
 
-After an account syncs, its <UiElement>Bank link</UiElement> section shows the bank's balance next to yours, and the difference between them. Most differences come from items still waiting for review and from pending transactions.
+After an account syncs, its <UiElement>Bank link</UiElement> section shows the bank's balance next to yours, and the difference between them. Most differences come from items still [waiting for review](reviewing-transactions.md) and from [pending transactions](reviewing-transactions.md#pending-transactions).
 
 ### Matching the bank's balance {#matching-the-banks-balance}
 
-The import only brings in transactions from the day you chose, so your balance is missing whatever the account held before then. When the two balances differ, choose <UiElement>Record adjustment</UiElement>. The app adds one balance adjustment on the day before the import started, so your balance matches the bank's.
+The import only brings in transactions from [the day you chose](connecting-and-linking.md#choosing-where-history-starts), so your balance is missing whatever the account held before then. When the two balances differ, choose <UiElement>Record adjustment</UiElement>. The app adds one balance adjustment on the day before the import started, so your balance matches the bank's.
 
 :::example[Matching a chequing account]
 You linked your chequing account starting from Jul 1, 2026, and reviewed everything it brought in. The bank says $2,480.15 and your balance is $1,630.40. <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
