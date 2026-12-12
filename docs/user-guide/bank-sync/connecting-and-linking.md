@@ -57,7 +57,7 @@ To link an account with a bank sync provider:
 Each imported transaction waits for [review](reviewing-transactions.md) before going into the ledger.
 
 :::tip[Link several accounts in a row to import them together]
-Imports will start soon, so there's time to link the other accounts and import them all together.
+The import starts shortly after the last account is linked, so every account linked in a row joins one import and uses a single request from the provider's [daily limit](sync-status-and-balances.md#when-accounts-sync). To import straight away instead, click on <UiElement>Sync now</UiElement>.
 :::
 
 The app also offers to link an account right after creating it, and from the connection in Settings.
