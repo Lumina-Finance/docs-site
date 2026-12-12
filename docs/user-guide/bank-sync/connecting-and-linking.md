@@ -60,8 +60,6 @@ Each imported transaction waits for [review](reviewing-transactions.md) before g
 The import starts shortly after the last account is linked, so every account linked in a row joins one import and uses a single request from the provider's [daily limit](sync-status-and-balances.md#when-accounts-sync). To import straight away instead, click on <UiElement>Sync now</UiElement>.
 :::
 
-The app also offers to link an account right after creating it, and from the connection in Settings.
-
 ### Choosing how far back to import {#choosing-where-history-starts}
 
 The import brings in every transaction from the chosen day up to today, and how far back the import can go depends on the [provider](providers.md).
