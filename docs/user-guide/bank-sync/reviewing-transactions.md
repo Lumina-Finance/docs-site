@@ -14,13 +14,9 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
   caption="The bank's details sit beside the form, and the form holds what goes into your ledger."
 />
 
-## Adding a new transaction
+## Approving a new transaction
 
-:::info[You can't add transactions manually once an account is linked]
-On a linked account, every transaction from its import's start date onward, future days included, comes from your bank and waits for review under <UiElement>Waiting for review</UiElement>. The app refuses [manually created transactions](connecting-and-linking.md#adding-your-own-transactions) on those days so that nothing is counted twice. Days before that date will still accept manually created transactions, and this restriction will be removed once [bank sync is disabled](connecting-and-linking.md#unlinking-an-account).
-:::
-
-To add a new transaction:
+To approve a new transaction:
 
 1. Select a new item under <UiElement>Waiting for review</UiElement>.
 2. Select the merchant and category as usual. If you have [import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) enabled, they may have been filled in automatically.
@@ -32,7 +28,7 @@ For a long list, <UiElement>Keep window open</UiElement> speeds things up by ope
 A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transaction) like any other, such as a supermarket trip with groceries and toiletries. Add it to your ledger first, then split it.
 :::
 
-### Adding many at once {#approve-all}
+### Approving many at once {#approve-all}
 
 <UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you changed your [import rules](../importing/import-rules.md) and want to reapply them, you can press <UiElement>Reapply updated rules</UiElement> to run all transactions pending review against your rules.
 

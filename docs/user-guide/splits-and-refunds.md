@@ -24,11 +24,7 @@ To split a transaction:
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
 
-Budgets and insights then count each part in its own category, but the account's balance will still stay the same, because the purchase is still one payment.
-
-Every part shares the transaction's merchant, and opening a part gives it its own notes and tags.
-
-If <UiElement>Split</UiElement> is greyed out, hovering over it or tapping it shows why. For example, a bank transaction waiting for review needs to be [added to your ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) before it can be split.
+Budgets and insights then count each part in its own category. Every part then shares the transaction's merchant, with each part having its own independent notes and tags.
 
 To turn the parts back into one transaction, open it, choose <UiElement>Remove split</UiElement> and save.
 
@@ -78,9 +74,3 @@ A refund counts like any money coming in, in its own category. When the refund s
 :::example[Example: returning part of an order]
 For example, an $89.49 order at Shopporium might buy a desk lamp and a bookshelf, filed under "Shopping". If the bookshelf goes back two days later, $34.50 will come back to the card under "Shopping", like the purchase. The month's shopping spending will drop by $34.50 right away, and once the $34.50 is linked, the purchase will show <UiElement>Partly refunded</UiElement> with $54.99 left to refund.
 :::
-
-## Splits and refunds together
-
-A refund links to one part of a split, not to the whole transaction, so the return joins the part it belongs to.
-
-A refund can't be split, and neither can a purchase with refunds linked to it, because each link joins one whole refund to one purchase or one part of it. To split a purchase that has refunds, please unlink the refunds first, split the purchase, then link each refund to its part.

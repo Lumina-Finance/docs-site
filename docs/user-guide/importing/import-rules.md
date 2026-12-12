@@ -39,23 +39,23 @@ To create a rule:
 Rules are checked from the top of the list down, so a transaction gets its merchant and category from the first matching rule that sets them. Tags work differently, and a transaction gets the tags from every rule that matches. To change the order, drag a rule by its handle.
 
 :::example[Example: two rules for one shop]
-For example, a rule called "Large Costco trips" might set the category "Home" for Costco purchases of $200.00 or more. A rule below it, "Costco", sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
+For example, a rule called "Large Costco trips" might set the category "Home" for Costco purchases of $200.00 or more. A rule below it, "Costco", sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both then get the merchant "Costco" from the second rule.
 :::
 
 ## When rules apply
 
 <UiElement>When rules apply</UiElement>, at the top of <UiPath>Settings → Import rules</UiPath>, has three options:
 
-- <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for review.
-- <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
-- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
+- <UiElement>Apply rules myself</UiElement>: Nothing is filled in automatically, and imports wait for review.
+- <UiElement>Apply rules automatically</UiElement>: Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
+- <UiElement>Apply rules and skip review</UiElement>: Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
 
 A change to a rule doesn't touch transactions already waiting for review. To run those transactions against your updated rules, press <UiElement>Reapply updated rules</UiElement> above the list.
 
 ## Auto-match {#matching-from-your-past-transactions}
 
-Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once your ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it. A transaction filled in by auto-match alone always waits for [review](../bank-sync/reviewing-transactions.md), because only a rule can let a transaction skip review.
-
-:::tip[Write a rule for shops you always file the same way]
-Rules always come before auto-match, so a rule makes sure that shop is filed the same way every time.
+:::info[Auto-fill only learns from imported bank transactions]
+To ensure prediction accuracy, auto-fill only learns from transactions that were imported via bank sync.
 :::
+
+Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once your ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it. 

@@ -26,19 +26,19 @@ If the last authenticator app or passkey is removed later, bank sync will pause 
 
 ## Connecting a provider {#adding-the-connection}
 
-Each provider hands out a credential on its own site, such as a setup token or an API key, and the app uses that credential to reach your bank accounts.
+Each provider hands out a credential on its own site, such as a setup token or an API key, and the app uses that credential to obtain data from the data provider.
 
-To connect a provider:
+Generally, to connect a provider:
 
-1. Get a credential from your provider, following [its steps on the Providers page](providers.md).
+1. Get an API key/token from your provider, following [its steps on the Providers page](providers.md).
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once connected, the app lists your bank accounts from that provider. With most providers, that one connection covers every bank added to the provider, and banks added later will show up on it too. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
+Once connected, the app lists your bank accounts from that provider. With most providers, that one connection covers every bank added to the provider, including any banks connected in the future.
 
 ## Linking an account {#linking-an-account}
 
-Currently, bank sync supports Checking, Savings, and Credit Card account types.
+Currently, bank sync supports <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement>, and <UiElement>Credit Card</UiElement> account types.
 
 <GuideClip
   name="link-account"
@@ -70,10 +70,10 @@ For example, a Visa card might already have transactions up to May 15, 2026. Whe
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}
 
-By default, linked accounts sync once a day at 6:00 PM in your local timezone. However, you can change this by editing the <UiElement>Daily sync time</UiElement> in <UiPath>Settings → Bank connections</UiPath>. A change to the time doesn't start a sync by itself.
+By default, linked accounts sync once a day at 6:00 PM in your local timezone. However, you can change this by editing the <UiElement>Daily sync time</UiElement> in <UiPath>Settings → Bank connections</UiPath>. Changes to <UiElement>Daily sync time</UiElement> will take effect at the next available opportunity.
 
-:::note[Bank sync may not sync at exactly the time specified]
-This is not an error and is expected behaviour. Certain data providers require us to space out requests to ensure that syncing stays reliable for everyone.
+:::note[Bank sync may sync slightly earlier or later than specified]
+This is an expected behaviour. Some data providers require us to space out requests to ensure that syncing stays reliable for everyone, so your daily sync may happen slightly earlier or later than the time you specified. If you must have your data ready by a specific time, we recommend setting the sync time 30 minutes early to ensure any new data will be available to you by the time you review them.
 :::
 
 ## While an account is linked {#while-an-account-is-linked}
@@ -82,9 +82,7 @@ A few things work differently once an account is linked, so that the same transa
 
 ### Adding transactions manually {#adding-your-own-transactions}
 
-A linked account refuses manually created transactions on any day from the import's start date onward, future days included, so those days are greyed out in the calendar. Only the days before the start date stay open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where your bank's record starts.
-
-There's no need to enter this morning's purchase or a payment that's on its way. Once your bank has the transaction, the transaction will show as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then wait for [review](reviewing-transactions.md).
+Once an account is linked, you will no longer be able to create transactiosn manually. All future transactions will come from your bank for [every day from its import's start date onward](connecting-and-linking.md#adding-your-own-transactions), future days included. The app refuses manually created transactions on those days so that nothing is counted twice. Days before that date will still accept manually created transactions, and this restriction will be removed once [bank sync is disabled](connecting-and-linking.md#unlinking-an-account).
 
 ### Changing bank transactions and accounts {#editing-moving-and-deleting-bank-transactions}
 
@@ -110,7 +108,7 @@ After an account syncs, its <UiElement>Bank link</UiElement> section shows your 
 
 Because the import starts on [the chosen day](#choosing-where-history-starts), your ledger's balance is missing whatever the account held before then. <UiElement>Record adjustment</UiElement> makes up the missing amount by adding one balance adjustment on the day before the import started, so the two balances match.
 
-Credit cards need one more check. Lumina Finance shows what's owed on a card as a negative balance, but some banks send it as a positive number. If your bank's balance has the wrong sign, please turn on <UiElement>Owed shown as positive</UiElement> next to the bank's balance, ideally before matching the card's balance.
+Credit cards need one more check. Lumina Finance shows what's owed on a card as a negative balance, but some banks send it as a positive number. If your bank's balance has the opposite sign, please turn on <UiElement>Owed shown as positive</UiElement> next to the bank's balance.
 
 :::example[Example: matching a checking account]
 For example, a checking account might be linked starting from Jul 1, 2026, with every imported transaction reviewed. If the bank says $2,480.15 and the ledger says $1,630.40, <UiElement>Record adjustment</UiElement> adds $849.75 on Jun 30, and the difference changes to <UiElement>None</UiElement>.
@@ -130,7 +128,7 @@ All connections sit under <UiPath>Settings → Bank connections</UiPath>, and op
 
 ### Unlinking an account {#unlinking-an-account}
 
-To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on the account will accept manually created transactions again.
+To stop an account from syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. 
 
 To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section, and transactions already in the account won't come in a second time.
 
@@ -138,6 +136,6 @@ To start syncing again later, choose <UiElement>Reconnect bank account</UiElemen
 
 To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it will be unlinked but will still keep its transactions, and connecting again later will need a new credential.
 
-:::danger[Remove access at your provider too]
-After disconnecting, please also remove Lumina Finance's access on your provider's site, so your provider stops sharing your bank data.
+:::danger[Bank connections at the data provider is not automatically unlinked]
+If you wish to completely stop data from being exported from your bank, in addition to removing the connection in Lumina Finance, you must also remove the actual bank connection at your chosen data provider. Please consult the relevant documentation at the data provider for details.
 :::
