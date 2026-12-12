@@ -16,9 +16,11 @@ Once two-factor sign-in is on, bank sync takes two steps to set up. First you co
 
 ## Two-factor sign-in {#two-factor-sign-in}
 
-Because a bank connection can read your bank accounts, it needs more than a password to protect it. So before you connect a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. If you only sign in with single sign-on, you don't need either.
+Because a bank connection can read your bank accounts, it needs more than a password to protect it.
 
-:::warning[Bank sync pauses without two-factor sign-in]
+:::warning[Bank sync needs two-factor sign-in]
+Before you connect a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need either if you only sign in with single sign-on.
+
 If you later remove your last authenticator app or passkey, bank sync pauses until you add one back. Nothing it already brought in is lost, though.
 :::
 
