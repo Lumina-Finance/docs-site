@@ -30,7 +30,7 @@ A purchase that spans several categories goes into your ledger first, and can th
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. Since [import rules](../importing/import-rules.md) fill in most of those details, it's worth choosing <UiElement>Reapply updated rules</UiElement> first after a change to the rules, so the waiting items get filled in again with the new rules before they're added.
+<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. After a change to your [import rules](../importing/import-rules.md), <UiElement>Reapply updated rules</UiElement> fills the waiting items in again with the new rules before they're added.
 
 :::warning[An account stops syncing at 100 waiting items]
 If 100 new items pile up in one account, that account stops syncing, and syncing starts again by itself once 50 or fewer are left.
