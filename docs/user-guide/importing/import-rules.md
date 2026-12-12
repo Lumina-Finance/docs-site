@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Fill in the merchant, category and tags of new transactions with rules you write once, and let auto-match handle the rest.
 ---
 
-Import rules fill in a transaction's merchant, category and tags as it comes in, so there's no need to pick "Costco" and "Groceries" every time. They work on both imported files and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how similar transactions were filed.
+Import rules fill in a transaction's merchant, category and tags as it comes in, so there's no need to pick "Costco" and "Groceries" every time. They work on both imported files and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how your similar transactions were filed.
 
 <GuideFlow
   steps={[
@@ -48,15 +48,13 @@ For example, a rule called "Large Costco trips" might set the category "Home" fo
 
 - <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for review.
 - <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
-- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to the ledger if the rules gave it a merchant and a category.
+- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
 
 Whichever option is set, a change to a rule leaves transactions already waiting for review as they were, but <UiElement>Reapply updated rules</UiElement> above those transactions fills them in again with the new rule.
 
 ## Auto-match {#matching-from-your-past-transactions}
 
-Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once the ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it.
-
-A rule can also let a transaction skip review, but a transaction filled in only by auto-match always waits for review.
+Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once your ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it. Only a rule can let a transaction skip [review](../bank-sync/reviewing-transactions.md), though, so a transaction filled in by auto-match alone always waits there.
 
 :::tip[Write a rule for shops always filed the same way]
 Rules always come first, so for a shop that should be filed the same way every time, a rule makes sure of it.

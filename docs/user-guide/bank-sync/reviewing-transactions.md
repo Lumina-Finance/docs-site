@@ -4,19 +4,19 @@ sidebar_position: 2
 description: Add or dismiss what your bank sends, and decide what to do when the bank changes a transaction.
 ---
 
-New transactions from the bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page, and they don't count toward any balance until they're added to the ledger. Most of what waits there is new, but a few items are changes the bank made to transactions already in the ledger.
+New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page, and they don't count toward any balance until they're added to your ledger. Most of what waits there is new, but a few items are changes your bank made to transactions already in your ledger.
 
 <GuideShot
   name="bank-review"
   width={2200}
   height={1322}
   alt="The Review bank item window over the transactions list, with the bank's details beside the form"
-  caption="The bank's details sit beside the form, and the form holds what goes into the ledger."
+  caption="The bank's details sit beside the form, and the form holds what goes into your ledger."
 />
 
 ## Adding a new transaction
 
-Each new item opens in a window with the bank's details beside the form.
+Each new item goes into your ledger once its details look right.
 
 To add a new transaction:
 
@@ -24,9 +24,7 @@ To add a new transaction:
 2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
-To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as the current item is added or dismissed.
-
-To split a purchase across categories, add it to the ledger first, then [split it](../splits-and-refunds.md#splitting-a-transaction).
+For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed. A purchase that spans several categories goes into your ledger first, and can then be [split](../splits-and-refunds.md#splitting-a-transaction).
 
 ### Adding many at once {#approve-all}
 
@@ -38,16 +36,16 @@ If 100 new items pile up in one account, that account stops syncing, and syncing
 
 ### Dismissing a transaction
 
-<UiElement>Dismiss</UiElement> keeps an item out of the ledger, and the item will still stay dismissed even if the bank sends the same transaction again.
+<UiElement>Dismiss</UiElement> keeps an item out of your ledger, and the item will still stay dismissed even if your bank sends the same transaction again.
 
 ## When the bank changes a transaction {#corrections}
 
-Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the ledger will still keep its version unless the bank's change is accepted.
+Banks sometimes change or remove a transaction after it's in your ledger. When that happens, an item waits for review with your version next to the bank's, and your ledger will still keep your version unless the bank's change is accepted.
 
 ## Pending transactions
 
-Transactions the bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles a pending transaction, the transaction moves to <UiElement>Waiting for review</UiElement> with the other new items.
+Transactions your bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once your bank settles a pending transaction, the transaction moves to <UiElement>Waiting for review</UiElement> with the other new items.
 
-## Bank transactions in the ledger
+## Bank transactions in your ledger
 
-Transactions from the bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting bank transactions](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.
+Transactions from your bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting bank transactions](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.

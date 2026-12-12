@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Connect a provider, link each account to its bank account, choose how far back to import, and set when accounts sync.
 ---
 
-Once two-factor sign-in is on, bank sync takes two steps to set up. First, connect the provider in Settings so the app can see the bank accounts there, then link each account to its bank account. Only linked accounts sync, since a connection alone imports no transactions.
+Once two-factor sign-in is on, bank sync takes two steps to set up. First, connect your provider in Settings so the app can see your bank accounts there, then link each of your accounts to its bank account. Only linked accounts sync, since a connection alone imports no transactions.
 
 <GuideSteps
   steps={[
@@ -21,20 +21,20 @@ Because a bank connection can read bank accounts, it needs more than a password 
 :::warning[Bank sync needs two-factor sign-in]
 Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced will still stay in the ledger.
+If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced will still stay in your ledger.
 :::
 
 ## Connecting a provider {#adding-the-connection}
 
-To connect, the app needs a credential from the provider's site, such as a setup token or an API key.
+Each provider hands out a credential on its own site, such as a setup token or an API key, and the app uses that credential to reach your bank accounts.
 
 To connect a provider:
 
-1. Get a credential from the provider, following [its steps on the Providers page](providers.md).
-2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick the provider.
+1. Get a credential from your provider, following [its steps on the Providers page](providers.md).
+2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once connected, the app lists the bank accounts the provider shares. With most providers, that one connection covers every bank added there, even banks added later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
+Once connected, the app lists the bank accounts your provider shares. With most providers, that one connection covers every bank added there, even banks added later. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, though, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
 
 ## Linking an account {#linking-an-account}
 
@@ -54,7 +54,7 @@ To link an account with a bank sync provider:
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
-Each imported transaction waits for [review](reviewing-transactions.md) before going into the ledger.
+Each imported transaction waits for [review](reviewing-transactions.md) before going into your ledger.
 
 :::tip[Link several accounts in a row to import them together]
 The import starts shortly after the last account is linked, so every account linked in a row joins one import and uses a single request from the provider's [daily limit](sync-status-and-balances.md#when-accounts-sync). To import straight away instead, click on <UiElement>Sync now</UiElement>.
@@ -62,7 +62,7 @@ The import starts shortly after the last account is linked, so every account lin
 
 ### Choosing how far back to import {#choosing-where-history-starts}
 
-The import brings in every transaction from the chosen day up to today, and how far back the import can go depends on the [provider](providers.md). If the account already has transactions, <UiElement>After the latest transaction</UiElement> starts the import the day after the newest existing transaction, so the same transaction never comes in twice. An earlier day works as well, and any duplicates it brings in can be [dismissed](reviewing-transactions.md#dismissing-a-transaction) in review.
+The import brings in every transaction from the chosen day up to today, and how far back it can go depends on your [provider](providers.md). If the account already has transactions, <UiElement>After the latest transaction</UiElement> is the easy choice, since the import then starts the day after your newest existing transaction and nothing comes in twice. An earlier day is fine too, and any duplicates from those overlapping days can be [dismissed](reviewing-transactions.md#dismissing-a-transaction) in review.
 
 :::example[Example: linking a card with existing transactions]
 For example, a Visa card might already have transactions up to May 15, 2026. When the card is linked with <UiElement>After the latest transaction</UiElement>, the import starts on May 16.

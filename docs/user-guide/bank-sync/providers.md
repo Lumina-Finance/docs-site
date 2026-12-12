@@ -4,7 +4,7 @@ sidebar_position: 5
 description: What to set up with each bank sync provider, and what to paste into the app to connect it.
 ---
 
-A provider connects to banks and shares their transactions with the apps it's allowed to. Because the bank sign-in happens through the provider, Lumina Finance never sees the bank login.
+A provider connects to your banks and shares their transactions with apps that have your permission. Because the sign-in to your banks happens through the provider, Lumina Finance never sees your bank login.
 
 <GuideCards
   cards={[
@@ -16,7 +16,7 @@ A provider connects to banks and shares their transactions with the apps it's al
   ]}
 />
 
-Each card shows the most history its provider allows, though some banks keep less than that. Once a provider is connected, [link the accounts](connecting-and-linking.md#linking-an-account).
+Each card shows the most history its provider allows, though some banks keep less than that. Once a provider is connected, the next step is to [link your accounts](connecting-and-linking.md#linking-an-account).
 
 ## SimpleFIN {#simplefin}
 
@@ -24,7 +24,7 @@ SimpleFIN connects through a setup token from SimpleFIN Bridge.
 
 To connect SimpleFIN:
 
-1. Add the banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
+1. Add your banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
 Banks added on SimpleFIN Bridge later show up on the same connection.
@@ -39,7 +39,7 @@ Lunch Flow connects through an API key.
 
 To connect Lunch Flow:
 
-1. Connect the banks in Lunch Flow, then add an API destination there to get an API key. Lunch Flow's help explains how.
+1. Connect your banks in Lunch Flow, then add an API destination there to get an API key. Lunch Flow's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Lunch Flow</UiElement> and paste the whole key.
 
 Banks connected in Lunch Flow later show up on the same connection.
@@ -50,7 +50,7 @@ Akahu connects through two tokens from a personal app.
 
 To connect Akahu:
 
-1. Create a personal app on my.akahu.nz and connect the banks to it. Akahu's help explains how.
+1. Create a personal app on my.akahu.nz and connect your banks to it. Akahu's help explains how.
 2. Copy the personal app's app ID token and user access token.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Akahu</UiElement> and paste both tokens.
 
@@ -62,7 +62,7 @@ Pluggy calls each connected bank an item, and each item has its own ID.
 
 To connect Pluggy:
 
-1. Create an application on pluggy.ai and connect the banks to it. Pluggy's help explains how.
+1. Create an application on pluggy.ai and connect your banks to it. Pluggy's help explains how.
 2. Copy the application's client ID and client secret, and the item ID of each bank to sync.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick <UiElement>Pluggy</UiElement>.
 4. Paste the client ID and client secret, then the item IDs separated by commas.
@@ -71,7 +71,11 @@ A connection only covers the item IDs it was given, so for a bank connected to t
 
 ## Enable Banking {#enable-banking}
 
-Each Enable Banking connection covers one bank, and the sign-in happens at the bank itself.
+Each Enable Banking connection covers one bank, and the sign-in happens at your bank itself.
+
+:::warning[Link your accounts right after signing in]
+Many banks only share older history for about an hour after the sign-in, so it's best to link your accounts as soon as the connection is made.
+:::
 
 To connect Enable Banking:
 
@@ -81,10 +85,6 @@ To connect Enable Banking:
 4. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick <UiElement>Enable Banking</UiElement>.
 5. Paste the application ID and the private key, or drop the `.pem` file onto the key's field.
 6. Enter the bank's country as a two-letter code, such as FI or DE, and the bank's name as Enable Banking lists it.
-7. Choose <UiElement>Go to your bank</UiElement>, sign in and share the accounts.
+7. Choose <UiElement>Go to your bank</UiElement>, sign in and share your accounts.
 
-Since each connection covers one bank, please add a new connection for each other bank.
-
-:::warning[Link the accounts right after signing in]
-Many banks only share older history for about an hour after the sign-in.
-:::
+Since each connection covers one bank, please add a new connection for each of your other banks.
