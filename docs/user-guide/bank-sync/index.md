@@ -12,8 +12,6 @@ description: Sync transactions from your bank automatically, and review each one
 
 Bank sync brings your bank transactions into Lumina Finance automatically, so you don't have to type them in or import a file. It works through a provider, a service that connects to your bank and shares your transactions with Lumina Finance.
 
-## Providers
-
 You can sync your banks through any of these providers:
 
 - [SimpleFIN](providers.md#simplefin)
@@ -22,15 +20,11 @@ You can sync your banks through any of these providers:
 - [Pluggy](providers.md#pluggy), for Brazilian banks
 - [Enable Banking](providers.md#enable-banking), for European banks
 
-## What you need
-
 Before you start, please make sure you have:
 
 - An account with a provider, with your banks added there.
 - A personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> account in Lumina Finance for each bank account you want to sync.
 - An authenticator app or a passkey on your Lumina Finance account, for [two-factor sign-in](connecting-and-linking.md#two-factor-sign-in).
-
-## Getting started
 
 Once you have those, getting your first account syncing takes four steps:
 
