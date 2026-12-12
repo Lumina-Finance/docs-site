@@ -22,9 +22,9 @@ If you later remove your last authenticator app or passkey, bank sync pauses unt
 
 ## Connecting a provider {#adding-the-connection}
 
-1. Please get a credential from your provider. [Providers](providers.md) shows what to get from each one.
+1. Please get a credential from your provider, following [its steps on the Providers page](providers.md).
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
-3. Paste the credential and choose <UiElement>Connect</UiElement>. You can give the connection a nickname first, such as "Family banks".
+3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
 Once you're connected, the app lists the bank accounts your provider shares. With most providers, that one connection covers every bank you add there, even ones you add later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
 
@@ -72,4 +72,4 @@ You'll find all your connections under <UiPath>Settings → Bank connections</Ui
   caption="A connection's details. Each bank account on the right shows the account it's linked to."
 />
 
-To change a connection's nickname, choose <UiElement>Rename</UiElement>. To stop using a connection, see [Disconnecting a connection](linked-accounts.md#disconnecting-a-connection).
+If you stop using a connection, you can [disconnect it](linked-accounts.md#disconnecting-a-connection) from the same place.

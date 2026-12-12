@@ -22,7 +22,7 @@ Every account on a connection shares that connection's daily limit on requests t
 
 ## When syncing stops {#when-syncing-stops}
 
-Each of these three statuses means the account can't sync until you do something, so you'll also get an email when one of them starts.
+Each of these three statuses means the account can't sync until you do something, and you'll also get an email when one of them starts.
 
 ### Needs bank sign-in {#needs-bank-sign-in}
 
@@ -60,4 +60,4 @@ Lumina Finance shows what you owe on a credit card as a negative balance, but so
 
 ## History reminders {#history-reminders}
 
-If your provider sends less history than you asked for, a reminder in the <UiElement>Bank link</UiElement> section shows the day the history actually starts. That's usually as far back as the bank goes, so you can close the reminder with ✕ once you've seen it.
+If your provider sends less history than you asked for, a reminder in the <UiElement>Bank link</UiElement> section shows the day the history actually starts, usually because that's as far back as the bank goes.

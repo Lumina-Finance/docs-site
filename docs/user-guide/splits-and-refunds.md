@@ -58,7 +58,7 @@ A refund from your bank or from an imported file is already in your ledger, so i
 />
 
 1. Please open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
-2. Pick the matching transaction and choose <UiElement>Link</UiElement>. The likeliest matches are at the top.
+2. Pick the matching transaction and choose <UiElement>Link</UiElement>.
 3. Choose <UiElement>Save</UiElement>.
 
 To undo a link, open either transaction, choose the unlink icon next to the other one, and save.

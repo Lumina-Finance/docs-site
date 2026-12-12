@@ -11,7 +11,7 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
   width={2200}
   height={1322}
   alt="The Review bank item window over the transactions list, with the bank's details beside the form"
-  caption="The review window. The bank's details are on the side, and the form is what goes into your ledger."
+  caption="The bank's details sit beside the form, and the form holds what goes into your ledger."
 />
 
 ## Adding a new transaction
@@ -22,7 +22,7 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
 
 To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as you finish one.
 
-To split a purchase across categories, add it to your ledger first, then split it as [Splitting a transaction](../splits-and-refunds.md#splitting-a-transaction) shows.
+To split a purchase across categories, add it to your ledger first, then [split it](../splits-and-refunds.md#splitting-a-transaction).
 
 ### Adding many at once {#approve-all}
 

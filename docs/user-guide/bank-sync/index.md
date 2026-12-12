@@ -33,13 +33,11 @@ Bank sync works with these providers:
 - [Pluggy](providers.md#pluggy), for Brazilian banks
 - [Enable Banking](providers.md#enable-banking), for European banks
 
-They're all still marked <UiElement>Beta</UiElement> in the app while we keep improving them.
-
 ## What you need
 
 - An account with a provider, with your banks added there.
 - A personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> account in Lumina Finance for each bank account you want to sync.
-- An authenticator app or a passkey on your Lumina Finance account. See [Two-factor sign-in](connecting-and-linking.md#two-factor-sign-in).
+- An authenticator app or a passkey on your Lumina Finance account, for [two-factor sign-in](connecting-and-linking.md#two-factor-sign-in).
 ## Getting started
 
 1. Please [connect your provider](connecting-and-linking.md#adding-the-connection) under <UiPath>Settings → Bank connections</UiPath>.
@@ -49,4 +47,4 @@ They're all still marked <UiElement>Beta</UiElement> in the app while we keep im
 
 ## Your bank keeps the record
 
-Lumina Finance doesn't try to match bank transactions to ones you entered yourself. Instead, from the day a linked account's import starts, its transactions come from the bank, and you can't add your own for those days. [Linked accounts](linked-accounts.md) explains what this means day to day.
+Lumina Finance doesn't try to match bank transactions to ones you entered yourself. Instead, from the day a linked account's import starts, its transactions come from the bank, so you can't [add your own](linked-accounts.md#adding-your-own-transactions) for those days.

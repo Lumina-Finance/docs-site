@@ -4,7 +4,7 @@ sidebar_position: 5
 description: What to set up with each bank sync provider, and what to paste into the app to connect it.
 ---
 
-A provider connects to your banks and shares your transactions with apps you allow. Because you sign in to your banks through the provider, Lumina Finance never sees your bank login. Each section on this page covers one provider, with how to set it up and what to paste into the app. They're all still marked <UiElement>Beta</UiElement> in the app while we keep improving them.
+A provider connects to your banks and shares your transactions with apps you allow. Because you sign in to your banks through the provider, Lumina Finance never sees your bank login.
 
 <GuideCards
   cards={[
@@ -16,7 +16,7 @@ A provider connects to your banks and shares your transactions with apps you all
   ]}
 />
 
-These are the most each provider allows, and some banks keep less history than that. Once you've connected a provider, [link your accounts](connecting-and-linking.md#linking-an-account).
+Each card shows the most history its provider allows, though some banks keep less than that. Once you've connected a provider, [link your accounts](connecting-and-linking.md#linking-an-account).
 
 ## SimpleFIN {#simplefin}
 
