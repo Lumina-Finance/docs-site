@@ -192,19 +192,19 @@ hides overflow */
   --tree-gap: 0.25rem; /* The space above each item but the first */
   --tree-stop: 0.2rem;
 }
-/* The line runs down the middle of the second letter of the parent's label, and the items' text starts
---tree-space to its right. A stylesheet can't measure a letter, so --tree-offset holds where that letter's
-middle sits after the label's first letter. Each list sets its own, so a deeper list never inherits its
-parent's. The default fits a capital then a lowercase letter, as in "Bank sync". A category whose first two
-letters sit elsewhere gets a class through className in its _category_.json and its own offset here,
-measured in the browser */
+/* The line's right edge meets the right edge of the first letter of the parent's label, and the items' text
+starts --tree-space to its right. A stylesheet can't measure a letter, so --tree-offset holds where the
+line's middle sits after the label's start. Each list sets its own, so a deeper list never inherits its
+parent's. The default fits a wide capital, as in "Bank sync". A category whose first letter is narrower or
+wider gets a class through className in its _category_.json and its own offset here, measured in the
+browser */
 .theme-doc-sidebar-menu .menu__list {
-  --tree-offset: 0.803rem;
+  --tree-offset: 0.482rem;
   --tree-x: calc(var(--tree-pad) + var(--tree-offset));
   --tree-indent: calc(var(--tree-offset) + var(--tree-space));
   padding-inline: var(--tree-indent) 0;
 }
-.theme-doc-sidebar-menu .sidebar-importing > .menu__list { --tree-offset: 0.629rem; }
+.theme-doc-sidebar-menu .sidebar-importing > .menu__list { --tree-offset: 0.126rem; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item,
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:last-child > :is(.menu__link, .menu__list-item-collapsible) { position: relative; }
 .theme-doc-sidebar-menu .menu__list > .menu__list-item:not(:last-child)::before,
