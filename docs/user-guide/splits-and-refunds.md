@@ -43,7 +43,7 @@ When money comes back for a purchase, linking the refund to that purchase keeps 
 To add a refund that isn't in your ledger yet:
 
 1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
-2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
+2. Enter the refund's amount and date as usual. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
 3. Choose <UiElement>Save</UiElement>.
 
 :::tip[On a linked account, link the bank's refund instead]
@@ -74,7 +74,7 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 A refund counts like any money coming in, in its own category. When the refund shares the purchase's category, it lowers that category's spending as soon as it's in your ledger. The link itself will still leave every balance, budget and insight as it was, and only adds the refund to the purchase's record.
 
 :::example[Example: returning part of an order]
-For example, an $89.49 order at Shopporium might buy a desk lamp and a bookshelf, filed under "Shopping". Two days later the bookshelf goes back, and $34.50 comes back to the card, also under "Shopping". The month's shopping spending will drop by $34.50 right away, and once the $34.50 is linked, the purchase will show <UiElement>Partly refunded</UiElement> with $54.99 left to refund.
+For example, an $89.49 order at Shopporium might buy a desk lamp and a bookshelf, filed under "Shopping". If the bookshelf goes back two days later, $34.50 will come back to the card, also under "Shopping". The month's shopping spending will drop by $34.50 right away, and once the $34.50 is linked, the purchase will show <UiElement>Partly refunded</UiElement> with $54.99 left to refund.
 :::
 
 ## Splits and refunds together
