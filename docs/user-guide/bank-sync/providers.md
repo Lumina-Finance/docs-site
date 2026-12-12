@@ -10,7 +10,7 @@ A provider connects to your banks and shares their transactions with apps that h
 
 To connect SimpleFIN:
 
-1. Add your banks on SimpleFIN Bridge and create a setup token. SimpleFIN Bridge's help explains how.
+1. Add your banks on SimpleFIN Bridge and create a setup token.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
 Banks added on SimpleFIN Bridge later show up on the same connection. SimpleFIN imports up to 12 months of history.
@@ -23,7 +23,7 @@ A setup token only works once, so an older token won't connect.
 
 To connect Lunch Flow:
 
-1. Connect your banks in Lunch Flow, then add an API destination to get an API key. Lunch Flow's help explains how.
+1. Connect your banks in Lunch Flow, then add an API destination to get an API key.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Lunch Flow</UiElement> and paste the whole key.
 
 Banks connected in Lunch Flow later show up on the same connection. Lunch Flow imports up to 3 months of history.
@@ -32,7 +32,7 @@ Banks connected in Lunch Flow later show up on the same connection. Lunch Flow i
 
 To connect Akahu:
 
-1. Create a personal app on my.akahu.nz and connect your banks to it. Akahu's help explains how.
+1. Create a personal app on my.akahu.nz and connect your banks to it.
 2. Copy the personal app's app ID token and user access token.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Akahu</UiElement> and paste both tokens.
 
@@ -44,7 +44,7 @@ Pluggy connects to Brazilian banks and imports up to 12 months of history. Plugg
 
 To connect Pluggy:
 
-1. Create an application on pluggy.ai and connect your banks to it. Pluggy's help explains how.
+1. Create an application on pluggy.ai and connect your banks to it.
 2. Copy the application's client ID and client secret, and the item ID of each bank to sync.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick <UiElement>Pluggy</UiElement>.
 4. Paste the client ID and client secret, then the item IDs separated by commas.
@@ -61,7 +61,7 @@ Many banks only share older history for a short time after the sign-in, so linki
 
 To connect Enable Banking:
 
-1. Register a production application with Enable Banking and download its private key as a `.pem` file. Enable Banking's help explains how.
+1. Register a production application with Enable Banking and download its private key as a `.pem` file.
 2. Add the address shown in the app's connection dialogue to the application's redirect URLs. The bank sends the browser back to that address after the sign-in.
 3. In Enable Banking, link the accounts that should sync to the application. While the application is in restricted mode, it can only reach those accounts.
 4. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick <UiElement>Enable Banking</UiElement>.
