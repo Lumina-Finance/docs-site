@@ -4,19 +4,7 @@ sidebar_position: 5
 description: What to set up with each bank sync provider, and what to paste into the app to connect it.
 ---
 
-A provider connects to your banks and shares their transactions with apps that have your permission. Because the sign-in to your banks happens through the provider, Lumina Finance never sees your bank login.
-
-<GuideCards
-  cards={[
-    {title: 'SimpleFIN', to: '#simplefin', note: 'A setup token. Up to 12 months of history.'},
-    {title: 'Lunch Flow', to: '#lunch-flow', note: 'An API key. Up to 3 months of history.'},
-    {title: 'Akahu', to: '#akahu', note: 'Two tokens from a personal app. Up to 24 months of history.'},
-    {title: 'Pluggy', to: '#pluggy', note: 'Brazilian banks. Two keys and an ID for each bank. Up to 12 months of history.'},
-    {title: 'Enable Banking', to: '#enable-banking', note: 'European banks, one per connection. Up to 24 months of history.'},
-  ]}
-/>
-
-Each card shows the most history its provider allows, but some banks keep less than that. Once a provider is connected, the next step is to [link your accounts](connecting-and-linking.md#linking-an-account).
+A provider connects to your banks and shares their transactions with apps that have your permission. Because the sign-in to your banks happens through the provider, Lumina Finance never sees your bank login. Each provider can import a different amount of history, but some banks keep less than the provider's limit. Once a provider is connected, the next step is to [link your accounts](connecting-and-linking.md#linking-an-account).
 
 ## SimpleFIN {#simplefin}
 
@@ -25,7 +13,7 @@ To connect SimpleFIN:
 1. Add your banks on SimpleFIN Bridge and create a setup token. SimpleFIN Bridge's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
-Banks added on SimpleFIN Bridge later show up on the same connection.
+Banks added on SimpleFIN Bridge later show up on the same connection. SimpleFIN imports up to 12 months of history.
 
 :::info[Create the token right before pasting it]
 A setup token only works once, so an older token won't connect.
@@ -38,7 +26,7 @@ To connect Lunch Flow:
 1. Connect your banks in Lunch Flow, then add an API destination to get an API key. Lunch Flow's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Lunch Flow</UiElement> and paste the whole key.
 
-Banks connected in Lunch Flow later show up on the same connection.
+Banks connected in Lunch Flow later show up on the same connection. Lunch Flow imports up to 3 months of history.
 
 ## Akahu {#akahu}
 
@@ -48,11 +36,11 @@ To connect Akahu:
 2. Copy the personal app's app ID token and user access token.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Akahu</UiElement> and paste both tokens.
 
-Banks connected to the personal app later show up on the same connection.
+Banks connected to the personal app later show up on the same connection. Akahu imports up to 24 months of history.
 
 ## Pluggy {#pluggy}
 
-Pluggy calls each connected bank an item, and each item has its own ID.
+Pluggy connects to Brazilian banks and imports up to 12 months of history. Pluggy calls each connected bank an item, and each item has its own ID.
 
 To connect Pluggy:
 
@@ -65,7 +53,7 @@ A connection only covers the item IDs it was given, so for a bank connected to t
 
 ## Enable Banking {#enable-banking}
 
-Each Enable Banking connection covers one bank, and the sign-in happens at your bank itself.
+Enable Banking connects to European banks and imports up to 24 months of history. Each connection covers one bank, and the sign-in happens at your bank itself.
 
 :::warning[Link your accounts right after signing in]
 Many banks only share older history for a short time after the sign-in, so linking your accounts as soon as the connection is made brings in the most history.
