@@ -44,7 +44,7 @@ If you enter transactions yourself, add the refund from the purchase:
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
 3. Choose <UiElement>Save</UiElement>.
 
-:::note[Refunds on a linked account come from the bank]
+:::note[On a linked account, link the bank's refund instead]
 On an account [linked to your bank](bank-sync/index.md), the refund comes in with your other bank transactions, so please [link it](#linking-a-refund) once you've added it to your ledger.
 :::
 
