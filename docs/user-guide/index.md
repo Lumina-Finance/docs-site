@@ -2,7 +2,7 @@
 title: User guide
 hide_title: true
 sidebar_position: 1
-description: Step-by-step help with the parts of Lumina Finance that need some setting up.
+description: Get more out of Lumina Finance, one feature at a time.
 ---
 
 <GuideBanner
@@ -11,6 +11,6 @@ description: Step-by-step help with the parts of Lumina Finance that need some s
   subtitle="Get more out of Lumina Finance, one feature at a time."
 />
 
-Most of Lumina Finance explains itself on screen. These guides cover the rest: features you set up once, and the ones that work differently from what you might expect.
+Most of Lumina Finance is easy to pick up as you go. These guides are for the parts that take a little setting up, or that work a bit differently than you might expect, so you can get the most out of them.
 
 <GuideSections />

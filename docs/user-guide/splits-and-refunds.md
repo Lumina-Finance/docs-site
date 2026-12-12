@@ -1,7 +1,7 @@
 ---
 title: Splits and refunds
 sidebar_position: 4
-description: Divide one transaction across several categories, and link a refund to the purchase it paid back.
+description: Split one purchase across categories, and link a refund to the purchase it came from.
 ---
 
 Some purchases don't fit in one category, and some money comes back later. A split divides one transaction into parts, each with its own category. A refund link ties money you got back to the purchase it came from, so you can see how much of that purchase is still unrefunded.
