@@ -4,6 +4,7 @@
   margin: 1.5rem 0 2.25rem;
 }
 
+/* Clips share this frame, so only a screenshot's button, .enlargeable, shows the zoom cursor */
 .frame {
   display: block;
   width: 100%;
@@ -12,6 +13,9 @@
   border: 1px solid var(--docs-border);
   border-radius: 0.75rem;
   background: var(--ifm-background-surface-color);
+}
+
+.enlargeable {
   cursor: zoom-in;
 }
 
@@ -20,27 +24,104 @@
   outline-offset: 3px;
 }
 
-/* The full-size screenshot, over a dimmed page. A click anywhere closes it */
+/* The full-size screenshot, over a dimmed page. It grows in when opened and shrinks away when
+closed, and a click anywhere, the ✕ button or Escape closes it */
 .dialogue {
   max-width: 96vw;
   max-height: 94vh;
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
   border: 1px solid var(--docs-border);
   border-radius: 0.75rem;
   background: var(--ifm-background-surface-color);
   cursor: zoom-out;
 }
 
-.dialogue::backdrop {
+.dialogue[open] {
+  animation: shot-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dialogue[open]::backdrop {
   background: rgb(0 0 0 / 0.72);
+  animation: backdrop-in 220ms ease-out;
+}
+
+.dialogue.closing {
+  animation: shot-out 160ms ease-in forwards;
+}
+
+.dialogue.closing::backdrop {
+  animation: backdrop-out 160ms ease-in forwards;
 }
 
 .enlarged {
   display: block;
-  width: min(2200px, 96vw);
-  max-width: none;
+  width: auto;
+  max-width: 96vw;
   height: auto;
+  max-height: 94vh;
+  border-radius: 0.75rem;
+}
+
+/* Sits on the screenshot's top right corner, so it stays in reach at any screen size */
+.dismiss {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(20 18 16 / 0.72);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 150ms ease;
+}
+
+.dismiss:hover {
+  background: rgb(20 18 16 / 0.9);
+}
+
+.dismiss:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+@keyframes shot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes shot-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogue[open],
+  .dialogue[open]::backdrop {
+    animation: none;
+  }
 }
 
 .image {
