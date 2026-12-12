@@ -1,13 +1,13 @@
 ---
 title: Bank sync
 hide_title: true
-description: Bring your bank transactions into Lumina Finance automatically through a provider, and check each one before it counts.
+description: Bring your bank's transactions into Lumina Finance automatically, and look over each one before it's added.
 ---
 
 <GuideBanner
   eyebrow="User guide"
   title="Bank sync"
-  subtitle="Bring in your bank transactions automatically, and check each one before it counts."
+  subtitle="Your bank's transactions come in on their own, and you look over each one before it's added."
 />
 
 Bank sync brings your bank transactions into Lumina Finance, so you don't have to type them in or import a file. It works through a provider, a service that connects to your bank and shares your transactions with apps you allow. You connect the provider once, link each account to its bank account, and the app checks for new transactions every day.
