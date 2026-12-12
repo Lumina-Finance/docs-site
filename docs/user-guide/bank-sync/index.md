@@ -25,7 +25,7 @@ New transactions don't change your balances until you review them and add them t
 
 ## Providers
 
-Bank sync works with these providers, and each one links to its setup steps:
+Bank sync works with these providers:
 
 - [SimpleFIN](providers.md#simplefin)
 - [Lunch Flow](providers.md#lunch-flow)
