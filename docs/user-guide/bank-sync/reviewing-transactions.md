@@ -17,7 +17,7 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
 ## Adding a new transaction
 
 1. Please select a new item under <UiElement>Waiting for review</UiElement>.
-2. Check the merchant and the category. Your [import rules](../importing/import-rules.md) or auto-match may have filled them in already.
+2. Check the merchant and the category. Your [import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
 To get through a long list faster, turn on <UiElement>Keep window open</UiElement>. The next item opens as soon as you finish one.
@@ -26,7 +26,7 @@ To split a purchase across categories, add it to your ledger first, then split i
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you've just changed your import rules, choose <UiElement>Reapply updated rules</UiElement> first to fill in the waiting items again.
+<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you've just changed your [import rules](../importing/import-rules.md), choose <UiElement>Reapply updated rules</UiElement> first to fill in the waiting items again.
 
 ### Dismissing a transaction
 

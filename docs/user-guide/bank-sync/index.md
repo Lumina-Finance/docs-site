@@ -21,7 +21,7 @@ Bank sync brings your bank transactions into Lumina Finance, so you don't have t
   ]}
 />
 
-New transactions don't change your balances until you review them and add them to your ledger. [Import rules](../importing/import-rules.md) and auto-match fill in the merchant and category for you. If you like, transactions your rules fill in completely can skip review.
+New transactions don't change your balances until you review them and add them to your ledger. [Import rules](../importing/import-rules.md) and [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) fill in the merchant and category for you. If you like, transactions your rules fill in completely can [skip review](../importing/import-rules.md#when-rules-apply).
 
 ## Providers
 
