@@ -70,7 +70,7 @@ For example, a Visa card might already have transactions up to May 15, 2026. Whe
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}
 
-Linked accounts sync once a day, starting within 30 minutes of the <UiElement>Daily sync time</UiElement>. It's 6:00 PM by default, in the profile's timezone, and the setting sits at the top of <UiPath>Settings → Bank connections</UiPath>. A change to the time doesn't start a sync.
+Linked accounts sync once a day, around the <UiElement>Daily sync time</UiElement> rather than right on it. It's 6:00 PM by default, in your profile's timezone, and the setting sits at the top of <UiPath>Settings → Bank connections</UiPath>. A change to the time doesn't start a sync.
 
 ## Managing connections
 
