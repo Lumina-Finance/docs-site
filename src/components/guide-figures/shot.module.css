@@ -5,10 +5,42 @@
 }
 
 .frame {
+  display: block;
+  width: 100%;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--docs-border);
   border-radius: 0.75rem;
   background: var(--ifm-background-surface-color);
+  cursor: zoom-in;
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 3px;
+}
+
+/* The full-size screenshot, over a dimmed page. A click anywhere closes it */
+.dialogue {
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--docs-border);
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+  cursor: zoom-out;
+}
+
+.dialogue::backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+.enlarged {
+  display: block;
+  width: min(2200px, 96vw);
+  max-width: none;
+  height: auto;
 }
 
 .image {
