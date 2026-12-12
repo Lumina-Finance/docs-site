@@ -25,7 +25,15 @@ New transactions don't change your balances until you review them and add them t
 
 ## Providers
 
-Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks, and [Providers](providers.md) shows how to set up each one. They're all still marked <UiElement>Beta</UiElement> in the app while we keep improving them.
+Bank sync works with these providers, and each one links to its setup steps:
+
+- [SimpleFIN](providers.md#simplefin)
+- [Lunch Flow](providers.md#lunch-flow)
+- [Akahu](providers.md#akahu)
+- [Pluggy](providers.md#pluggy), for Brazilian banks
+- [Enable Banking](providers.md#enable-banking), for European banks
+
+They're all still marked <UiElement>Beta</UiElement> in the app while we keep improving them.
 
 ## What you need
 
