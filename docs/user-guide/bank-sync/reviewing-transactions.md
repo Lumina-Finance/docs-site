@@ -4,7 +4,7 @@ sidebar_position: 2
 description: Add or dismiss what your bank sends, and decide what to do when the bank changes a transaction.
 ---
 
-New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page. They don't count toward any balance until they're added to your ledger. Most of what waits there is new, but a few items are changes your bank made to transactions already in your ledger.
+New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page. They don't count toward any balance until they're added to your ledger. Most of what waits for review is new, but a few items are changes your bank made to transactions already in your ledger.
 
 <GuideShot
   name="bank-review"
@@ -24,16 +24,16 @@ To add a new transaction:
 
 For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed.
 
-:::tip[Imported transactions can be split across categories]
-A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transaction) like any other, such as a supermarket trip with groceries and toiletries. Add it to your ledger first, then split it from there.
+:::tip[Split an imported transaction across categories]
+A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transaction) like any other, such as a supermarket trip with groceries and toiletries. Add it to your ledger first, then split it.
 :::
 
 ### Adding many at once {#approve-all}
 
 <UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you changed your [import rules](../importing/import-rules.md) and want to reapply them, you can press <UiElement>Reapply updated rules</UiElement> to run all transactions pending review against your rules.
 
-:::warning[An account stops syncing at 100 waiting items]
-If 100 new items pile up in one account, that account stops syncing, and syncing starts again by itself once 50 or fewer are left.
+:::warning[Review waiting items before 100 pile up in one account]
+At 100 waiting items, that account stops syncing, and the account starts syncing again by itself once 50 or fewer are left.
 :::
 
 ### Dismissing a transaction
@@ -50,4 +50,4 @@ Transactions your bank hasn't finished processing show in a strip above the list
 
 ## Bank transactions in your ledger
 
-Transactions from your bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting bank transactions](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.
+Transactions from your bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, [moving or deleting bank transactions](connecting-and-linking.md#editing-moving-and-deleting-bank-transactions) isn't possible.

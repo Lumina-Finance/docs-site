@@ -54,8 +54,8 @@ A change to a rule doesn't touch transactions already waiting for review. To run
 
 ## Auto-match {#matching-from-your-past-transactions}
 
-Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once your ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it. Only a rule can let a transaction skip [review](../bank-sync/reviewing-transactions.md), though, so a transaction filled in by auto-match alone always waits there.
+Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once your ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it. A transaction filled in by auto-match alone always waits for [review](../bank-sync/reviewing-transactions.md), because only a rule can let a transaction skip review.
 
-:::tip[A rule keeps a shop filed the same way every time]
-Rules always come first, so for a shop that should be filed the same way every time, a rule makes sure of it.
+:::tip[Write a rule for shops you always file the same way]
+Rules always come before auto-match, so a rule makes sure that shop is filed the same way every time.
 :::

@@ -22,20 +22,20 @@ Each card shows the most history its provider allows, though some banks keep les
 
 To connect SimpleFIN:
 
-1. Add your banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
+1. Add your banks on SimpleFIN Bridge and create a setup token. SimpleFIN Bridge's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
 Banks added on SimpleFIN Bridge later show up on the same connection.
 
-:::info[A setup token only works once]
-Please create the token right before pasting it.
+:::info[Create the token right before pasting it]
+A setup token only works once, so an older token won't connect.
 :::
 
 ## Lunch Flow {#lunch-flow}
 
 To connect Lunch Flow:
 
-1. Connect your banks in Lunch Flow, then add an API destination there to get an API key. Lunch Flow's help explains how.
+1. Connect your banks in Lunch Flow, then add an API destination to get an API key. Lunch Flow's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>Lunch Flow</UiElement> and paste the whole key.
 
 Banks connected in Lunch Flow later show up on the same connection.
