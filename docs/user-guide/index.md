@@ -11,6 +11,6 @@ description: Get more out of Lumina Finance, one feature at a time.
   subtitle="Get more out of Lumina Finance, one feature at a time."
 />
 
-Most of Lumina Finance is easy to pick up as you go. These guides are for the parts that take a little setting up, or that work a bit differently than you might expect, so you can get the most out of them.
+Most of Lumina Finance is easy to pick up along the way. These guides cover the parts that take a little setting up, or that work a bit differently than expected, to help get the most out of them.
 
 <GuideSections />

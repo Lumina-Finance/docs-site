@@ -4,12 +4,12 @@ sidebar_position: 1
 description: Fill in the merchant, category and tags of new transactions with rules you write once, and let auto-match handle the rest.
 ---
 
-Import rules fill in a transaction's merchant, category and tags as it comes in, so you don't have to pick "Costco" and "Groceries" every time. They work on both files you import and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how you've filed similar ones.
+Import rules fill in a transaction's merchant, category and tags as it comes in, so there's no need to pick "Costco" and "Groceries" every time. They work on both imported files and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how similar ones were filed.
 
 <GuideFlow
   steps={[
-    {title: 'A transaction comes in', note: 'From a file or from your bank.'},
-    {title: 'Your rules check it', note: 'From the top of the list down.'},
+    {title: 'A transaction comes in', note: 'From a file or from the bank.'},
+    {title: 'The rules check it', note: 'From the top of the list down.'},
     {title: 'Details are filled in', note: 'Merchant, category and tags.'},
     {title: 'Auto-match fills the rest', note: 'Based on similar transactions.'},
   ]}
@@ -42,18 +42,18 @@ Rules are checked from the top of the list down, so a transaction gets its merch
 
 <UiElement>When rules apply</UiElement>, at the top of <UiPath>Settings → Import rules</UiPath>, has three options:
 
-- <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for your review.
-- <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for your [review](../bank-sync/reviewing-transactions.md).
-- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
+- <UiElement>Apply rules myself</UiElement>. Nothing is filled in automatically, and imports wait for review.
+- <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
+- <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to the ledger if the rules gave it a merchant and a category.
 
-If you change a rule while transactions are waiting for review, choose <UiElement>Reapply updated rules</UiElement> above them to fill them in again.
+After a change to a rule, choose <UiElement>Reapply updated rules</UiElement> above the transactions waiting for review to fill them in again.
 
 ## Auto-match {#matching-from-your-past-transactions}
 
-Auto-match fills in a new bank transaction's merchant, category and tags based on how you've filed similar bank transactions. It starts working once you've added 50 bank transactions to your ledger, and it only fills in a detail when your closest matches agree on it.
+Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once the ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it.
 
-A rule can also let a transaction skip review, but one filled in only by auto-match always waits for your review.
+A rule can also let a transaction skip review, but one filled in only by auto-match always waits for review.
 
-:::tip[Write a rule for shops you always file the same way]
-Your rules always come first, so if you want a shop filed the same way every time, a rule makes sure of it.
+:::tip[Write a rule for shops always filed the same way]
+Rules always come first, so for a shop that should be filed the same way every time, a rule makes sure of it.
 :::

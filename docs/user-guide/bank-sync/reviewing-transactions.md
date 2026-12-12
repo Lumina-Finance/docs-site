@@ -4,46 +4,46 @@ sidebar_position: 2
 description: Add or dismiss what your bank sends, and decide what to do when the bank changes a transaction.
 ---
 
-New transactions from your bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page, and they don't count toward any balance until you add them to your ledger. Most of what waits there is new, but a few items are changes the bank made to transactions you've already added.
+New transactions from the bank wait under <UiElement>Waiting for review</UiElement>, at the top of <UiElement>Transactions</UiElement> and of each account's page, and they don't count toward any balance until they're added to the ledger. Most of what waits there is new, but a few items are changes the bank made to transactions already in the ledger.
 
 <GuideShot
   name="bank-review"
   width={2200}
   height={1322}
   alt="The Review bank item window over the transactions list, with the bank's details beside the form"
-  caption="The bank's details sit beside the form, and the form holds what goes into your ledger."
+  caption="The bank's details sit beside the form, and the form holds what goes into the ledger."
 />
 
 ## Adding a new transaction
 
 1. Please select a new item under <UiElement>Waiting for review</UiElement>.
-2. Check the merchant and the category. Your [import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
+2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
-To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as you finish one.
+To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as one is done.
 
-To split a purchase across categories, add it to your ledger first, then [split it](../splits-and-refunds.md#splitting-a-transaction).
+To split a purchase across categories, add it to the ledger first, then [split it](../splits-and-refunds.md#splitting-a-transaction).
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you've just changed your [import rules](../importing/import-rules.md), choose <UiElement>Reapply updated rules</UiElement> first, so the waiting items get filled in again with your new rules.
+<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. After a change to the [import rules](../importing/import-rules.md), choose <UiElement>Reapply updated rules</UiElement> first, so the waiting items get filled in again with the new rules.
 
 :::warning[An account stops syncing at 100 waiting items]
-If 100 new items pile up in one account, that account stops syncing until you catch up, and syncing starts again by itself once 50 or fewer are left.
+If 100 new items pile up in one account, that account stops syncing, and syncing starts again by itself once 50 or fewer are left.
 :::
 
 ### Dismissing a transaction
 
-<UiElement>Dismiss</UiElement> keeps an item out of your ledger, and the item stays dismissed even if the bank sends the same transaction again.
+<UiElement>Dismiss</UiElement> keeps an item out of the ledger, and the item stays dismissed even if the bank sends the same transaction again.
 
 ## When the bank changes a transaction {#corrections}
 
-Banks sometimes change or remove a transaction after you've added it. When that happens, an item waits for review with your version next to the bank's, so you can choose whether to take the bank's change or keep yours. Nothing changes in your ledger until you decide.
+Banks sometimes change or remove a transaction after it's in the ledger. When that happens, an item waits for review with the ledger's version next to the bank's, and the review either takes the bank's change or keeps the ledger's. Nothing changes in the ledger until then.
 
 ## Pending transactions
 
-Transactions your bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles one, it moves to <UiElement>Waiting for review</UiElement> like any other.
+Transactions the bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles one, it moves to <UiElement>Waiting for review</UiElement> like any other.
 
-## Bank transactions in your ledger
+## Bank transactions in the ledger
 
-Transactions from your bank have a bank icon, but otherwise you can edit them like any other transaction. If you change a date or amount, <UiElement>Restore bank value</UiElement> puts the bank's back. While the account is linked, though, you can't [move or delete them](linked-accounts.md#editing-moving-and-deleting-bank-transactions).
+Transactions from the bank have a bank icon, but otherwise they edit like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts the bank's back. While the account is linked, though, [moving or deleting them](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.

@@ -4,37 +4,37 @@ sidebar_position: 1
 description: Connect a provider, link each account to its bank account, choose how far back to import, and set when accounts sync.
 ---
 
-Once two-factor sign-in is on, bank sync takes two steps to set up. First you connect your provider in Settings so the app can see the bank accounts you have there, and then you link each of your accounts to its bank account. Only the accounts you link will sync, since a connection on its own doesn't bring anything in.
+Once two-factor sign-in is on, bank sync takes two steps to set up. First, connect the provider in Settings so the app can see the bank accounts there, then link each account to its bank account. Only linked accounts sync, since a connection on its own doesn't bring anything in.
 
 <GuideSteps
   steps={[
     {title: 'Add two-factor sign-in', note: 'An authenticator app or a passkey, under Settings → Security.'},
-    {title: 'Connect your provider', note: 'Paste its credential under Settings → Bank connections.'},
+    {title: 'Connect a provider', note: 'Paste its credential under Settings → Bank connections.'},
     {title: 'Link an account', note: 'Pick its bank account and how far back to import.'},
   ]}
 />
 
 ## Two-factor sign-in {#two-factor-sign-in}
 
-Because a bank connection can read your bank accounts, it needs more than a password to protect it.
+Because a bank connection can read bank accounts, it needs more than a password to protect it.
 
 :::warning[Bank sync needs two-factor sign-in]
-Before you connect a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
+Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If you later remove your last authenticator app or passkey, bank sync pauses until you add one back. Nothing it already brought in is lost, though.
+If the last authenticator app or passkey is removed later, bank sync pauses until there's one again. Nothing it already brought in is lost, though.
 :::
 
 ## Connecting a provider {#adding-the-connection}
 
-1. Please get a credential from your provider, following [its steps on the Providers page](providers.md).
-2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
+1. Please get a credential from the provider, following [its steps on the Providers page](providers.md).
+2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick the provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once you're connected, the app lists the bank accounts your provider shares. With most providers, that one connection covers every bank you add there, even ones you add later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
+Once connected, the app lists the bank accounts the provider shares. With most providers, that one connection covers every bank added there, even ones added later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
 
 ## Linking an account {#linking-an-account}
 
-You can link personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> and <UiElement>Credit card</UiElement> accounts.
+Bank sync links personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> and <UiElement>Credit card</UiElement> accounts.
 
 <GuideClip
   name="link-account"
@@ -48,34 +48,34 @@ You can link personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiEle
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
-The import starts about 2 minutes later, so you have time to link your other accounts and import them all together. Everything it brings in then waits for your [review](reviewing-transactions.md) before it's added.
+The import starts about 2 minutes later, so there's time to link the other accounts and import them all together. Everything it brings in then waits for [review](reviewing-transactions.md) before it's added.
 
-You can also link an account right after you create it, or from the connection in Settings.
+The app also offers to link an account right after creating it, and from the connection in Settings.
 
 ### Choosing how far back to import {#choosing-where-history-starts}
 
-The import brings in every transaction from the day you choose up to today, and how far back you can go depends on your [provider](providers.md).
+The import brings in every transaction from the chosen day up to today, and how far back the import can go depends on the [provider](providers.md).
 
-If you've been entering an account's transactions yourself, choose <UiElement>After the latest transaction</UiElement>. That way the import starts the day after your newest transaction and you don't get duplicates. If you pick an earlier day instead, you'll need to [dismiss the duplicates](reviewing-transactions.md#dismissing-a-transaction) in review.
+For an account whose transactions were entered by hand, choose <UiElement>After the latest transaction</UiElement>. The import then starts the day after the newest transaction, so nothing comes in twice. An earlier day instead means [dismissing the duplicates](reviewing-transactions.md#dismissing-a-transaction) in review.
 
-:::example[Picking up where you left off]
-You've been entering your Visa transactions yourself, and the latest is from May 15, 2026. When you link the card, <UiElement>After the latest transaction</UiElement> starts the import on May 16.
+:::example[Picking up after the last entry]
+A Visa card's transactions were entered by hand up to May 15, 2026. When the card is linked, <UiElement>After the latest transaction</UiElement> starts the import on May 16.
 :::
 
 ## Choosing when accounts sync {#choosing-when-accounts-sync}
 
-Your linked accounts sync once a day, starting within 30 minutes of the <UiElement>Daily sync time</UiElement>. The time is 6:00 PM by default, and you can change it at the top of <UiPath>Settings → Bank connections</UiPath>, in your profile's timezone. A new time doesn't start a sync by itself, though.
+Linked accounts sync once a day, starting within 30 minutes of the <UiElement>Daily sync time</UiElement>. It's 6:00 PM by default, in the profile's timezone, and the setting sits at the top of <UiPath>Settings → Bank connections</UiPath>. A new time doesn't start a sync by itself, though.
 
-## Managing your connections
+## Managing connections
 
-You'll find all your connections under <UiPath>Settings → Bank connections</UiPath>, and opening one shows its status, how many requests it has left today, and its bank accounts.
+All connections sit under <UiPath>Settings → Bank connections</UiPath>, and opening one shows its status, how many requests it has left today, and its bank accounts.
 
 <GuideShot
   name="bank-connections"
   width={2200}
   height={1322}
   alt="A bank connection's details, with its status and requests on the left and its bank accounts on the right"
-  caption="Each bank account on the right shows which of your accounts it's linked to."
+  caption="Each bank account on the right shows which account in Lumina Finance it's linked to."
 />
 
-If you stop using a connection, you can [disconnect it](linked-accounts.md#disconnecting-a-connection) from the same place.
+To stop using a connection, [disconnect it](linked-accounts.md#disconnecting-a-connection) from the same place.
