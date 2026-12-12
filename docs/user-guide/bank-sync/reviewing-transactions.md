@@ -32,7 +32,7 @@ A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transacti
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. After a change to your [import rules](../importing/import-rules.md), <UiElement>Reapply updated rules</UiElement> fills the waiting items in again with the new rules before they're added.
+<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you changed your [import rules](../importing/import-rules.md) and want to reapply them, you can press <UiElement>Reapply updated rules</UiElement> to run all transactions pending review against your rules.
 
 :::warning[An account stops syncing at 100 waiting items]
 If 100 new items pile up in one account, that account stops syncing, and syncing starts again by itself once 50 or fewer are left.
