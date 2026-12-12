@@ -26,7 +26,9 @@ To add a new transaction:
 
 For a long list, <UiElement>Keep window open</UiElement> speeds things up by opening the next item as soon as the current item is added or dismissed.
 
-A purchase that spans several categories goes into your ledger first, and can then be [split](../splits-and-refunds.md#splitting-a-transaction) there.
+:::tip[Imported transactions can be split across categories]
+A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transaction) like any other, such as a supermarket trip with groceries and toiletries. Add it to your ledger first, then split it from there.
+:::
 
 ### Adding many at once {#approve-all}
 
