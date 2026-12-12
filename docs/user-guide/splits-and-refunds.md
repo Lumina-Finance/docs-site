@@ -4,7 +4,7 @@ sidebar_position: 4
 description: Split one purchase across categories, and link a refund to the purchase it came from.
 ---
 
-Some purchases don't fit in one category, and some money comes back later. A split divides one transaction into parts, each with its own category. A refund link ties money you got back to the purchase it came from, so you can see how much of that purchase is still unrefunded.
+Some purchases don't fit in one category, and sometimes money comes back after you've spent it. A split handles the first by dividing one transaction into parts, each with its own category. A refund link handles the second by tying the money you got back to the purchase it came from, so you can see how much of that purchase is still unrefunded.
 
 ## Splitting a transaction {#splitting-a-transaction}
 
@@ -22,9 +22,9 @@ Split a transaction when one payment covers more than one kind of spending, such
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
 
-Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance doesn't change, since it's still one payment. Every part shares the transaction's merchant, but you can open a part to give it its own notes and tags.
+Each part shows as its own row in the transaction list, and budgets and insights count each part in its own category. The account's balance stays the same, though, since it's still one payment. Every part shares the transaction's merchant, but you can open a part to give it its own notes and tags.
 
-If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. A bank transaction waiting for review needs to be [added to your ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) first.
+If <UiElement>Split</UiElement> is greyed out, hover over it or tap it to see why. For example, a bank transaction waiting for review needs to be [added to your ledger](bank-sync/reviewing-transactions.md#adding-a-new-transaction) before you can split it.
 
 To turn the parts back into one transaction, open it, choose <UiElement>Remove split</UiElement> and save.
 
@@ -34,7 +34,7 @@ You spend $120.61 at Golden Pantry, $96.49 of it on food and $24.12 on toiletrie
 
 ## Refunds {#refunds}
 
-When you get money back for a purchase, link the refund to that purchase. The purchase then shows <UiElement>Partly refunded</UiElement> or <UiElement>Refunded in full</UiElement>, and its window lists every refund against it. A purchase can have several refunds, up to its full amount.
+When you get money back for a purchase, link the refund to that purchase. The purchase then shows <UiElement>Partly refunded</UiElement> or <UiElement>Refunded in full</UiElement>, and its window lists every refund against it. A purchase can have several refunds, as long as together they don't go over its full amount.
 
 ### Adding a refund {#adding-a-refund}
 
@@ -48,7 +48,7 @@ On an account [linked to your bank](bank-sync/index.md), the refund comes from t
 
 ### Linking a refund that's already in your ledger {#linking-a-refund}
 
-A refund from your bank or from an imported file is already in your ledger, so you link it to the purchase.
+A refund from your bank or from an imported file is already in your ledger, so instead of adding it again, you link it to the purchase.
 
 <GuideClip
   name="refund-link"
@@ -65,7 +65,7 @@ To undo a link, open either transaction, choose the unlink icon next to the othe
 
 ### How refunds count {#how-refunds-count}
 
-The link itself doesn't change any balance, budget or insight. The refund counts like any money coming in, in its own category. When it's in the same category as the purchase, it reduces that category's spending.
+The link itself doesn't change any balance, budget or insight. Instead, the refund counts like any money coming in, in its own category, so when it's in the same category as the purchase, it reduces that category's spending.
 
 :::example[Returning part of an order]
 You pay $89.49 at Shopporium for a desk lamp and a bookshelf, filed under "Shopping". Two days later you return the bookshelf, and $34.50 comes back to your card, also under "Shopping". You link the $34.50 to the purchase. The purchase now shows <UiElement>Partly refunded</UiElement> with $54.99 left to refund. Your shopping spending for the month goes down by $34.50.

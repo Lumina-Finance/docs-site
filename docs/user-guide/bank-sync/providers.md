@@ -4,7 +4,7 @@ sidebar_position: 5
 description: What to set up with each bank sync provider, and what to paste into the app to connect it.
 ---
 
-A provider connects to your banks and shares your transactions with apps you allow. You sign in to your banks through the provider, so Lumina Finance never sees your bank login. Each section on this page shows how to set up one provider and what to paste into the app. Every provider is marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
+A provider connects to your banks and shares your transactions with apps you allow. Because you sign in to your banks through the provider, Lumina Finance never sees your bank login. Each section on this page covers one provider, with how to set it up and what to paste into the app. They're all still marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
 
 <GuideCards
   cards={[
@@ -16,14 +16,14 @@ A provider connects to your banks and shares your transactions with apps you all
   ]}
 />
 
-Some banks keep less history than their provider allows. Once you've connected a provider, [link your accounts](connecting-and-linking.md#linking-an-account).
+These are the most each provider allows, and some banks keep less history than that. Once you've connected a provider, [link your accounts](connecting-and-linking.md#linking-an-account).
 
 ## SimpleFIN {#simplefin}
 
 1. Please add your banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
-A setup token only works once, so please create it right before you paste it. Banks you add on SimpleFIN Bridge later show up on the same connection.
+A setup token only works once, so please create it right before you paste it. After that, any banks you add on SimpleFIN Bridge later show up on the same connection.
 
 ## Lunch Flow {#lunch-flow}
 
@@ -49,7 +49,7 @@ Pluggy calls each bank you connect an item, and each item has its own ID.
 3. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick <UiElement>Pluggy</UiElement>.
 4. Paste the client ID and client secret, then the item IDs separated by commas.
 
-A connection only covers the item IDs you give it. If you connect another bank to your application later, please add a new connection with that bank's item ID.
+A connection only covers the item IDs you give it, so if you connect another bank to your application later, please add a new connection with that bank's item ID.
 
 ## Enable Banking {#enable-banking}
 
@@ -63,4 +63,4 @@ Each Enable Banking connection covers one bank, and you sign in at the bank itse
 6. Enter the bank's country as a two-letter code, such as FI or DE, and the bank's name as Enable Banking lists it.
 7. Choose <UiElement>Go to your bank</UiElement>, sign in and share your accounts.
 
-Many banks only share older history for about an hour after you sign in, so please link your accounts right away. For another bank, please add a new connection.
+Many banks only share older history for about an hour after you sign in, so please link your accounts right away. Since each connection covers one bank, please add a new connection for each of your other banks.

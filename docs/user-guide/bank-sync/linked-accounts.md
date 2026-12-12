@@ -8,7 +8,7 @@ Once an account is linked, its transactions come from the bank, from the day its
 
 ## Adding your own transactions
 
-You can't add a transaction yourself on a day the bank covers, and those days are greyed out in the calendar. You can still add transactions before the import's start date, and for dates after today. <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank's record starts.
+You can't add a transaction yourself on a day the bank covers, so those days are greyed out in the calendar. Days before the import's start date and after today are still open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank's record starts.
 
 There's no need to enter this morning's purchase yourself. It shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for your [review](reviewing-transactions.md).
 
@@ -18,12 +18,12 @@ You can edit a bank transaction like any other. While the account is linked, tho
 
 ## Unlinking an account
 
-To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account keeps all its transactions and everything waiting for review, and you can enter transactions yourself again.
+To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account keeps all its transactions and everything waiting for review, and from then on you can enter transactions yourself again.
 
-To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section. Transactions you already have won't be imported a second time.
+To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section, and transactions you already have won't be imported a second time.
 
 ## Disconnecting a connection {#disconnecting-a-connection}
 
-To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked and keeps its transactions. To connect again later, you'll need a new credential.
+To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked but keeps its transactions. If you want to connect again later, you'll need a new credential.
 
 Afterwards, please also remove Lumina Finance's access on your provider's site, so it stops sharing your data. Your provider's help explains how.

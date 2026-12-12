@@ -21,11 +21,11 @@ Bank sync brings your bank transactions into Lumina Finance, so you don't have t
   ]}
 />
 
-New transactions don't change your balances until you review them and add them to your ledger. [Import rules](../importing/import-rules.md) and [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) fill in the merchant and category for you. If you like, transactions your rules fill in completely can [skip review](../importing/import-rules.md#when-rules-apply).
+New transactions don't change your balances until you review them and add them to your ledger. To make that quicker, [import rules](../importing/import-rules.md) and [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) fill in the merchant and category for you, and if you like, transactions your rules fill in completely can [skip review](../importing/import-rules.md#when-rules-apply).
 
 ## Providers
 
-Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks. [Providers](providers.md) shows how to set up each one. Every provider is marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
+Bank sync works with SimpleFIN, Lunch Flow, Akahu, Pluggy for Brazilian banks and Enable Banking for European banks, and [Providers](providers.md) shows how to set up each one. They're all still marked <UiElement>Beta</UiElement> in the app, and whoever runs your server decides which ones you can use.
 
 ## What you need
 
