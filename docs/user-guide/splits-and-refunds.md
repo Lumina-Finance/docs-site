@@ -40,9 +40,7 @@ When money comes back for a purchase, linking the refund to that purchase keeps 
 
 ### Adding a refund {#adding-a-refund}
 
-A refund that isn't in your ledger yet gets added from the purchase itself.
-
-To add a refund:
+To add a refund that isn't in your ledger yet:
 
 1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.

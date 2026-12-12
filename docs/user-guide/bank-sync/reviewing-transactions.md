@@ -16,8 +16,6 @@ New transactions from your bank wait under <UiElement>Waiting for review</UiElem
 
 ## Adding a new transaction
 
-Each new item goes into your ledger once its details look right.
-
 To add a new transaction:
 
 1. Select a new item under <UiElement>Waiting for review</UiElement>.

@@ -20,8 +20,6 @@ Each card shows the most history its provider allows, though some banks keep les
 
 ## SimpleFIN {#simplefin}
 
-SimpleFIN connects through a setup token from SimpleFIN Bridge.
-
 To connect SimpleFIN:
 
 1. Add your banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
@@ -35,8 +33,6 @@ Please create the token right before pasting it.
 
 ## Lunch Flow {#lunch-flow}
 
-Lunch Flow connects through an API key.
-
 To connect Lunch Flow:
 
 1. Connect your banks in Lunch Flow, then add an API destination there to get an API key. Lunch Flow's help explains how.
@@ -45,8 +41,6 @@ To connect Lunch Flow:
 Banks connected in Lunch Flow later show up on the same connection.
 
 ## Akahu {#akahu}
-
-Akahu connects through two tokens from a personal app.
 
 To connect Akahu:
 
