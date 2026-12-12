@@ -4,13 +4,13 @@ sidebar_position: 4
 description: What changes while an account is linked to its bank, and how to unlink an account or disconnect a connection.
 ---
 
-Once an account is linked, its transactions come from the bank, from the day its import started up to today. A few things work differently as a result, so that nothing gets counted twice.
+Once an account is linked, its transactions come from the bank, from the day its import started onward. A few things work differently as a result, so that nothing gets counted twice.
 
 ## Adding your own transactions
 
-You can't add a transaction yourself on a day the bank covers, so those days are greyed out in the calendar. Days before the import's start date and after today are still open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank's record starts.
+You can't add a transaction yourself on any day from the import's start date onward, future days included, so those days are greyed out in the calendar. Only the days before the start date stay open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where the bank's record starts.
 
-There's no need to enter this morning's purchase yourself. It shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for your [review](reviewing-transactions.md).
+There's no need to enter this morning's purchase or a payment you know is coming. Once the bank has the transaction, it shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for your [review](reviewing-transactions.md).
 
 ## Editing, moving and deleting bank transactions {#editing-moving-and-deleting-bank-transactions}
 
