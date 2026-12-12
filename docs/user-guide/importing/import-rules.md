@@ -52,4 +52,8 @@ If you change a rule while transactions are waiting for review, choose <UiElemen
 
 Auto-match fills in a new bank transaction's merchant, category and tags based on how you've filed similar bank transactions. It starts working once you've added 50 bank transactions to your ledger, and it only fills in a detail when your closest matches agree on it.
 
-Your rules always come first, so if you want a shop filed the same way every time, please write a rule for it. A rule can also let a transaction skip review, but one filled in only by auto-match always waits for your review.
+A rule can also let a transaction skip review, but one filled in only by auto-match always waits for your review.
+
+:::tip[Write a rule for shops you always file the same way]
+Your rules always come first, so if you want a shop filed the same way every time, a rule makes sure of it.
+:::

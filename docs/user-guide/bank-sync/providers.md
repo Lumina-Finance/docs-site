@@ -23,7 +23,11 @@ Each card shows the most history its provider allows, though some banks keep les
 1. Please add your banks on SimpleFIN Bridge and create a setup token there. SimpleFIN Bridge's help explains how.
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement>, pick <UiElement>SimpleFIN</UiElement> and paste the whole token.
 
-A setup token only works once, so please create it right before you paste it. After that, any banks you add on SimpleFIN Bridge later show up on the same connection.
+Any banks you add on SimpleFIN Bridge later show up on the same connection.
+
+:::warning[A setup token only works once]
+Please create the token right before you paste it.
+:::
 
 ## Lunch Flow {#lunch-flow}
 
@@ -63,4 +67,8 @@ Each Enable Banking connection covers one bank, and you sign in at the bank itse
 6. Enter the bank's country as a two-letter code, such as FI or DE, and the bank's name as Enable Banking lists it.
 7. Choose <UiElement>Go to your bank</UiElement>, sign in and share your accounts.
 
-Many banks only share older history for about an hour after you sign in, so please link your accounts right away. Since each connection covers one bank, please add a new connection for each of your other banks.
+Since each connection covers one bank, please add a new connection for each of your other banks.
+
+:::warning[Link your accounts right after you sign in]
+Many banks only share older history for about an hour after you sign in, so please link your accounts right away.
+:::

@@ -18,7 +18,9 @@ Bank sync takes two steps to set up. First you connect your provider in Settings
 
 Because a bank connection can read your bank accounts, it needs more than a password to protect it. So before you connect a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. If you only sign in with single sign-on, you don't need either.
 
+:::warning[Bank sync pauses without two-factor sign-in]
 If you later remove your last authenticator app or passkey, bank sync pauses until you add one back. Nothing it already brought in is lost, though.
+:::
 
 ## Connecting a provider {#adding-the-connection}
 

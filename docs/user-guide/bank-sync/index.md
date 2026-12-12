@@ -33,4 +33,6 @@ Once you have those, getting your first account syncing takes four steps:
 3. [Review](reviewing-transactions.md) what comes in, and add each transaction to your ledger.
 4. When the import is done, [match the bank's balance](sync-status-and-balances.md#matching-the-banks-balance) if yours is different.
 
-Keep in mind that once an account is linked, the bank keeps its record. From the day its import starts, its transactions come from the bank, so you can't [add your own](linked-accounts.md#adding-your-own-transactions) for those days.
+:::note[The bank keeps the record for a linked account]
+From the day a linked account's import starts, its transactions come from the bank, so you can't [add your own](linked-accounts.md#adding-your-own-transactions) for those days.
+:::

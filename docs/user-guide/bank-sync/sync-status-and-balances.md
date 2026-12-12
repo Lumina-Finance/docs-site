@@ -36,7 +36,9 @@ Your provider no longer accepts the connection, usually because its access was r
 2. Open <UiPath>Settings → Bank connections</UiPath>, open the connection and choose <UiElement>Reconnect</UiElement>.
 3. Paste the new credential and choose <UiElement>Reconnect</UiElement> again.
 
+:::note[Enable Banking sign-ins expire]
 Enable Banking connections also need reconnecting when your bank sign-in expires, at most 180 days after you signed in. Instead of pasting a credential, you just sign in to your bank again, and your linked accounts carry on from where they stopped.
+:::
 
 ### Choose bank account {#choose-bank-account}
 

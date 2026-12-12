@@ -28,6 +28,10 @@ To split a purchase across categories, add it to your ledger first, then [split 
 
 <UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you've just changed your [import rules](../importing/import-rules.md), choose <UiElement>Reapply updated rules</UiElement> first, so the waiting items get filled in again with your new rules.
 
+:::warning[An account stops syncing at 100 waiting items]
+If 100 new items pile up in one account, that account stops syncing until you catch up, and syncing starts again by itself once 50 or fewer are left.
+:::
+
 ### Dismissing a transaction
 
 <UiElement>Dismiss</UiElement> keeps an item out of your ledger, and the item stays dismissed even if the bank sends the same transaction again.
@@ -39,10 +43,6 @@ Banks sometimes change or remove a transaction after you've added it. When that 
 ## Pending transactions
 
 Transactions your bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles one, it moves to <UiElement>Waiting for review</UiElement> like any other.
-
-## When the list gets long
-
-If 100 new items pile up in one account, that account stops syncing until you catch up, and syncing starts again by itself once 50 or fewer are left.
 
 ## Bank transactions in your ledger
 

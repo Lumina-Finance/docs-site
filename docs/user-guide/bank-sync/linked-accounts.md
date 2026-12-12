@@ -26,4 +26,6 @@ To start syncing again later, choose <UiElement>Reconnect bank account</UiElemen
 
 To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked but keeps its transactions. If you want to connect again later, you'll need a new credential.
 
-Afterwards, please also remove Lumina Finance's access on your provider's site, so it stops sharing your data. Your provider's help explains how.
+:::warning[Remove access at your provider too]
+After you disconnect, please also remove Lumina Finance's access on your provider's site, so it stops sharing your data. Your provider's help explains how.
+:::
