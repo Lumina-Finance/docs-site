@@ -33,7 +33,7 @@ A bank transaction can be [split](../splits-and-refunds.md#splitting-a-transacti
 <UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. If you changed your [import rules](../importing/import-rules.md) and want to reapply them, you can press <UiElement>Reapply updated rules</UiElement> to run all transactions pending review against your rules.
 
 :::warning[Review waiting items before 100 pile up in one account]
-At 100 waiting items, that account stops syncing, and the account starts syncing again by itself once 50 or fewer are left.
+At 100 waiting items, that account will stop syncing, and the account will start syncing again by itself once 50 or fewer are left.
 :::
 
 ### Dismissing a transaction
@@ -46,7 +46,7 @@ Banks sometimes change or remove a transaction after it's in your ledger. When t
 
 ## Pending transactions
 
-Transactions your bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once your bank settles a pending transaction, the transaction moves to <UiElement>Waiting for review</UiElement> with the other new items.
+Transactions your bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once your bank settles a pending transaction, the transaction will move to <UiElement>Waiting for review</UiElement> with the other new items.
 
 ## Bank transactions in your ledger
 

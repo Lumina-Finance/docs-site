@@ -100,119 +100,11 @@
   line-height: 1;
 }
 
-/* ---- Facts, as one ruled strip ----------------------------------------------------------- */
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid var(--docs-border);
-  border-bottom: 1px solid var(--docs-border);
-}
-
-.fact {
-  min-width: 0;
-  padding: 0.9rem 1.1rem;
-}
-
-.fact:first-child {
-  padding-left: 0;
-}
-
-.fact + .fact {
-  border-left: 1px solid var(--docs-border);
-}
-
-.factLabel {
-  color: var(--ifm-color-primary);
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.factValue {
-  margin: 0.3rem 0 0;
-  color: var(--ifm-font-color-base);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-/* ---- A section's topics ------------------------------------------------------------------ */
-
-.topics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 2rem 2.5rem;
-  margin: 2rem 0 1rem;
-}
-
-.topic {
-  padding-top: 1rem;
-  border-top: 1px solid var(--ifm-color-primary);
-}
-
-/* Beat the underline and colour the docs theme gives every link inside a page */
-.topics a.topicTitle,
-.topics a.topicTitle:hover {
-  color: var(--ifm-font-color-base);
-  font-family: var(--docs-serif);
-  font-size: 1.85rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  text-decoration: none;
-}
-
-.topics a.topicTitle:hover {
-  color: var(--ifm-color-primary);
-}
-
-.topicNote {
-  margin: 0.6rem 0 0;
-  color: var(--ifm-font-color-secondary);
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.topicPages {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.topicPages li,
-.topicPages li + li {
-  margin: 0;
-  border-top: 1px solid var(--docs-border);
-}
-
-.topicPages li:last-child {
-  border-bottom: 1px solid var(--docs-border);
-}
-
-.topicPages a {
-  display: block;
-  padding: 0.5rem 0;
-  color: var(--ifm-font-color-base);
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.topicPages a:hover {
-  color: var(--ifm-color-primary);
-  text-decoration: none;
-}
-
 /* ---- Narrow columns: everything runs down the page --------------------------------------- */
 
 @container (max-width: 36rem) {
-  .track,
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .track {
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 1.25rem;
   }
 
@@ -231,15 +123,5 @@
     left: calc(0.375rem - 0.5px);
     width: 1px;
     height: calc(100% + 1.25rem);
-  }
-
-  .fact,
-  .fact:first-child {
-    padding: 0.75rem 0;
-  }
-
-  .fact + .fact {
-    border-top: 1px solid var(--docs-border);
-    border-left: none;
   }
 }

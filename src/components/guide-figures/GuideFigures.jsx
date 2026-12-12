@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 /* The user guide's figures, drawn as print would set them: hairlines, type and the brand's bronze,
@@ -44,47 +43,5 @@ export function GuideSteps({steps = [], caption}) {
       </ol>
       <Caption>{caption}</Caption>
     </figure>
-  );
-}
-
-/** Put the figures a reader looks up most at the top of a page, as one ruled strip */
-export function GuideFacts({items = [], caption}) {
-  return (
-    <figure className={styles.figure}>
-      <dl className={styles.facts} style={{'--count': items.length}}>
-        {items.map((item) => (
-          <div className={styles.fact} key={item.label}>
-            <dt className={styles.factLabel}>{item.label}</dt>
-            <dd className={styles.factValue}>{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <Caption>{caption}</Caption>
-    </figure>
-  );
-}
-
-/** Offer the topics of a section, each with its own pages as links */
-export function GuideCards({cards = []}) {
-  return (
-    <div className={styles.topics}>
-      {cards.map((card) => (
-        <section className={styles.topic} key={card.to}>
-          <Link className={styles.topicTitle} to={card.to}>
-            {card.title}
-          </Link>
-          {card.note && <p className={styles.topicNote}>{card.note}</p>}
-          {card.pages && (
-            <ul className={styles.topicPages}>
-              {card.pages.map((page) => (
-                <li key={page.to}>
-                  <Link to={page.to}>{page.title}</Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-    </div>
   );
 }

@@ -21,7 +21,7 @@ A bank connection can read your bank accounts, so a password alone isn't enough 
 :::warning[Add two-factor sign-in before connecting a provider]
 Bank sync only works once your account has an authenticator app or a passkey, and you can add either under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced will still stay in your ledger.
+If the last authenticator app or passkey is removed later, bank sync will pause until a new authenticator app or passkey is in place. Transactions that already synced will still stay in your ledger.
 :::
 
 ## Connecting a provider {#adding-the-connection}
@@ -34,7 +34,7 @@ To connect a provider:
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick your provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once connected, the app lists your bank accounts from that provider. With most providers, that one connection covers every bank added to the provider, even banks added later. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
+Once connected, the app lists your bank accounts from that provider. With most providers, that one connection covers every bank added to the provider, and banks added later will show up on it too. A [Pluggy](providers.md#pluggy) connection only covers the banks it was set up with, and each [Enable Banking](providers.md#enable-banking) connection covers one bank.
 
 ## Linking an account {#linking-an-account}
 
@@ -57,7 +57,7 @@ To link an account with a bank sync provider:
 Each imported transaction waits for [review](reviewing-transactions.md) before going into your ledger.
 
 :::tip[Link several accounts in a row to import them together]
-The import starts shortly after the last account is linked, so every account linked in a row joins one import and uses a single request from the provider's [daily limit](#managing-connections). To import straight away instead, click on <UiElement>Sync now</UiElement>.
+The import will start shortly after the last account is linked, so every account linked in a row will join one import and use a single request from the provider's [daily limit](#managing-connections). To import straight away instead, click on <UiElement>Sync now</UiElement>.
 :::
 
 ### Choosing how far back to import {#choosing-where-history-starts}
@@ -84,7 +84,7 @@ A few things work differently once an account is linked, so that the same transa
 
 A linked account refuses manually created transactions on any day from the import's start date onward, future days included, so those days are greyed out in the calendar. Only the days before the start date stay open, and <UiElement>History from</UiElement> in the account's <UiElement>Bank link</UiElement> section shows where your bank's record starts.
 
-There's no need to enter this morning's purchase or a payment that's on its way. Once your bank has the transaction, it shows as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then waits for [review](reviewing-transactions.md).
+There's no need to enter this morning's purchase or a payment that's on its way. Once your bank has the transaction, the transaction will show as [pending](reviewing-transactions.md#pending-transactions) until the bank settles it, then wait for [review](reviewing-transactions.md).
 
 ### Changing bank transactions and accounts {#editing-moving-and-deleting-bank-transactions}
 
@@ -94,7 +94,7 @@ Bank transactions can be edited like any other transaction, but while the accoun
 - deleting a bank transaction
 - archiving the account
 
-All of these work again once the account is unlinked.
+All of these will work again once the account is unlinked.
 
 ### Matching your bank's balance {#matching-the-banks-balance}
 
@@ -130,13 +130,13 @@ All connections sit under <UiPath>Settings → Bank connections</UiPath>, and op
 
 ### Unlinking an account {#unlinking-an-account}
 
-To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on it accepts manually created transactions again.
+To stop an account syncing, please open its <UiElement>Bank link</UiElement> section, choose <UiElement>Unlink</UiElement> and confirm. The account will still keep all its transactions and everything waiting for review, and from then on the account will accept manually created transactions again.
 
 To start syncing again later, choose <UiElement>Reconnect bank account</UiElement> in the same section, and transactions already in the account won't come in a second time.
 
 ### Disconnecting a connection {#disconnecting-a-connection}
 
-To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it is unlinked but will still keep its transactions, and connecting again later needs a new credential.
+To remove a connection, please open it under <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Disconnect</UiElement> and confirm. Every account on it will be unlinked but will still keep its transactions, and connecting again later will need a new credential.
 
 :::danger[Remove access at your provider too]
 After disconnecting, please also remove Lumina Finance's access on your provider's site, so your provider stops sharing your bank data.
