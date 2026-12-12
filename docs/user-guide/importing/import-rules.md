@@ -23,10 +23,10 @@ A rule pairs what a transaction needs to match with the details to fill in.
   name="import-rule"
   dark
   label="Creating an import rule: naming it, adding a description condition and choosing the merchant and category it sets"
-  caption="This rule files Golden Pantry under Groceries."
+  caption="Walkthrough of creating a rule that files Golden Pantry under Groceries."
 />
 
-New rules start from <UiPath>Settings → Import rules</UiPath>:
+To create a rule:
 
 1. Open <UiPath>Settings → Import rules</UiPath> and choose <UiElement>Create rule</UiElement>.
 2. Give the rule a name.

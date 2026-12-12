@@ -14,10 +14,10 @@ Split a transaction when one payment covers more than one kind of spending, such
   name="review-split"
   dark
   label="Opening a $120.61 Golden Pantry purchase, choosing Split, giving $96.49 to Groceries and the remaining $24.12 to Personal Care, then saving"
-  caption="This supermarket trip gets split into groceries and personal care."
+  caption="Walkthrough of splitting a supermarket trip into groceries and personal care."
 />
 
-A split starts from the transaction's window:
+To split a transaction:
 
 1. Open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
 2. Give each part a category and an amount. To add another part, choose <UiElement>Add part</UiElement>.
@@ -40,7 +40,7 @@ When money comes back for a purchase, link the refund to that purchase. The purc
 
 ### Adding a refund {#adding-a-refund}
 
-For transactions entered by hand, add the refund from the purchase:
+To add a refund to a purchase entered by hand:
 
 1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
@@ -58,10 +58,10 @@ A refund from the bank or from an imported file is already in the ledger, so ins
   name="refund-link"
   dark
   label="Opening an $89.49 Shopporium purchase, choosing Link an existing refund, picking the $34.50 Shopporium return under Likely matches, choosing Link and saving, then reopening the purchase to show Partly refunded"
-  caption="This $34.50 return gets linked to the purchase it came from."
+  caption="Walkthrough of linking a $34.50 return to the purchase it came from."
 />
 
-The link starts from either the purchase or the refund:
+To link a refund that's already in the ledger:
 
 1. Open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
 2. Pick the matching transaction and choose <UiElement>Link</UiElement>.

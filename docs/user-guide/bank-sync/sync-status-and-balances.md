@@ -30,7 +30,9 @@ The bank wants a new sign-in at the provider. Only the accounts at that bank are
 
 ### Needs reconnection {#needs-reconnection}
 
-The provider no longer accepts the connection, usually because its access was removed on the provider's site. Every account on the connection stops syncing until the connection is reconnected:
+The provider no longer accepts the connection, usually because its access was removed on the provider's site. Every account on the connection stops syncing until the connection is reconnected.
+
+To reconnect a connection:
 
 1. Create a new credential on the provider's site.
 2. Open <UiPath>Settings → Bank connections</UiPath>, open the connection and choose <UiElement>Reconnect</UiElement>.

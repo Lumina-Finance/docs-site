@@ -28,6 +28,8 @@ If the last authenticator app or passkey is removed later, bank sync pauses unti
 
 To connect, the app needs a credential from the provider's site, such as a setup token or an API key.
 
+To connect a provider:
+
 1. Get a credential from the provider, following [its steps on the Providers page](providers.md).
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick the provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
@@ -36,23 +38,27 @@ Once connected, the app lists the bank accounts the provider shares. With most p
 
 ## Linking an account {#linking-an-account}
 
-Bank sync links personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> and <UiElement>Credit card</UiElement> accounts.
+Currently, bank sync supports Checking, Savings, and Credit Card account types.
 
 <GuideClip
   name="link-account"
   dark
   label="Linking a savings account: opening its bank sync status, choosing Link bank account, picking the bank account, choosing where history starts and choosing Link and import"
-  caption="This clip links a savings account, from its bank sync status to Link and import."
+  caption="Walkthrough of linking a savings account."
 />
 
-A link starts from the account's bank sync status:
+To link an account with a bank sync provider:
 
 1. Open the account, choose the status next to <UiElement>Bank sync</UiElement>, then choose <UiElement>Link bank account</UiElement>.
 2. Pick the bank account and choose <UiElement>Continue</UiElement>. If a bank account can't be linked, such as an account in another currency, hover over it or tap it to see why.
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
-The import starts about 2 minutes later, so there's time to link the other accounts and import them all together. Each imported transaction then waits for [review](reviewing-transactions.md) before going into the ledger.
+Each imported transaction waits for [review](reviewing-transactions.md) before going into the ledger.
+
+:::tip[Link several accounts in a row to import them together]
+Imports will start soon, so there's time to link the other accounts and import them all together.
+:::
 
 The app also offers to link an account right after creating it, and from the connection in Settings.
 
