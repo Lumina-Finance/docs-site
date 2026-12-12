@@ -1,5 +1,5 @@
 {
   "label": "Bank sync",
   "position": 2,
-  "description": "Bring in your bank's transactions automatically, and look over each one before it's added."
+  "description": "Sync transactions from your bank automatically, and review each one before it's added to your ledger."
 }

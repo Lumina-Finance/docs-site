@@ -2,5 +2,5 @@
   "label": "Importing and exporting",
   "position": 3,
   "className": "sidebar-importing",
-  "description": "Let rules fill in new transactions for you, and download all your data whenever you like."
+  "description": "Fill in new transactions automatically with rules, and export all your data."
 }
