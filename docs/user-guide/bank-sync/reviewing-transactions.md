@@ -20,7 +20,7 @@ New transactions from the bank wait under <UiElement>Waiting for review</UiEleme
 2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
-To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as one is done.
+To get through a long list faster, turn on <UiElement>Keep window open</UiElement> so the next item opens as soon as the current item is added or dismissed.
 
 To split a purchase across categories, add it to the ledger first, then [split it](../splits-and-refunds.md#splitting-a-transaction).
 
@@ -42,8 +42,8 @@ Banks sometimes change or remove a transaction after it's in the ledger. When th
 
 ## Pending transactions
 
-Transactions the bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles one, it moves to <UiElement>Waiting for review</UiElement> like any other.
+Transactions the bank hasn't finished processing show in a strip above the list. They don't count toward any balance yet, and once the bank settles a pending transaction, the transaction moves to <UiElement>Waiting for review</UiElement> with the other new items.
 
 ## Bank transactions in the ledger
 
-Transactions from the bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting them](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.
+Transactions from the bank have a bank icon and can be edited like any other transaction. After a change to a date or amount, <UiElement>Restore bank value</UiElement> puts back the bank's value. While the account is linked, though, [moving or deleting bank transactions](linked-accounts.md#editing-moving-and-deleting-bank-transactions) isn't possible.

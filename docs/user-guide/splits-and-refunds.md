@@ -63,7 +63,7 @@ A refund from the bank or from an imported file is already in the ledger, so ins
 2. Pick the matching transaction and choose <UiElement>Link</UiElement>.
 3. Choose <UiElement>Save</UiElement>.
 
-To undo a link, open either transaction, choose the unlink icon next to the other one, and save.
+To undo a link, open either transaction, choose the unlink icon next to the other transaction, and save.
 
 ### How refunds count {#how-refunds-count}
 
@@ -77,4 +77,4 @@ An $89.49 order at Shopporium buys a desk lamp and a bookshelf, filed under "Sho
 
 A refund links to one part of a split, not to the whole transaction. For a return from a split purchase, please link the refund to the part it belongs to.
 
-A refund can't be split, and neither can a purchase with refunds linked to it. To split a purchase that has refunds, please unlink them first, split the purchase, then link each refund to its part.
+A refund can't be split, and neither can a purchase with refunds linked to it. To split a purchase that has refunds, please unlink the refunds first, split the purchase, then link each refund to its part.

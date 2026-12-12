@@ -4,7 +4,7 @@ sidebar_position: 1
 description: Fill in the merchant, category and tags of new transactions with rules you write once, and let auto-match handle the rest.
 ---
 
-Import rules fill in a transaction's merchant, category and tags as it comes in, so there's no need to pick "Costco" and "Groceries" every time. They work on both imported files and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how similar ones were filed.
+Import rules fill in a transaction's merchant, category and tags as it comes in, so there's no need to pick "Costco" and "Groceries" every time. They work on both imported files and new [bank transactions](../bank-sync/index.md), and when no rule matches a bank transaction, auto-match fills it in based on how similar transactions were filed.
 
 <GuideFlow
   steps={[
@@ -35,7 +35,7 @@ Import rules fill in a transaction's merchant, category and tags as it comes in,
 Rules are checked from the top of the list down, so a transaction gets its merchant and category from the first matching rule that sets them. Tags work differently, and a transaction gets the tags from every rule that matches. To change the order, drag a rule by its handle.
 
 :::example[Two rules for one shop]
-"Large Costco trips" sets the category "Home" for Costco purchases of $200.00 or more. Below it, "Costco" sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 one goes under "Groceries". Both get the merchant "Costco" from the second rule, since the first one doesn't set a merchant.
+"Large Costco trips" sets the category "Home" for Costco purchases of $200.00 or more. Below it, "Costco" sets the merchant "Costco" and the category "Groceries". A $250.00 Costco purchase goes under "Home", and an $80.00 Costco purchase goes under "Groceries". Both get the merchant "Costco" from the second rule, since "Large Costco trips" doesn't set a merchant.
 :::
 
 ## When rules apply
@@ -52,7 +52,7 @@ After a change to a rule, choose <UiElement>Reapply updated rules</UiElement> ab
 
 Auto-match fills in a new bank transaction's merchant, category and tags based on how similar bank transactions were filed. It starts working once the ledger holds 50 bank transactions, and it only fills in a detail when the closest matches agree on it.
 
-A rule can also let a transaction skip review, but one filled in only by auto-match always waits for review.
+A rule can also let a transaction skip review, but a transaction filled in only by auto-match always waits for review.
 
 :::tip[Write a rule for shops always filed the same way]
 Rules always come first, so for a shop that should be filed the same way every time, a rule makes sure of it.

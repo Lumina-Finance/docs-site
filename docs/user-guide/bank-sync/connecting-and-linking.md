@@ -21,7 +21,7 @@ Because a bank connection can read bank accounts, it needs more than a password 
 :::warning[Bank sync needs two-factor sign-in]
 Before connecting a provider, please add an authenticator app or a passkey under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 
-If the last authenticator app or passkey is removed later, bank sync pauses until there's one again. Transactions that already synced stay in the ledger.
+If the last authenticator app or passkey is removed later, bank sync pauses until a new authenticator app or passkey is in place. Transactions that already synced stay in the ledger.
 :::
 
 ## Connecting a provider {#adding-the-connection}
@@ -30,7 +30,7 @@ If the last authenticator app or passkey is removed later, bank sync pauses unti
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick the provider.
 3. Paste the credential and choose <UiElement>Connect</UiElement>.
 
-Once connected, the app lists the bank accounts the provider shares. With most providers, that one connection covers every bank added there, even ones added later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
+Once connected, the app lists the bank accounts the provider shares. With most providers, that one connection covers every bank added there, even banks added later, but [Pluggy](providers.md#pluggy) and [Enable Banking](providers.md#enable-banking) need a separate connection for each bank.
 
 ## Linking an account {#linking-an-account}
 
@@ -44,7 +44,7 @@ Bank sync links personal <UiElement>Checking</UiElement>, <UiElement>Savings</Ui
 />
 
 1. Please open the account, choose the status next to <UiElement>Bank sync</UiElement>, then choose <UiElement>Link bank account</UiElement>.
-2. Pick the bank account and choose <UiElement>Continue</UiElement>. If one can't be linked, such as an account in another currency, hover over it or tap it to see why.
+2. Pick the bank account and choose <UiElement>Continue</UiElement>. If a bank account can't be linked, such as an account in another currency, hover over it or tap it to see why.
 3. Choose how far back to import.
 4. Choose <UiElement>Link and import</UiElement>.
 
@@ -68,7 +68,7 @@ Linked accounts sync once a day, starting within 30 minutes of the <UiElement>Da
 
 ## Managing connections
 
-All connections sit under <UiPath>Settings → Bank connections</UiPath>, and opening one shows its status, how many requests it has left today, and its bank accounts.
+All connections sit under <UiPath>Settings → Bank connections</UiPath>, and opening a connection shows its status, how many requests it has left today, and its bank accounts.
 
 <GuideShot
   name="bank-connections"
