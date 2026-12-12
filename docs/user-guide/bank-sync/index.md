@@ -30,7 +30,7 @@ Before you start, please make sure you have:
 - A personal <UiElement>Checking</UiElement>, <UiElement>Savings</UiElement> or <UiElement>Credit card</UiElement> account in Lumina Finance for each bank account you want to sync.
 
 :::warning[Bank sync needs two-factor sign-in]
-Before you connect a provider, please [add an authenticator app or a passkey](connecting-and-linking.md#two-factor-sign-in) under <UiPath>Settings → Security</UiPath>. You don't need either if you only sign in with single sign-on.
+Before you connect a provider, please [add an authenticator app or a passkey](connecting-and-linking.md#two-factor-sign-in) under <UiPath>Settings → Security</UiPath>. You don't need to do this if you are signed in through SSO.
 :::
 
 With those in place and two-factor sign-in on, you're ready to [connect your provider and link your accounts](connecting-and-linking.md).
