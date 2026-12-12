@@ -17,7 +17,7 @@ Split a transaction when one payment covers more than one kind of spending, such
   caption="This supermarket trip gets split into groceries and personal care."
 />
 
-1. Please open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
+1. Open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
 2. Give each part a category and an amount. To add another part, choose <UiElement>Add part</UiElement>.
 3. Keep going until the line under the parts shows nothing left to split.
 4. Choose <UiElement>Save</UiElement>.
@@ -40,7 +40,7 @@ When money comes back for a purchase, link the refund to that purchase. The purc
 
 For transactions entered by hand, add the refund from the purchase:
 
-1. Please open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
+1. Open the purchase and choose <UiElement>Refund</UiElement> at the top of the window.
 2. Check the amount and the date. The form starts with what's left to refund, today's date, and the purchase's merchant and category.
 3. Choose <UiElement>Save</UiElement>.
 
@@ -59,7 +59,7 @@ A refund from the bank or from an imported file is already in the ledger, so ins
   caption="This $34.50 return gets linked to the purchase it came from."
 />
 
-1. Please open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
+1. Open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
 2. Pick the matching transaction and choose <UiElement>Link</UiElement>.
 3. Choose <UiElement>Save</UiElement>.
 

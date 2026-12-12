@@ -16,7 +16,9 @@ New transactions from the bank wait under <UiElement>Waiting for review</UiEleme
 
 ## Adding a new transaction
 
-1. Please select a new item under <UiElement>Waiting for review</UiElement>.
+Each new item opens in a window with the bank's details beside the form.
+
+1. Select a new item under <UiElement>Waiting for review</UiElement>.
 2. Check the merchant and the category. [Import rules](../importing/import-rules.md) or [auto-match](../importing/import-rules.md#matching-from-your-past-transactions) may have filled them in already.
 3. Choose <UiElement>Add to ledger</UiElement>.
 
