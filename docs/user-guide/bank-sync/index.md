@@ -33,4 +33,4 @@ Before you start, please make sure you have:
 Before you connect a provider, please [add an authenticator app or a passkey](connecting-and-linking.md#two-factor-sign-in) under <UiPath>Settings → Security</UiPath>. You don't need either if you only sign in with single sign-on.
 :::
 
-Once you have those, you're ready to [connect your provider and link your accounts](connecting-and-linking.md).
+With those in place and two-factor sign-in on, you're ready to [connect your provider and link your accounts](connecting-and-linking.md).
