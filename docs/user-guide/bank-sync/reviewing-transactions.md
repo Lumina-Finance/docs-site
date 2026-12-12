@@ -30,7 +30,7 @@ To split a purchase across categories, add it to the ledger first, then [split i
 
 ### Adding many at once {#approve-all}
 
-<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. After a change to the [import rules](../importing/import-rules.md), choose <UiElement>Reapply updated rules</UiElement> first, so the waiting items get filled in again with the new rules.
+<UiElement>Approve all</UiElement> adds every waiting item that already has a merchant and a category. After a change to the [import rules](../importing/import-rules.md), <UiElement>Reapply updated rules</UiElement> can fill the waiting items in again with the new rules before they're approved.
 
 :::warning[An account stops syncing at 100 waiting items]
 If 100 new items pile up in one account, that account stops syncing, and syncing starts again by itself once 50 or fewer are left.

@@ -50,7 +50,7 @@ Rules are checked from the top of the list down, so a transaction gets its merch
 - <UiElement>Apply rules automatically</UiElement>. Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
 - <UiElement>Apply rules and skip review</UiElement>. Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to the ledger if the rules gave it a merchant and a category.
 
-After a change to a rule, choose <UiElement>Reapply updated rules</UiElement> above the transactions waiting for review to fill them in again.
+After a change to a rule, <UiElement>Reapply updated rules</UiElement> above the transactions waiting for review is a quick way to fill those transactions in again with the new rule.
 
 ## Auto-match {#matching-from-your-past-transactions}
 
