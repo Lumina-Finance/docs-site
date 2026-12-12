@@ -26,6 +26,8 @@ A rule pairs what a transaction needs to match with the details to fill in.
   caption="This rule files Golden Pantry under Groceries."
 />
 
+New rules start from <UiPath>Settings → Import rules</UiPath>:
+
 1. Open <UiPath>Settings → Import rules</UiPath> and choose <UiElement>Create rule</UiElement>.
 2. Give the rule a name.
 3. Under <UiElement>When</UiElement>, add what a transaction needs to match, such as a description that contains "costco".

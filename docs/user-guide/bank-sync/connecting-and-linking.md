@@ -26,7 +26,7 @@ If the last authenticator app or passkey is removed later, bank sync pauses unti
 
 ## Connecting a provider {#adding-the-connection}
 
-A provider connects through a credential from its own site, such as a setup token or an API key.
+To connect, the app needs a credential from the provider's site, such as a setup token or an API key.
 
 1. Get a credential from the provider, following [its steps on the Providers page](providers.md).
 2. Open <UiPath>Settings → Bank connections</UiPath>, choose <UiElement>Add a connection</UiElement> and pick the provider.
@@ -44,6 +44,8 @@ Bank sync links personal <UiElement>Checking</UiElement>, <UiElement>Savings</Ui
   label="Linking a savings account: opening its bank sync status, choosing Link bank account, picking the bank account, choosing where history starts and choosing Link and import"
   caption="This clip links a savings account, from its bank sync status to Link and import."
 />
+
+A link starts from the account's bank sync status:
 
 1. Open the account, choose the status next to <UiElement>Bank sync</UiElement>, then choose <UiElement>Link bank account</UiElement>.
 2. Pick the bank account and choose <UiElement>Continue</UiElement>. If a bank account can't be linked, such as an account in another currency, hover over it or tap it to see why.

@@ -17,6 +17,8 @@ Split a transaction when one payment covers more than one kind of spending, such
   caption="This supermarket trip gets split into groceries and personal care."
 />
 
+A split starts from the transaction's window:
+
 1. Open the transaction and choose <UiElement>Split</UiElement> at the top of the window.
 2. Give each part a category and an amount. To add another part, choose <UiElement>Add part</UiElement>.
 3. Keep going until the line under the parts shows nothing left to split.
@@ -58,6 +60,8 @@ A refund from the bank or from an imported file is already in the ledger, so ins
   label="Opening an $89.49 Shopporium purchase, choosing Link an existing refund, picking the $34.50 Shopporium return under Likely matches, choosing Link and saving, then reopening the purchase to show Partly refunded"
   caption="This $34.50 return gets linked to the purchase it came from."
 />
+
+The link starts from either the purchase or the refund:
 
 1. Open the purchase and choose <UiElement>Link an existing refund</UiElement>. From the refund, choose <UiElement>Link to an expense</UiElement> instead.
 2. Pick the matching transaction and choose <UiElement>Link</UiElement>.
