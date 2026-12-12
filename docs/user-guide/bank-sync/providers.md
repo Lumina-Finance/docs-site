@@ -25,7 +25,7 @@ Each card shows the most history its provider allows, though some banks keep les
 
 Any banks you add on SimpleFIN Bridge later show up on the same connection.
 
-:::warning[A setup token only works once]
+:::info[A setup token only works once]
 Please create the token right before you paste it.
 :::
 
