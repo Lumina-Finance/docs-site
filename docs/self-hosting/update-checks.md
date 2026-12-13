@@ -5,7 +5,7 @@ description: Choose the version your instance runs and configure notices about n
 
 Lumina Finance supports automatically checking for new releases. This makes it easy to know when a new version is available if you decided to pin the docker image tag in your docker compose stack. 
 
-The Docker image and the example `.env` file both turn update checks on, so an instance has them on unless you turn them off. The app will check GitHub for a newer stable release and make sure its matching image is available on Docker Hub. Once both checks succeed, you'll see <UiElement>New version available</UiElement> with a blinking dot in the sidebar. A [nightly build](nightly-builds.md) never shows it.
+Update checks are on by default. The app will check GitHub for a newer stable release and make sure its matching image is available on Docker Hub. Once both checks succeed, you'll see <UiElement>New version available</UiElement> with a blinking dot in the sidebar.
 
 To stop these checks and their notices, set [`UPDATE_CHECKS_ENABLED`](environment-variables.md#update_checks_enabled) to `false` in `.env`:
 

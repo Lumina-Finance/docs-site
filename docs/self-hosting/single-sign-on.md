@@ -19,12 +19,6 @@ For an instance at `https://lumina-finance.example.com`, the redirect URI is `ht
 
 Once it's registered as a client, add the provider's values to your `.env` file. Setting [`OIDC_GENERIC_CLIENT_ID`](environment-variables.md#oidc_generic_client_id) turns SSO on, so add `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` at the same time.
 
-:::warning[Incomplete SSO settings stop the app from starting]
-Once `OIDC_GENERIC_CLIENT_ID` is set, the app checks the rest of the SSO settings when it starts. If the issuer, client secret or `APP_URL` is missing, the issuer doesn't use `https://`, the scopes don't include `openid`, or `OIDC_GENERIC_ENDPOINT_HOSTS` lists anything but plain hostnames, it won't start. Check the logs with `docker compose logs app` to see which setting needs fixing.
-:::
-
-:::example
-
 ```dotenv
 APP_URL=https://lumina-finance.example.com
 OIDC_GENERIC_ISSUER=https://identity.example.com
@@ -34,11 +28,14 @@ OIDC_GENERIC_DISPLAY_NAME='Single sign-on'
 OIDC_GENERIC_SCOPES='openid email profile'
 OIDC_REQUIRE_VERIFIED_EMAIL=true
 ```
+
+:::warning[Check the logs if the app won't start]
+If an SSO setting is missing or invalid, the app won't start. Please run `docker compose logs app` to see which setting needs to be fixed.
 :::
 
 ### Setting the provider name and scopes
 
-`OIDC_GENERIC_DISPLAY_NAME` sets the provider's name on the sign-in button. When the name matches Authelia, Authentik, Casdoor, Kanidm, Keycloak, Pocket ID, Rauthy or Zitadel, the button also shows that app's logo. The logos come with the app, so showing one makes no request to another site.
+`OIDC_GENERIC_DISPLAY_NAME` sets the provider's name on the sign-in button. If you use the name of a common identity provider, the button shows its logo next to the name.
 
 The scopes, defined in `OIDC_GENERIC_SCOPES`, tell the provider what information the app requests. The default, `openid email profile`, requests your email address and profile information alongside the required `openid` scope.
 
@@ -46,33 +43,15 @@ You can remove `profile` if you'd rather not share your name, and enter it on th
 
 ### Provider addresses on another host {#endpoint-hosts}
 
-The app reads the provider's sign-in, token, key and user information addresses from its discovery document. It only uses addresses on the issuer's own host. If your provider publishes one of them on another host, add that host to `OIDC_GENERIC_ENDPOINT_HOSTS` as a plain hostname, without `https://`, a port or a path. Separate several with commas:
+If your provider serves some of its addresses from a host other than your issuer's, please add each of those hosts to `OIDC_GENERIC_ENDPOINT_HOSTS`, separated by commas, and then recreate the app:
 
 ```dotenv
 OIDC_GENERIC_ENDPOINT_HOSTS=auth.example.com,keys.example.com
 ```
 
-Without it, the app refuses the provider, sign-in fails and the logs name the address and its host. Recreate the app after adding the host.
-
 ### Requiring a verified email address
 
-By default, the app requires the provider to confirm that your email address is verified before it sends the link that creates a user account through single sign-on. Some self-hosted providers may not verify email addresses, or may not report them as verified. If new sign-ups show <UiElement>Sign-in failed</UiElement> with "Identity provider did not verify the email address", set [`OIDC_REQUIRE_VERIFIED_EMAIL`](environment-variables.md#oidc_require_verified_email) to `false`.
-
-With this setting off, anyone with an account at your provider can enter any email address during sign-up, and the app will send a confirmation link there. The account is only created if the owner of that email address opens the link and signs in with that same provider account, so entering someone else's address won't create an account for them. The email owner can simply ignore the messages, and they are capped by the [daily limit of sign-up emails](email.md#signup-confirmation).
-
-One risk remains with the setting off. If someone can get the address's owner signed in at the provider with their own provider account, opening the link creates an account that person can sign in to.
-
-## Creating an account {#creating-an-account}
-
-Once single sign-on is on, the login and sign-up pages show a button for the provider below their form. When someone without an account uses it, the app confirms their email address before it creates the account:
-
-1. They choose the provider's button and sign in at the provider.
-2. The app asks for their name, base currency and timezone. They select <UiElement>Create account</UiElement>, and the app shows <UiElement>Check your email to finish creating your account</UiElement>.
-3. They open the link in the email. The app shows <UiElement>Thanks for confirming your email</UiElement> and takes them to the provider, where they sign in with the same account again. The app then creates their account and signs them in.
-
-Nothing is saved until that final step, so leaving early creates no account. The link stays valid for 24 hours and works even in a browser already signed in to another account. Signing in at the provider with a different account prompts the person to switch back to the one they started with.
-
-The app sends this email the same way it sends [sign-up confirmation emails](email.md#signup-confirmation), so [email delivery](email.md#configure-smtp) must work before anyone can create an account through the provider. The same daily limit applies, and an address that already has an account is sent nothing.
+By default, the app requires the provider to confirm that your email address is verified before it can create a user account through single sign-on. Some identity providers may not verify email addresses, or may not tell the app that they're verified. If new sign-ups show <UiElement>Sign-in failed</UiElement> with "Identity provider did not verify the email address", set [`OIDC_REQUIRE_VERIFIED_EMAIL`](environment-variables.md#oidc_require_verified_email) to `false`.
 
 ## Existing accounts
 
@@ -80,18 +59,12 @@ The app never links a provider sign-in to an existing account automatically, eve
 
 To use the provider from then on, they sign in with their password, go to <UiPath>Settings → Security</UiPath>, choose <UiElement>Link</UiElement> next to the provider under <UiElement>Sign-in providers</UiElement>, and complete any MFA steps as required.
 
-The email address the provider reports must match the account's email address. If the addresses differ, the link is refused with "The identity provider's email address must match your account's email address" and nothing is linked.
+The email address your provider gives the app must match the account's email address. If the addresses differ, the link is refused with "The identity provider's email address must match your account's email address" and nothing is linked.
 
 ## Changing the provider's issuer {#changing-the-issuer}
 
-If you change `OIDC_GENERIC_ISSUER`, for example to move to a different identity provider, accounts linked under the old issuer no longer sign in through the provider's button. Changing the client ID, client secret, display name or scopes keeps every link.
-
-After the change, each person signs in another way and links the provider again from <UiPath>Settings → Security</UiPath>. Someone whose account has no password or passkey first selects <UiElement>Forgot password?</UiElement> on the login page to set a password and remove the account's old links. If you change the issuer back, links from before the change sign in again, except on accounts that reset their password in between.
-
-## Removing the provider {#removing-the-provider}
-
-When you remove the provider, switch it off or change its issuer, the app signs out everyone who signed in through it the next time the server starts. Sessions started with a password or a passkey stay signed in. If you offer the provider again, its people can sign in through it again.
+If you change `OIDC_GENERIC_ISSUER`, for example to move to a different identity provider, you'll need to link your account to the provider again. Please sign in with your password or passkey, then link the provider from <UiPath>Settings → Security</UiPath>. If your account has no password or passkey, please select <UiElement>Forgot password?</UiElement> on the login page to set a password first.
 
 ## Closing registration {#closing-registration}
 
-Anyone who can sign in to your provider and open the confirmation email sent to the address it reports can create an account in the app. [Closing registration](closing-registration.md) stops that as well as the sign-up form. People whose accounts already have the provider linked keep signing in with it, and anyone with an account can still link it from their security settings.
+Anyone who can sign in to your provider can create an account in the app. If you'd rather nobody new signs up, you can [close registration](closing-registration.md). Closing registration stops sign-ups through both your provider and the sign-up form, but accounts already linked to your provider will still sign in with it.

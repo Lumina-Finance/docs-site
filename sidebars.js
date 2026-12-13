@@ -15,7 +15,6 @@ const sidebars = {
     },
     'self-hosting/instance-url',
     'self-hosting/email',
-    'self-hosting/bank-sync',
     'self-hosting/update-checks',
     'self-hosting/closing-registration',
     {
@@ -29,7 +28,6 @@ const sidebars = {
     'self-hosting/encryption-keys',
     'self-hosting/database-role-passwords',
     'self-hosting/blocking-abuse',
-    'self-hosting/maintenance-notice',
     {
       type: 'html',
       value: '<h2>Reference</h2>',

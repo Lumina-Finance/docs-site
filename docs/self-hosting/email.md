@@ -3,12 +3,12 @@ title: Email
 description: Configure SMTP delivery to receive sign-up confirmation and password-reset emails from your instance.
 ---
 
-Lumina Finance uses email to send sign-up confirmation, password-reset and email change links, and to tell people when a bank connection needs them. This page explains how to connect your email provider through SMTP and check that those links reach your inbox.
+Lumina Finance uses email to send sign-up confirmation, password reset and email change links, and to tell people when a bank connection needs them.
 
 ## Setting up email delivery {#configure-smtp}
 
 :::info[Links are logged to console by default]
-By default, the app writes outgoing emails in the log. They hold the sign-up confirmation, password reset and email change links and tokens.
+By default, the app writes outgoing emails in its log, links included.
 :::
 
 By default, outgoing emails are written to the app's logs. To receive them in your inbox, you'll need to connect the app to an SMTP server using the connection details and credentials supplied by your email provider.
@@ -40,10 +40,6 @@ If you haven't connected an email provider, the link is written to the app's log
 
 Each address can receive up to 3 sign-up emails in a rolling 24-hour period, which [`SIGNUP_DAILY_EMAIL_LIMIT`](environment-variables.md#signup_daily_email_limit) changes. An email that fails to send doesn't count toward that limit.
 
-## Email change emails {#email-change}
-
-When someone asks to change their account's email address, the app emails a confirmation link to the new address. The link works once, for 15 minutes. When it's opened, the account's address changes, every session of the account ends, and the old address gets a notice that has no link in it.
-
 ## Applying and checking the settings {#test-delivery}
 
 Once you've saved the `.env` file, recreate the app to load the new settings. Then, request a password reset on the login screen to see if you can receive the email. Clicking on the link sent in the email should bring you to the password reset screen. A sign-up confirmation email works the same way.
@@ -52,7 +48,7 @@ If the email doesn't arrive, double check to make sure your credentials are corr
 
 ### Mail server timeouts
 
-The app waits 10 seconds for each step of a delivery. If your mail server stops answering, the password reset request still completes, and a warning in the logs shows that the email failed to send. The account then waits before another reset email is tried, as the [built-in rate limiter](#built-in-rate-limiter) explains.
+If your mail server stops answering, the password reset request still completes, and a warning in the logs shows that the email failed to send. The account then waits before another reset email is tried, as the [built-in rate limiter](#built-in-rate-limiter) explains.
 
 ### Built-in rate limiter
 

@@ -15,12 +15,6 @@ Every time it starts, the app connects as the admin role and sets both roles' pa
 
 Because the database follows whatever the app resolves, changing a password never requires a command in PostgreSQL. It also means a password you change by hand in the database is overwritten at the next start.
 
-## What the roles may hold
-
-The app creates both roles with the right to sign in and no other rights. They have no superuser, create-role, create-database, row-level security bypass or replication rights, and `lumina_app` belongs to no other role. The app sets these only when it creates a role, and checks them every time it starts. If a role has since gained one, or lost the right to sign in, the app stops at startup. The message names the role and the right, and lists the SQL statements a superuser can run to put it right.
-
-The admin role behind [`DB_USER`](environment-variables.md#db_user) doesn't need superuser rights to set the roles up.
-
 ## Changing the passwords
 
 :::warning[Before you begin]
@@ -50,7 +44,7 @@ The old passwords stop working as soon as the app has started. While `.env` sets
 
 ### Letting the app generate new ones
 
-If you never set the passwords yourself, delete the file for the role you want to change, then start the app again:
+If you never set the passwords yourself, please delete the file for the role you want to change, then restart the app:
 
 ```bash
 docker compose exec app python -c "import os; os.remove('/data/secrets/app_db_password')"

@@ -48,7 +48,7 @@ For example, a rule called "Large Costco trips" might set the category "Home" fo
 
 - <UiElement>Apply rules myself</UiElement>: Nothing is filled in automatically, and imports wait for review.
 - <UiElement>Apply rules automatically</UiElement>: Rules and auto-match fill in each transaction as it comes in, and bank transactions still wait for [review](../bank-sync/reviewing-transactions.md).
-- <UiElement>Apply rules and skip review</UiElement>: Rules and auto-match fill in each transaction as it comes in, and a new bank transaction goes straight to your ledger if your rules gave it a merchant and a category.
+- <UiElement>Apply rules and skip review</UiElement>: Rules and auto-match fill in each transaction as it comes in. A new bank transaction goes straight to your ledger once it has a merchant and a category, and otherwise it will still wait for review.
 
 A change to a rule doesn't touch transactions already waiting for review. To run those transactions against your updated rules, press <UiElement>Reapply updated rules</UiElement> above the list.
 

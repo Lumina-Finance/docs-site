@@ -16,7 +16,7 @@ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out access_private
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out refresh_private.pem
 ```
 
-Keep the existing filenames. You don't need to change any mounts or environment variables when using these default paths. With the packaged `compose.yml`, the app makes user 65532 the owner of everything under `/data` each time it starts, so files you copy in need no permission change.
+Keep the existing filenames. You don't need to change any mounts, environment variables or file permissions when using these default paths.
 
 :::warning[Invalid key files are deleted]
 When the app starts, it deletes a key file that's empty, protected by a passphrase or can't be read as a private key, and generates a new key in its place. This applies to files at a custom path too, so keep a copy of your keys outside the container. Other key types, such as EC keys, pass this check but stop the app from starting, since only RSA keys are supported.
@@ -38,7 +38,7 @@ Replacing the signing keys doesn't touch your stored data. To undo a replacement
 
 ## Using another directory or filename
 
-If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. The app runs as user 65532, so that user needs to be able to read both files, and the app only takes ownership of files under `/data`. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
+If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. If the files are outside `/data`, please make sure user 65532 can read them, because the app runs as that user. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
 
 :::example
 To use `access.pem` and `refresh.pem` in `/data/signing-keys`, set:
@@ -53,18 +53,6 @@ JWT_REFRESH_PRIVATE_KEY_PATH=/data/signing-keys/refresh.pem
 
 The app exposes its public keys as a JSON Web Key Set (JWKS) at `/api/auth/.well-known/jwks.json`. Gateways and reverse proxies that support JWT verification can use these keys to verify JWT signatures before forwarding requests to the application. For details on how to configure this, please refer to the documentation of the gateway or reverse proxy that you are using.
 
-Some verifiers look up keys through an OpenID discovery document instead and require every token's issuer to match it exactly. To publish one, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina-finance.example.com/api/auth` behind the bundled web server (omit any trailing slash, since some verifiers join paths without handling one). The app then serves the document publicly at that address followed by `/.well-known/openid-configuration`, listing the issuer, the key set address and the RS256 algorithm.
+If your verifier looks up keys through an OpenID discovery document instead, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina-finance.example.com/api/auth`, with no trailing slash. Then configure your verifier with that same issuer and the `access` audience.
 
-Configure your verifier with that same issuer and require the `access` audience. Other tokens, such as refresh tokens and sign-up confirmation links, share the issuer and differ only by audience. Note that changing the issuer signs everyone out.
-
-### Changing the access key
-
-A gateway that caches the key set can keep an old copy for a while, two hours in some cases. If you swap the access key in one go, the gateway refuses every token the new key signs until it fetches the key set again. To avoid that, publish the new key before the app signs with it, using a second access key. The app lists the second key in the key set and accepts tokens it signed, but never signs with it.
-
-1. Create the new key, give it an identifier no other key uses, and set it as the second key with [`JWT_ACCESS_SECOND_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_second_private_key_path) and [`JWT_ACCESS_SECOND_KID`](environment-variables.md#jwt_access_second_kid). Restart the app. Then wait at least as long as your gateway keeps the key set, counting from when the last copy of the app restarted.
-2. Swap the keys. Point [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_ACCESS_KID`](environment-variables.md#jwt_access_kid) at the new key and its identifier, and the two second-key settings at the old key and its identifier. If you never set an identifier, the old one is `access-kid`. Restart the app. It now signs with the new key, and tokens the old key signed keep working.
-3. Wait until the tokens the old key signed have expired, counting from when the last copy of the app restarted. Sign-up email links last 24 hours, the longest by default. Then remove both second-key settings and restart.
-
-Check the paths before each restart. With the bundled image, a signing key path that points to a missing file gets a newly generated key, and no gateway has seen that key. A second key path that points to a missing file stops the app instead.
-
-If the old key may have leaked, skip these steps and replace it at once, as [Replacing the keys later](#replacing-the-keys-later) describes, since the old key stays trusted for as long as it's the second key. Until your gateway fetches the key set again, it refuses the tokens the new key signs.
+If your gateway keeps a copy of the key set, it will refuse tokens from a new access key until it fetches the key set again. Please refer to your gateway's documentation for how to refresh its copy.

@@ -12,7 +12,7 @@ docker compose pull app
 docker compose up -d
 ```
 
-The `nightly` tag moves to each new build. Every build also gets a fixed tag in the form `<version>-nightly.<build number>`. Set `APP_IMAGE_TAG` to it to stay on that one build. A nightly build never shows the new version notice of the [update checks](update-checks.md).
+If you'd rather stay on one build, you can set `APP_IMAGE_TAG` to its fixed tag, in the form `<version>-nightly.<build number>`.
 
 :::warning[Back up before you switch]
 Nightly builds haven't been through release testing, so expect rough edges and bugs. 
