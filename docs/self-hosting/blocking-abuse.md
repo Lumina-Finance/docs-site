@@ -17,8 +17,8 @@ The count follows the address typed on the sign-in form, so an address with no a
 
 Run fail2ban on the machine that runs Docker. Leave [`LOG_LEVEL`](environment-variables.md#log_level) at `INFO` or `DEBUG`, since `WARNING` and `ERROR` stop these lines and fail2ban would then ban no one. These steps read the log files of Docker's standard `json-file` logging driver, so if your Docker is set to another driver, set `driver: json-file` under `logging` for the app service in your Compose file.
 
-:::warning[Behind a reverse proxy on a public address?]
-Set `TRUSTED_PROXIES` first, as [described below](#behind-a-reverse-proxy). Without it the log shows your proxy's address, and fail2ban would ban the proxy.
+:::warning[Set TRUSTED_PROXIES first if you use a reverse proxy]
+Without it, the app logs your proxy's address instead of each visitor's, so fail2ban would ban your proxy. You can learn how to set it in [Behind a reverse proxy](#behind-a-reverse-proxy).
 :::
 
 1. Install fail2ban with your system's package manager.
@@ -35,7 +35,7 @@ Set `TRUSTED_PROXIES` first, as [described below](#behind-a-reverse-proxy). With
 
    ```ini
    # Ban an address for an hour after 10 matching requests in 10 minutes
-   # Behind a reverse proxy on a public address, set TRUSTED_PROXIES first
+   # Behind a reverse proxy, set TRUSTED_PROXIES first
    # After an update replaces the container, run: fail2ban-client reload
    [lumina-finance]
    enabled = true
@@ -76,23 +76,17 @@ Run `sudo fail2ban-client reload` each time `docker compose up -d` replaces the 
 
 ## Behind a reverse proxy
 
-The app believes the client address forwarded by a proxy on a private address, so a reverse proxy on the same Docker network or private network needs no setting. A visitor on your own private network is logged under the proxy's address. If your proxy is on a public address, the log shows the proxy's address, and fail2ban would ban the proxy. Name it with [`TRUSTED_PROXIES`](environment-variables.md#trusted_proxies) in `.env`, then run `docker compose up -d` again and reload fail2ban:
+Until you name your reverse proxy in [`TRUSTED_PROXIES`](environment-variables.md#trusted_proxies), the app logs the proxy's address for every visitor, so fail2ban would ban your proxy. Please set `TRUSTED_PROXIES` in `.env`, then run `docker compose up -d` again and reload fail2ban:
 
 ```dotenv
-TRUSTED_PROXIES=203.0.113.7/32
+TRUSTED_PROXIES=172.18.0.0/16
 ```
-
-Setting it replaces the default, so list every proxy requests pass through, private ones included, since the first address not listed is the one that gets banned. Only list proxies you control, since the app believes the address they forward.
-
-:::warning[Machines on your private network]
-With the default, anything on a private network that can connect to the container directly can name any address, and could get that address banned. If you don't trust everything on that network, name your proxies with `TRUSTED_PROXIES`.
-:::
 
 The ban only stops visitors whose connections reach this machine through a port Docker publishes, such as when your proxy is another container here. If your proxy runs on this machine outside Docker, set `chain = INPUT` in the jail. If it runs on another machine, this jail's ban can't stop anyone, since their connections arrive from the proxy, so the ban has to happen on that machine.
 
 ## IPv6
 
-The Compose file leaves IPv6 off for its network. If this machine has a public IPv6 address, Docker then passes IPv6 visitors to the app from its own private address. All of them share one logged address, none can be banned, and since private addresses are trusted by default, any of them can name another address and get it banned.
+The Compose file leaves IPv6 off for its network, so if this machine has a public IPv6 address, Docker passes every IPv6 visitor to the app from one private address of its own. They all share that one logged address, so fail2ban can't ban any of them.
 
 So on a machine with a public IPv6 address, configure one of these in `compose.override.yml`, then run `docker compose up -d` again and reload fail2ban. To take IPv6 visitors and ban them by their own address, turn on IPv6 for the network:
 

@@ -3,12 +3,12 @@ title: Email
 description: Configure SMTP delivery to receive sign-up confirmation and password-reset emails from your instance.
 ---
 
-Lumina Finance uses email to send sign-up confirmation and password-reset links. This page explains how to connect your email provider through SMTP and check that those links reach your inbox.
+Lumina Finance uses email to send sign-up confirmation, password reset and email change links, and to tell people when a bank connection needs them.
 
 ## Setting up email delivery {#configure-smtp}
 
 :::info[Links are logged to console by default]
-By default, the app writes outgoing emails, which contain sign-up confirmation and password reset links and tokens, in the log.
+By default, the app writes outgoing emails in its log, links included.
 :::
 
 By default, outgoing emails are written to the app's logs. To receive them in your inbox, you'll need to connect the app to an SMTP server using the connection details and credentials supplied by your email provider.

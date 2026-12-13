@@ -55,6 +55,7 @@ const config = {
       title: 'Lumina Finance',
       logo: {alt: '', src: 'img/logo.png'},
       items: [
+        {type: 'doc', docId: 'user-guide/index', label: 'User guide', position: 'left'},
         {type: 'doc', docId: 'self-hosting/getting-started', label: 'Self-hosting', position: 'left'},
       ],
     },

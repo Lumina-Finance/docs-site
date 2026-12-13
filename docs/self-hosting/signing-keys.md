@@ -16,7 +16,7 @@ openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out access_private
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out refresh_private.pem
 ```
 
-Keep the existing filenames and make sure the app can read both files. You don't need to change any mounts or environment variables when using these default paths.
+Keep the existing filenames. You don't need to change any mounts, environment variables or file permissions when using these default paths.
 
 :::warning[Invalid key files are deleted]
 When the app starts, it deletes a key file that's empty, protected by a passphrase or can't be read as a private key, and generates a new key in its place. This applies to files at a custom path too, so keep a copy of your keys outside the container. Other key types, such as EC keys, pass this check but stop the app from starting, since only RSA keys are supported.
@@ -38,7 +38,7 @@ Replacing the signing keys doesn't touch your stored data. To undo a replacement
 
 ## Using another directory or filename
 
-If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
+If you'd like to use another directory or different filenames, set [`JWT_ACCESS_PRIVATE_KEY_PATH`](environment-variables.md#jwt_access_private_key_path) and [`JWT_REFRESH_PRIVATE_KEY_PATH`](environment-variables.md#jwt_refresh_private_key_path) in `.env` to the full paths inside the app container. If the files are outside `/data`, please make sure user 65532 can read them, because the app runs as that user. Double-check both paths, since a path that points to a missing file gets a newly generated key rather than an error.
 
 :::example
 To use `access.pem` and `refresh.pem` in `/data/signing-keys`, set:
@@ -53,4 +53,6 @@ JWT_REFRESH_PRIVATE_KEY_PATH=/data/signing-keys/refresh.pem
 
 The app exposes its public keys as a JSON Web Key Set (JWKS) at `/api/auth/.well-known/jwks.json`. Gateways and reverse proxies that support JWT verification can use these keys to verify JWT signatures before forwarding requests to the application. For details on how to configure this, please refer to the documentation of the gateway or reverse proxy that you are using.
 
-If your gateway caches the key set, it may keep checking tokens against the old key after you replace one. Changing [`JWT_ACCESS_KID`](environment-variables.md#jwt_access_kid) when you replace the access key gives the new key a different identifier, which prompts gateways that look keys up by identifier to fetch the key set again.
+If your verifier looks up keys through an OpenID discovery document instead, set [`JWT_ISSUER`](environment-variables.md#jwt_issuer) to the public address of the app's `/auth` routes, such as `https://lumina-finance.example.com/api/auth`, with no trailing slash. Then configure your verifier with that same issuer and the `access` audience.
+
+If your gateway keeps a copy of the key set, it will refuse tokens from a new access key until it fetches the key set again. Please refer to your gateway's documentation for how to refresh its copy.

@@ -12,7 +12,7 @@ Environment variables are the settings you put in `.env` to configure your Lumin
 <dl>
 <EnvironmentVariable name="APP_IMAGE_TAG" type="Text" defaultValue={<code>latest</code>}>
 
-The Lumina Finance Docker image tag. Pinning a version doesn't disable [update checks](update-checks.md).
+The Lumina Finance Docker image tag. You can pin a version, or set it to `nightly` to try [nightly builds](nightly-builds.md).
 
 </EnvironmentVariable>
 
@@ -36,7 +36,7 @@ The database the app connects to.
 
 <EnvironmentVariable name="DB_USER" type="Text" defaultValue="None" required="Always" example="lumina">
 
-The PostgreSQL admin role the app uses at startup to create its separate migration and application roles.
+The PostgreSQL admin role the app uses at startup to create its separate migration and application roles. This role doesn't need to be a superuser, but it does need permission to create roles, and it must either own the database and its `public` schema or hold their privileges with the grant option.
 
 </EnvironmentVariable>
 
@@ -61,6 +61,40 @@ The password for `lumina_app`, the role the app uses to handle requests. This ro
 If you leave it unset, the app generates a password and saves it in `/data/secrets/app_db_password`. If that file is lost, it generates a new password and updates the role the next time it starts.
 
 </EnvironmentVariable>
+
+<EnvironmentVariable name="PGSSLMODE" type="Text" defaultValue={<code>prefer</code>} example="verify-full">
+
+How the app secures its connection to PostgreSQL. This setting takes PostgreSQL's own `sslmode` values, and the default, `prefer`, uses TLS whenever your server offers it. With `verify-full`, the app also checks that your server's certificate comes from the authority in [`PGSSLROOTCERT`](#pgsslrootcert) and matches `DB_HOST`. Please refer to PostgreSQL's documentation for the other values.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="PGSSLROOTCERT" type="File path" defaultValue="None" required={<>When <code>PGSSLMODE=verify-full</code></>} dependsOn="PGSSLMODE" example="/certs/database-ca.pem">
+
+The path to the certificate authority bundle that `PGSSLMODE=verify-full` checks your server's certificate against, such as your database provider's bundle. Please mount the file read-only by adding a line like this under the `app` service's `volumes` in `compose.yml`, and make sure user 65532 can read it:
+
+```yaml
+      - ./database-ca.pem:/certs/database-ca.pem:ro
+```
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_SIZE" type="Number" defaultValue={<code>5</code>} example="20">
+
+How many database connections the app keeps open to handle requests, at least 1. Please make sure your PostgreSQL server's `max_connections` allows twice the sum of `DB_POOL_SIZE` and [`DB_POOL_MAX_OVERFLOW`](#db_pool_max_overflow), because the app keeps two pools of this size.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_MAX_OVERFLOW" type="Number" defaultValue={<code>10</code>} example="30">
+
+How many extra connections the app may open while all of its [`DB_POOL_SIZE`](#db_pool_size) connections are busy, at least 0. You can set it to `0` to keep the app to the pool's size.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="DB_POOL_TIMEOUT_SECONDS" type="Duration in seconds" defaultValue={<code>30</code>} example="10">
+
+How many seconds a request waits for a free database connection before failing, at least 1.
+
+</EnvironmentVariable>
 </dl>
 
 ## Instance URL and update checks
@@ -74,9 +108,9 @@ See [Setting the URL](instance-url.md#setting-the-url) for the matching `.env` c
 
 </EnvironmentVariable>
 
-<EnvironmentVariable name="UPDATE_CHECKS_ENABLED" type="Boolean" defaultValue={<code>false</code>} values={<><code>true</code> · <code>false</code></>} example="true">
+<EnvironmentVariable name="UPDATE_CHECKS_ENABLED" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="false">
 
-Controls whether the app checks GitHub releases and Docker Hub for a newer version. The example `.env` file sets it to `true`. Set it to `false` to turn off the checks and their notices. [Automatic update checks](update-checks.md) explains when you'll see an update.
+Controls whether the app checks GitHub releases and Docker Hub for a newer version. You can set it to `false` to turn off [the checks and their notices](update-checks.md).
 
 </EnvironmentVariable>
 </dl>
@@ -94,9 +128,9 @@ How much the app writes to its log. `ERROR` writes only server errors, `WARNING`
 ## Proxies
 
 <dl>
-<EnvironmentVariable name="TRUSTED_PROXIES" type="Addresses or ranges, separated by spaces" defaultValue="private_ranges" example="203.0.113.7/32">
+<EnvironmentVariable name="TRUSTED_PROXIES" type="Addresses or ranges, separated by spaces" defaultValue="Blank" example="172.18.0.0/16">
 
-The reverse proxies in front of the app whose forwarded client address it believes, so the log shows the visitor and not the proxy. The default believes any private address, so a proxy on a public address must be named, or sign-in cookies won't be marked Secure and bans won't work. [Fail2ban integration](blocking-abuse.md#behind-a-reverse-proxy) explains when to set it.
+The reverse proxies the app trusts to pass on each visitor's address and protocol. If you run the app behind a reverse proxy, please name it here, so sign-in cookies are marked Secure and [fail2ban](blocking-abuse.md#behind-a-reverse-proxy) bans visitors rather than your proxy.
 
 </EnvironmentVariable>
 </dl>
@@ -124,7 +158,7 @@ Keep this key safe, since losing it permanently locks everyone out of your insta
 
 <EnvironmentVariable name="BANK_TRANSACTION_HASH_KEY" type="Secret" defaultValue="Generated on first start">
 
-The key the app uses to hash the bank account and each transaction's bank ID when you import an OFX or QFX statement, so it can skip transactions you already have without keeping your account numbers or the bank's IDs. It must be 64 lower-case hex characters, such as the output of `openssl rand -hex 32`. If you don't supply one, the app generates it on first start and saves it in `/data/secrets/bank_transaction_hash_key`.
+The key the app uses to hash your bank account numbers and the bank's transaction IDs whenever you import an OFX or QFX statement or sync a bank. The app keeps only those hashes, and that's enough for it to recognize transactions you already have. The key must be 64 lower-case hex characters, such as the output of `openssl rand -hex 32`. If you leave it unset, the app generates it on first start and saves it in `/data/secrets/bank_transaction_hash_key`.
 
 Back this key up with your database. The app checks it every time it starts, and won't start if it's missing or doesn't match the one your saved transactions were hashed with. If you've lost it, follow [Resetting a lost key](encryption-keys.md#reset-the-bank-transaction-hash-key).
 
@@ -162,7 +196,9 @@ How long a refresh token keeps working after the app replaces it with a new one.
 
 <EnvironmentVariable name="JWT_ISSUER" type="Text" defaultValue={<code>lumina-finance</code>}>
 
-The issuer the app includes in its signed tokens.
+The issuer the app includes in its signed tokens. You only need to set it when a gateway or other token verifier in front of the app needs it.
+
+Please set it to the `https://` address you reach the app on, ending in `/auth`, such as `https://lumina-finance.example.com/api/auth`. The app then publishes a discovery document at that address, so [your gateway can find the app's signing keys](signing-keys.md#verifying-jwt-signatures).
 
 </EnvironmentVariable>
 
@@ -220,7 +256,7 @@ How long you have to confirm an MFA setup. This covers authenticator apps and pa
 <dl>
 <EnvironmentVariable name="EMAIL_BACKEND" type="Choice" defaultValue={<code>logging</code>} values={<><code>logging</code> · <code>smtp</code></>} example="smtp">
 
-How the app handles outgoing sign-up confirmation and password-reset emails. Set it to `smtp` to send them through your email provider. The default, `logging`, writes the messages and their links to log.
+How the app handles its outgoing emails, such as sign-up confirmation, password reset and email change links. The default, `logging`, writes each message and its links to the app's log, and you can set it to `smtp` to send them through your email provider.
 
 </EnvironmentVariable>
 
@@ -285,8 +321,8 @@ The maximum number of sign-up confirmation emails one email address can receive 
 
 ## Single sign-on
 
-:::warning[SSO settings are checked when the app starts]
-Setting `OIDC_GENERIC_CLIENT_ID` turns SSO on. From then on, `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` must all be set, the issuer must use `https://`, and `OIDC_GENERIC_SCOPES` must include `openid`. If any of these is missing or invalid, the app won't start, and its logs name the setting at fault. An `APP_URL` that's set but wrong lets the app start, but sign-in fails when the provider sends you back.
+:::warning[Set the required SSO settings together]
+Once `OIDC_GENERIC_CLIENT_ID` is set, `OIDC_GENERIC_ISSUER`, `OIDC_GENERIC_CLIENT_SECRET` and `APP_URL` must be set too. The issuer must use `https://`, `OIDC_GENERIC_SCOPES` must include `openid`, and `OIDC_GENERIC_ENDPOINT_HOSTS` may list only hostnames. If any of these is missing or invalid, the app won't start.
 :::
 
 <dl>
@@ -310,7 +346,13 @@ The client secret issued with your client ID.
 
 <EnvironmentVariable name="OIDC_GENERIC_DISPLAY_NAME" type="Text" defaultValue={<code>OIDC</code>} usedWith={<>An enabled OIDC provider</>} example="'Authentik'">
 
-The provider name on the sign-in button. Use a name you'll recognize, such as `Authentik`. When the name matches a supported self-hosted app, its logo appears on the button.
+The provider name on the sign-in button, up to 100 characters. If you use the name of a common identity provider, the button shows its logo next to the name.
+
+</EnvironmentVariable>
+
+<EnvironmentVariable name="OIDC_GENERIC_ENDPOINT_HOSTS" type="Comma-separated list" defaultValue="Blank" usedWith={<>An enabled OIDC provider</>} example="auth.example.com">
+
+The hosts, other than your issuer's, that your provider serves some of its addresses from, separated by commas. Please list each host by its hostname only, without `https://`, a port or a path. You can learn more in [Provider addresses on another host](single-sign-on.md#endpoint-hosts).
 
 </EnvironmentVariable>
 
@@ -322,7 +364,7 @@ The information the app requests from your provider. The default includes your e
 
 <EnvironmentVariable name="OIDC_REQUIRE_VERIFIED_EMAIL" type="Boolean" defaultValue={<code>true</code>} values={<><code>true</code> · <code>false</code></>} example="true">
 
-Whether your provider must confirm a verified email address before a first sign-in can create a user account. If your self-hosted provider doesn't verify email addresses, set this to `false` to allow user account creation without that confirmation.
+Whether creating an account through single sign-on needs an email address that your provider has verified. If your provider doesn't verify email addresses, you can set this to `false`.
 
 </EnvironmentVariable>
 
@@ -345,6 +387,15 @@ How long a fresh confirmation with your provider remains valid for a sensitive a
 </EnvironmentVariable>
 </dl>
 
+## Bank sync
+
+<dl>
+<EnvironmentVariable name="BANK_SYNC_WORKER_CONCURRENCY" type="Number" defaultValue={<code>2</code>} example="4">
+
+How many bank connections the app syncs at the same time, at least 1.
+
+</EnvironmentVariable></dl>
+
 ## Exchange rates
 
 :::note[Instances with no access to Frankfurter]
@@ -361,6 +412,8 @@ The URL the app uses to retrieve exchange rates. To use your own Frankfurter ins
 <EnvironmentVariable name="VALKEY_URL" type="URL" defaultValue="Blank" example="valkey://valkey:6379">
 
 The address of the cache the app keeps exchange rates in. Leave it blank to turn the cache off, and the app asks Frankfurter for rates every time it needs them. The example `.env` file points it at the `valkey` service in the packaged `compose.yml`.
+
+The expected format is `valkey://host:port`, or `valkeys://host:port` for a TLS connection.
 
 If your `compose.yml` has no `valkey` service, add it under `services`, next to `app` and `postgres`:
 

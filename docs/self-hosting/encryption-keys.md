@@ -3,7 +3,7 @@ title: Encryption and hash keys
 description: Rotate your application encryption key, and back up or reset the bank transaction hash key.
 ---
 
-Your application encryption key protects stored secrets, including those used for two-factor authentication and single sign-on. The bank transaction hash key lets the app skip transactions you already have when you import a statement again. This page explains how to rotate the encryption key, re-encrypt those secrets, and apply the replacement to your instance, and how to back up or reset the hash key.
+Your application encryption key protects the secrets the app stores, such as those for two-factor authentication and single sign-on. Your bank transaction hash key lets the app recognize transactions you already have, so importing a statement again or syncing a bank won't add them twice.
 
 ## Required preparations
 
@@ -27,7 +27,7 @@ Stop the app before rotating the key and keep it stopped until the rotation has 
 
 ### Stopping the app
 
-Stop the app container while leaving PostgreSQL running so the rotation command can access the database:
+Please stop the app container, but leave PostgreSQL running so the rotation command can reach the database:
 
 ```bash
 docker compose stop app
@@ -51,7 +51,7 @@ With the **app still stopped**, run the following command, replacing `your-new-k
 docker compose run --rm --no-deps app rotate-app-encryption-key "your-new-key"
 ```
 
-The command re-encrypts all the stored secrets in one go, so if it reports an error, nothing has been changed. Keep the app stopped, fix the problem it reports, and run the command again.
+The command re-encrypts all the stored secrets in one go, so if it shows an error, nothing has been changed. Keep the app stopped, fix the problem the error describes, and run the command again.
 
 If the command refuses to rotate because the new key is already in use, check where you are in the process:
 
@@ -80,7 +80,7 @@ Then, check that the app starts and that you can use your existing TOTP authenti
 
 ## The bank transaction hash key {#bank-transaction-hash-key}
 
-When you import an OFX or QFX statement, Lumina Finance doesn't keep your bank account numbers or the bank's transaction IDs. It keeps only a keyed hash of each one, so importing the same statement again skips the transactions you already have. The app makes those hashes with [`BANK_TRANSACTION_HASH_KEY`](environment-variables.md#bank_transaction_hash_key). The key can't be rotated, since the app doesn't keep what the hashes were made from.
+Lumina Finance never stores your bank account numbers or your bank's transaction IDs, whether they come from an OFX or QFX statement or from bank sync. It keeps only a hash of each one, made with [`BANK_TRANSACTION_HASH_KEY`](environment-variables.md#bank_transaction_hash_key), and that's enough for it to tell when a transaction is already in your ledger. Since the original numbers are gone, there's nothing to hash again with a new key, so you can't rotate this key.
 
 ### Backing up the key
 
@@ -90,8 +90,8 @@ The database records which key its hashes were made with, and the app checks the
 
 ### Resetting a lost key {#reset-the-bank-transaction-hash-key}
 
-:::warning[Resetting means duplicate transactions on re-import]
-Your transactions and their balances stay as they are, but the app can no longer tell which ones came from a statement. If you import a statement you've already imported, its transactions come in again, so you'll need to remove the duplicates yourself.
+:::warning[Remove duplicate transactions after a reset]
+Your transactions and balances stay as they are after a reset, but the app can no longer tell which of them came from a statement or a bank sync. If you import the same statement again, its transactions will come in a second time, so you'll need to remove the duplicates yourself. Bank sync may also ask you to review recent transactions again, including any you approved before the reset.
 :::
 
 If the key is lost, you can tell the app to start over with a new one. Stop the app container while leaving PostgreSQL running:
@@ -116,4 +116,4 @@ Once it succeeds, start the app:
 docker compose up -d app
 ```
 
-If the app won't start because the key is missing and you haven't imported an OFX or QFX statement yet, you can reset the key without losing anything.
+If the app won't start because the key is missing and you haven't imported an OFX or QFX statement or synced a bank yet, you can reset the key without losing anything.

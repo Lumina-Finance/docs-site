@@ -12,6 +12,8 @@ docker compose pull app
 docker compose up -d
 ```
 
+If you'd rather stay on one build, you can set `APP_IMAGE_TAG` to its fixed tag, in the form `<version>-nightly.<build number>`.
+
 :::warning[Back up before you switch]
 Nightly builds haven't been through release testing, so expect rough edges and bugs. 
 

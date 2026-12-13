@@ -62,10 +62,13 @@ export default function Home() {
               Read more <span aria-hidden="true">→</span>
             </span>
           </Link>
-          <section className="docs-path">
+          <Link className="docs-path" to="/user-guide/">
             <h2>User guide</h2>
-            <p>User guide is coming!</p>
-          </section>
+            <p>How to use Lumina Finance's features</p>
+            <span className="docs-path-action">
+              Read more <span aria-hidden="true">→</span>
+            </span>
+          </Link>
         </div>
         <footer className="margin-top--lg">
           <LastUpdated lastUpdatedAt={customFields.homeLastUpdatedAt} />

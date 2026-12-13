@@ -44,10 +44,10 @@ The old passwords stop working as soon as the app has started. While `.env` sets
 
 ### Letting the app generate new ones
 
-If you never set the passwords yourself, delete the file for the role you want to change, then start the app again:
+If you never set the passwords yourself, please delete the file for the role you want to change, then restart the app:
 
 ```bash
-docker compose exec app rm /data/secrets/app_db_password
+docker compose exec app python -c "import os; os.remove('/data/secrets/app_db_password')"
 docker compose restart app
 ```
 

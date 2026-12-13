@@ -31,8 +31,8 @@ Then, replace `DB_PASSWORD` with the generated password.
 
 ### Setting encryption keys and db role passwords
 
-:::danger[Persisting the secrets directory]
-If you let the app generate the encryption key, the db role passwords or the bank transaction hash key for you, you must persist the `/data/secrets` directory inside the container, since that's where the generated secrets are stored. If you lose these secrets, everyone is permanently locked out of your instance, and you may lose all your data. The app also won't start without the bank transaction hash key. More is explained in [Encryption and hash keys](encryption-keys.md).
+:::danger[Persist the secrets directory]
+If you let the app generate its keys and passwords, it saves them in `/data/secrets` inside the container, so please keep that directory on a volume and back it up with your database. You may be permanently locked out of your instance if you lose your encryption key. You can learn more in [Encryption and hash keys](encryption-keys.md).
 :::
 
 Besides the database password, the app uses 3 secrets you can set here: `APP_ENCRYPTION_KEY`, `MIGRATOR_DB_PASSWORD`, and `APP_DB_PASSWORD`. They are used to encrypt sensitive data like the OIDC client secrets and for enforcing RLS for db level user data separation. [The bank transaction hash key](#the-bank-transaction-hash-key) covers a fourth.
@@ -74,8 +74,7 @@ The app doesn't serve HTTPS on its own, so you'll want to put it behind a revers
 
 ## Starting the app
 
-To start the app, simply run `docker compose up -d`, and open `http://localhost:8080` once it is ready.
-
+To start the app, simply run `docker compose up -d`, and open `http://localhost:8080` once it's ready.
 ## Closing registration
 
 Once the app is running, anyone who can reach it can create an account. After you and everyone else who'll use the app have created accounts, you can [close registration](closing-registration.md) so nobody else can.
