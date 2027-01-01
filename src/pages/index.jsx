@@ -4,12 +4,9 @@ import Layout from '@theme/Layout';
 import LastUpdated from '@theme/LastUpdated';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {HeroImage} from '@site/src/components/hero-image/HeroImage';
-import {TourVideo} from '@site/src/components/tour-video/TourVideo';
-import {CORE_RAW_URL, CORE_RELEASE_TAG} from '@site/src/core-release';
+import {CORE_RAW_URL} from '@site/src/core-release';
 
-// The same demo the main repository's README shows, served from GitHub rather than bundled here
-const DEMO_VIDEO_URL = `https://cdn.jsdelivr.net/gh/Lumina-Finance/lumina-finance@${CORE_RELEASE_TAG}/docs/demo.mp4`;
-// The README's hero screenshots, also served from GitHub
+// The main repository's README hero screenshots, served from GitHub rather than bundled here
 const HERO_SOURCES = {
   light: `${CORE_RAW_URL}/docs/screenshots/hero_light.png`,
   dark: `${CORE_RAW_URL}/docs/screenshots/hero_dark.png`,
@@ -46,13 +43,13 @@ export default function Home() {
           </figcaption>
         </figure>
 
+        <Link className="docs-home-demo" to="https://demo.luminafinance.co">
+          Try the live demo <span aria-hidden="true">→</span>
+        </Link>
+
         <p>
           This is the documentation site for Lumina Finance. Here, you will find some helpful articles and write-ups on using the application and self-hosting it at home. We hope you will enjoy using Lumina Finance!
         </p>
-
-        <section className="docs-home-tour">
-          <TourVideo src={DEMO_VIDEO_URL} title="Take a quick tour" label="A tour of Lumina Finance's main pages" />
-        </section>
 
         <div className="docs-paths">
           <Link className="docs-path" to="/self-hosting/getting-started/">
